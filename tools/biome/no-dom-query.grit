@@ -1,0 +1,3 @@
+`document.querySelector($args)` where {
+  register_diagnostic(span=$args, message="Do not query the global DOM; use refs or the root helpers in src/dom/.", severity="error")
+}

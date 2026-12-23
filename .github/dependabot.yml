@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      tiptap: { patterns: ["@tiptap/*"] }
+      react: { patterns: ["react", "react-dom", "@types/react*"] }
+      tooling: { patterns: ["@biomejs/*", "turbo", "tsdown", "vitest", "@playwright/*"] }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

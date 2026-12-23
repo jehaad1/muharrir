@@ -1,0 +1,35 @@
+name: nightly
+on:
+  schedule:
+    - cron: "43 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx turbo run build
+      - run: MUHARRIR_FUZZ_RUNS=5000 npx turbo run test
+  install-smoke:
+    # Pack, install into a clean app from the tarballs (third-party deps from the registry), type-check, bundle, import.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx turbo run build --filter=./packages/*
+      - run: npm run smoke:install
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm outdated || true

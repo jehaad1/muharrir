@@ -1,0 +1,22 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What you did, what happened, what you expected. A small document (JSON) helps. Remove private content.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Muharrir version and preset }
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes: { label: "Browser, system, React and framework version" }
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Diagnostics
+      description: Output of `editor.diagnostics.diagnose()`, if you can get it.

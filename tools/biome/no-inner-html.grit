@@ -1,0 +1,3 @@
+`$el.innerHTML = $value` where {
+  register_diagnostic(span=$value, message="innerHTML with dynamic data is forbidden (XSS / Trusted Types). Use DOM APIs.", severity="error")
+}

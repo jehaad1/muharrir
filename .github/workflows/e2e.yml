@@ -1,0 +1,66 @@
+name: e2e
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, webkit, firefox, mobile-chrome, mobile-safari]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-${{ matrix.project }}
+          path: |
+            playwright-report
+            test-results
+  next:
+    # Consumer fixtures: the Next.js examples built and served for real (SSR, hydration, RSC).
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx turbo run build --filter=@muharrir/react...
+      - run: npm run e2e:next
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-next
+          path: |
+            playwright-report
+            test-results
+  site:
+    # The website: every page in both languages, every demo, accessibility.
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx turbo run build --filter="./packages/*"
+      - run: npm run docs:site
+      - run: npm run e2e -w @muharrir/site
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-site
+          path: apps/site/test-results
