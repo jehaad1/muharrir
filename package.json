@@ -1,0 +1,65 @@
+{
+  "name": "muharrir-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.4",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "apps/examples/*"
+  ],
+  "scripts": {
+    "check": "biome ci . && npm run lint:scripts && turbo run typecheck test --concurrency=2",
+    "check:all": "npm run lint && turbo run build typecheck test && npm run verify && npm run e2e",
+    "lint": "biome ci . && npm run lint:scripts",
+    "lint:scripts": "node packages/tools/src/run-checks.ts",
+    "i18n:check": "node packages/tools/src/run-checks.ts --only=i18n",
+    "format": "biome check --write .",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "verify": "node packages/tools/src/run-verify.ts",
+    "e2e": "playwright test --project=chromium",
+    "perf": "playwright test --project=perf",
+    "dev": "turbo run dev --parallel",
+    "doctor": "node scripts/doctor.mjs",
+    "changeset": "changeset",
+    "prepare": "lefthook install || true",
+    "perf:headless": "npm run perf -w @muharrir/core",
+    "dev:mini": "npm run dev -w @muharrir/example-nextjs-mini",
+    "dev:workspace": "npm run dev -w @muharrir/example-nextjs-workspace",
+    "gen:agent": "node packages/tools/src/gen-agent-docs.ts",
+    "e2e:next": "playwright test -c playwright.next.config.ts",
+    "sbom": "node packages/tools/src/sbom.ts",
+    "smoke:install": "node scripts/smoke-install.mjs",
+    "pack:all": "node scripts/pack-all.mjs",
+    "size": "node scripts/size-probe/measure.mjs",
+    "docs:snippets": "node packages/tools/src/run-snippets.ts",
+    "docs:site": "npm run build -w @muharrir/site",
+    "release:dry": "node scripts/release-dry-run.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@axe-core/playwright": "^4.13.0",
+    "@biomejs/biome": "2.5.15",
+    "@changesets/cli": "^3.0.3",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "fast-check": "^4.0.0",
+    "jsdom": "^29.1.1",
+    "lefthook": "^2.1.0",
+    "publint": "^0.3.25",
+    "tsdown": "0.23.0",
+    "turbo": "2.11.7",
+    "typescript": "5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@tiptap/core": "3.31.4",
+    "@tiptap/pm": "3.31.4"
+  }
+}

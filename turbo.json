@@ -1,0 +1,46 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "agentGuidance": false,
+  "globalDependencies": ["tsconfig.base.json", "biome.json", ".nvmrc", "package-lock.json"],
+  "globalEnv": ["CI"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        "app/**",
+        "pages/**",
+        "components/**",
+        "lib/**",
+        "index.html",
+        "*.config.*",
+        "package.json",
+        "tsconfig.json"
+      ],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "src/**",
+        "app/**",
+        "pages/**",
+        "components/**",
+        "lib/**",
+        "convex/**",
+        "tests/**",
+        "tsconfig.json",
+        "../../tsconfig.base.json"
+      ]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "env": ["MUHARRIR_FUZZ_RUNS"],
+      "inputs": ["src/**", "tests/**", "vitest.config.ts"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}
