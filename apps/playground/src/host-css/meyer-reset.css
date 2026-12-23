@@ -1,0 +1,43 @@
+/* Fixture: the classic "reset everything" stylesheet (Meyer-style), unlayered. */
+html,
+body,
+div,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+code,
+em,
+img,
+strong,
+ul,
+ol,
+li,
+table,
+tbody,
+td,
+th,
+tr,
+button,
+input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  vertical-align: baseline;
+  list-style: none;
+}
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+blockquote {
+  quotes: none;
+}

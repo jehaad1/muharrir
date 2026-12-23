@@ -1,0 +1,211 @@
+@layer muharrir.overrides {
+  body {
+    margin: 0;
+    background: var(--muharrir-bg-subtle);
+    color: var(--muharrir-fg);
+    font-family: var(--muharrir-font-sans);
+  }
+  .pg-shell {
+    min-block-size: 100vh;
+    background: var(--muharrir-bg-subtle);
+  }
+  .pg-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--muharrir-space-4) var(--muharrir-space-6);
+    background: var(--muharrir-bg);
+    border-block-end: 1px solid var(--muharrir-border);
+  }
+  .pg-header h1 {
+    margin: 0;
+    font-size: var(--muharrir-text-lg);
+    letter-spacing: -0.01em;
+  }
+  .pg-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+  }
+  .pg-controls label {
+    display: inline-flex;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    min-block-size: var(--muharrir-hit-target);
+  }
+  .pg-controls input[type="checkbox"] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    accent-color: var(--muharrir-accent);
+  }
+  .pg-controls select {
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    background: var(--muharrir-bg);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+  }
+  .pg-main {
+    display: grid;
+    gap: var(--muharrir-space-8);
+    max-inline-size: 60rem;
+    margin-inline: auto;
+    padding: var(--muharrir-space-8) var(--muharrir-space-6);
+  }
+  .pg-section {
+    min-inline-size: 0;
+  }
+  /* Its own title only: a document inside has headings of its own. */
+  .pg-section > h2 {
+    margin: 0 0 var(--muharrir-space-1);
+    font-size: var(--muharrir-text-base);
+  }
+  .pg-section > p.pg-note {
+    margin: 0 0 var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+  }
+  .pg-shell[data-fill] {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+  }
+  .pg-shell[data-fill] .pg-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    box-sizing: border-box;
+  }
+  .pg-main[data-wide] {
+    max-inline-size: 72rem;
+  }
+  @media (max-width: 40rem) {
+    .pg-header {
+      padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    }
+    .pg-main {
+      gap: var(--muharrir-space-6);
+      padding: var(--muharrir-space-4);
+    }
+  }
+  .pg-aside-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--muharrir-space-6);
+    align-items: start;
+    background: transparent;
+  }
+  @media (max-width: 56rem) {
+    .pg-aside-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .pg-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--muharrir-space-6);
+  }
+  @media (max-width: 64rem) {
+    .pg-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* One sheet: the page is the quiet ground, what you work on is the light surface. */
+  .pg-sheet {
+    min-inline-size: 0;
+    background: var(--muharrir-bg);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-xl);
+  }
+  .pg-sheet > .muharrir-root {
+    background: transparent;
+  }
+  .pg-pad {
+    padding: var(--muharrir-space-4);
+  }
+  .pg-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pg-rows {
+    overflow: clip;
+  }
+  .pg-rows > li {
+    border-block-end: 1px solid var(--muharrir-border);
+  }
+  .pg-rows > li:last-child {
+    border-block-end: 0;
+  }
+  .pg-messages {
+    display: grid;
+    flex: 1;
+    align-content: end;
+    justify-items: end;
+    gap: var(--muharrir-space-2);
+  }
+  .pg-messages > li {
+    max-inline-size: 85%;
+    padding: var(--muharrir-space-2) var(--muharrir-space-4);
+    background: var(--muharrir-bg);
+    border-radius: var(--muharrir-radius-xl);
+  }
+  .pg-messages small {
+    color: var(--muharrir-fg-muted);
+  }
+  .pg-readouts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-4);
+    margin: 0;
+  }
+  .pg-readout {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  .pg-sticky {
+    position: sticky;
+    z-index: 10;
+    inset-block-start: 0;
+    padding: var(--muharrir-space-4);
+    background: var(--muharrir-bg);
+    border-block-end: 1px solid var(--muharrir-border);
+  }
+  :root:has(.pg-sticky) {
+    scroll-padding-block-start: 5rem;
+  }
+  .pg-out:empty {
+    display: none;
+  }
+  .pg-doc .muharrir-editor-body {
+    min-block-size: 22rem;
+    padding-block: var(--muharrir-space-6);
+  }
+  /* The host rule above must not size embedded editors (islands) like the page. */
+  .pg-doc .muharrir-island .muharrir-editor-body {
+    min-block-size: 0;
+    padding-block: 0;
+  }
+  .pg-zoomed {
+    transform: scale(1);
+    contain: layout;
+  }
+  .pg-out {
+    margin: var(--muharrir-space-2) 0 0;
+    padding: var(--muharrir-space-3);
+    overflow: auto;
+    max-block-size: 10rem;
+    background: var(--muharrir-bg);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    font: 12px / 1.5 var(--muharrir-font-mono);
+    white-space: pre-wrap;
+  }
+}

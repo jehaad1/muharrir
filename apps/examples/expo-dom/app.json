@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "muharrir-expo-dom",
+    "slug": "muharrir-expo-dom",
+    "scheme": "muharrir-expo-dom",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}

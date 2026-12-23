@@ -1,0 +1,25 @@
+{
+  "name": "muharrir-expo-dom",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo run:ios",
+    "android": "expo run:android"
+  },
+  "dependencies": {
+    "@muharrir/core": "file:../../../packages/core",
+    "@muharrir/expo": "file:../../../packages/expo",
+    "@muharrir/react": "file:../../../packages/react",
+    "@muharrir/styles": "file:../../../packages/styles",
+    "expo": "~54.0.0",
+    "expo-router": "~6.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.0",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-webview": "13.15.0",
+    "react-native-web": "~0.21.0"
+  }
+}

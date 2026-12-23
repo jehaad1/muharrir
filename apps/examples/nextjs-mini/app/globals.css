@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #fafafa;
+  color: #1a1a1a;
+}
+main {
+  max-width: 40rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+h1 {
+  font-size: 1.4rem;
+}
+.hint {
+  color: #666;
+  font-size: 0.9rem;
+}
+pre {
+  padding: 0.75rem;
+  overflow: auto;
+  background: #f0f0f0;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}

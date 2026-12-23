@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outbox tabs</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <h1>Shared outbox</h1>
+    <p>Open this page in two tabs: one leads, both show the same queue, the host receives each message once.</p>
+    <ul id="queue" aria-label="Queue"></ul>
+    <script type="module" src="/src/outbox.ts"></script>
+  </body>
+</html>
