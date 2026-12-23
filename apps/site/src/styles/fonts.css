@@ -1,0 +1,90 @@
+@font-face {
+  font-family: "JF Qantara";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/qantara-bold-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-2027, U+202F-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2318, U+21E7, U+2325;
+}
+@font-face {
+  font-family: "JF Qantara";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/qantara-bold-arabic.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/mizan-regular-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-2027, U+202F-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2318, U+21E7, U+2325;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/mizan-regular-arabic.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/mizan-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-2027, U+202F-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2318, U+21E7, U+2325;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/mizan-italic-arabic.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/mizan-semibold-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-2027, U+202F-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2318, U+21E7, U+2325;
+}
+@font-face {
+  font-family: "JF Mizan";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/mizan-semibold-arabic.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "JF Satr Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/satrmono-regular-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-2027, U+202F-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2318, U+21E7, U+2325;
+}
+@font-face {
+  font-family: "JF Satr Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/satrmono-regular-arabic.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+25CC, U+FB50-FDFF, U+FE70-FEFC;
+}

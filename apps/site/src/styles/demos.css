@@ -1,0 +1,110 @@
+/* The editor in the clothes of the site: its tokens, set once. */
+.demo .muharrir-root,
+.muharrir-portal.muharrir-root {
+  --muharrir-font-sans: "JF Mizan", system-ui, sans-serif;
+  --muharrir-font-mono: "JF Satr Mono", ui-monospace, monospace;
+  --muharrir-accent: #1d49d6;
+}
+.muharrir-root[data-muharrir-theme="dark"] {
+  --muharrir-accent: #9db3ff;
+  --muharrir-bg: #0f1738;
+  --muharrir-bg-subtle: #151e45;
+  --muharrir-bg-muted: #1d2753;
+  --muharrir-bg-elevated: #18214b;
+  --muharrir-fg: #eef1ff;
+  --muharrir-fg-muted: #b6bfdf;
+  --muharrir-fg-subtle: #a3add0;
+  --muharrir-border: #2c386c;
+  --muharrir-gray-bg: #1d2753;
+  --muharrir-blue-bg: #17306b;
+}
+.demo .muharrir-root :is(h1, h2) {
+  font-family: "JF Qantara", serif;
+}
+.demo .muharrir-root :is(h1, h2):lang(ar) {
+  letter-spacing: 0;
+}
+.demo-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-block-end: 1rem;
+}
+.demo-choice button {
+  min-block-size: 44px;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--quiet);
+}
+.demo-choice button[aria-pressed="true"] {
+  background: var(--blue-wash);
+  color: var(--link);
+  font-weight: 600;
+}
+.demo-choice input {
+  flex: 0 1 240px;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 1rem;
+}
+.demo-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.demo-pair h3 {
+  font: 600 1rem / 1.4 var(--text);
+  margin: 0 0 0.25rem;
+  padding-inline: 1rem;
+}
+.demo-pair section:first-child h3 {
+  color: var(--mark-blue);
+}
+.demo-pair section:last-child h3 {
+  color: var(--red-ink);
+}
+.demo-output pre {
+  margin: 0;
+  max-block-size: 420px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+  font: 0.9375rem / 1.7 var(--mono);
+  text-align: start;
+}
+.demo-chat {
+  max-inline-size: 620px;
+  margin-inline: auto;
+}
+.demo-chat ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 1.25rem;
+}
+.demo-chat li {
+  justify-self: start;
+  max-inline-size: 80%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 14px;
+  background: var(--wash);
+}
+.demo-chat li[data-own] {
+  justify-self: end;
+  background: var(--blue-wash);
+}
+.demo-chat li .muharrir-root {
+  background: none;
+}
+@media (max-width: 720px) {
+  .demo-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
