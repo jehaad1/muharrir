@@ -1,0 +1,2 @@
+/* Cascade layers (lowest → highest priority). Hosts override with `@layer muharrir.overrides` or any unlayered CSS. */
+@layer muharrir.tokens, muharrir.base, muharrir.content, muharrir.ui, muharrir.overrides;

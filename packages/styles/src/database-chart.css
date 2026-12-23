@@ -1,0 +1,379 @@
+@layer muharrir.ui {
+  /* The line that marks this moment (timeline and time grid): the danger token made clearer, as a thin line of the
+     token itself reads as maroon on a light page. Over 3:1 on the page in both themes. */
+  :where(.muharrir-root .muharrir-db) {
+    --muharrir-db-now: var(--muharrir-danger);
+  }
+  @supports (color: color(from red srgb r g b)) {
+    :where(.muharrir-root .muharrir-db) {
+      --muharrir-db-now: color(
+        from var(--muharrir-danger) srgb calc(r * 0.3 + 0.7) calc(g * 0.45 + 0.14)
+          calc(b * 0.45 + 0.14)
+      );
+    }
+  }
+  /* Chart ------------------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-chart) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.muharrir-root .muharrir-db-figure) {
+    margin: 0;
+    padding: var(--muharrir-space-3);
+    min-inline-size: 0;
+  }
+  :where(.muharrir-root .muharrir-db-chart-svg) {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 24rem;
+    font-family: var(--muharrir-font-ui);
+  }
+  :where(.muharrir-root .muharrir-db-legend) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-2) var(--muharrir-space-4);
+    margin: var(--muharrir-space-3) 0 0;
+    padding: 0;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    list-style: none;
+  }
+  :where(.muharrir-root .muharrir-db-legend__swatch) {
+    display: inline-block;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    margin-inline-end: var(--muharrir-space-1);
+    border-radius: var(--muharrir-radius-xs);
+  }
+  :where(.muharrir-root .muharrir-db-datatable) {
+    margin: var(--muharrir-space-3);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root .muharrir-db-datatable caption) {
+    padding-block-end: var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+    text-align: start;
+  }
+  :where(.muharrir-root .muharrir-db-datatable th),
+  :where(.muharrir-root .muharrir-db-datatable td) {
+    padding: var(--muharrir-space-1) var(--muharrir-space-3);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    text-align: start;
+  }
+  :where(.muharrir-root .muharrir-db-datatable thead th) {
+    background: var(--muharrir-bg-subtle);
+  }
+
+  /* Timeline --------------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-tl-scroll) {
+    max-block-size: var(--muharrir-database-height, 28rem);
+    /* Pinch changes the zoom level (use-pinch-zoom.ts); the browser's own page zoom stays out of the way. */
+    touch-action: pan-x pan-y;
+  }
+  :where(.muharrir-root .muharrir-db-tl) {
+    position: relative;
+  }
+  :where(.muharrir-root .muharrir-db-tl-axis) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 4;
+    background: var(--muharrir-bg-subtle);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-tl-corner) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 5;
+    block-size: 100%;
+    background: var(--muharrir-bg-subtle);
+    border-inline-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-tl-tick) {
+    position: absolute;
+    inset-block: 0;
+    padding-inline-start: var(--muharrir-space-1);
+    border-inline-start: var(--muharrir-border-width) solid var(--muharrir-border);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    line-height: 40px;
+    text-align: start;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-tl-tick[data-major]) {
+    border-inline-start-color: var(--muharrir-border-strong);
+    color: var(--muharrir-fg);
+    font-weight: 600;
+  }
+  /* Two rows: the month (or day, or year) above, its days (or hours, or months) below. The name above stays at the
+     start of the visible days while it lasts, so it is never cut off under the names of the rows. */
+  :where(.muharrir-root .muharrir-db-tl-tick[data-under]) {
+    inset-block-start: 20px;
+    line-height: 20px;
+  }
+  :where(.muharrir-root .muharrir-db-tl-period) {
+    position: absolute;
+    inset-block: 0;
+    /* `clip`, not `hidden`: a scroll container here would stop the name from sticking. */
+    overflow-x: clip;
+    border-inline-start: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+    line-height: 20px;
+    text-align: start;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-period > span) {
+    position: sticky;
+    display: inline-block;
+    padding-inline: var(--muharrir-space-1) var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-tl-today) {
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: 2px;
+    z-index: 3;
+    background: var(--muharrir-db-now);
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-rows) {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-row),
+  :where(.muharrir-root .muharrir-db-tl-group) {
+    position: absolute;
+    inset-inline: 0;
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-tl-new) {
+    border-block-end: 0;
+  }
+  :where(.muharrir-root .muharrir-db-tl-newlane) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-newlane:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-tl-ghost) {
+    position: absolute;
+    inset-block: 6px;
+    background: color-mix(in srgb, var(--muharrir-accent) 22%, transparent);
+    border: 1px dashed var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-group) {
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-tl-label) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    block-size: 100%;
+    padding-inline: var(--muharrir-space-3);
+    overflow: hidden;
+    background: var(--muharrir-bg);
+    border-inline-end: var(--muharrir-border-width) solid var(--muharrir-border);
+    box-sizing: border-box;
+    line-height: 1.25;
+  }
+  /* A title longer than its column goes on to a second line before it is cut. */
+  :where(.muharrir-root .muharrir-db-tl-title) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-db-tl-label--group) {
+    background: var(--muharrir-bg-subtle);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-db-tl-bar) {
+    position: absolute;
+    inset-block: 7px;
+    z-index: 1;
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-accent);
+    cursor: grab;
+    touch-action: none;
+  }
+  :where(.muharrir-root .muharrir-db-tl-bar:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-tl-bar[data-live]) {
+    opacity: 0.75;
+    cursor: grabbing;
+  }
+  :where(.muharrir-root .muharrir-db-tl-handle) {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 8px;
+    cursor: ew-resize;
+  }
+  :where(.muharrir-root .muharrir-db-tl-handle--start) {
+    inset-inline-start: 0;
+  }
+  :where(.muharrir-root .muharrir-db-tl-handle--end) {
+    inset-inline-end: 0;
+  }
+
+  /* Board ------------------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-db-board) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: flex-start;
+    padding: var(--muharrir-space-3);
+    overflow-x: auto;
+  }
+  :where(.muharrir-root .muharrir-db-column) {
+    flex: 0 0 min(16rem, 82cqi);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    padding: var(--muharrir-space-2);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-column[data-collapsed]) {
+    flex-basis: auto;
+  }
+  :where(.muharrir-root .muharrir-db-column__head) {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  :where(.muharrir-root .muharrir-db-column__head .muharrir-btn) {
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-column__toggle) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    min-inline-size: 0;
+    min-block-size: var(--muharrir-control-md);
+    padding: 0 var(--muharrir-space-1);
+    text-align: start;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-column__cards) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    min-block-size: 3rem;
+  }
+  :where(.muharrir-root .muharrir-db-slot[data-dragging]) {
+    opacity: 0.4;
+  }
+  :where(.muharrir-root .muharrir-db-board[data-dragging]) {
+    user-select: none;
+    cursor: grabbing;
+  }
+
+  /* Cards (board, gallery) ------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-card) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg);
+    box-shadow: var(--muharrir-shadow-sm);
+    cursor: default;
+  }
+  :where(.muharrir-root .muharrir-db-card:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-card__cover) {
+    inline-size: 100%;
+    block-size: 7rem;
+    object-fit: cover;
+  }
+  :where(.muharrir-root .muharrir-db-card__cover[data-fit="contain"]) {
+    object-fit: contain;
+    background: var(--muharrir-bg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-card__body) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    min-inline-size: 0;
+  }
+  :where(.muharrir-root .muharrir-db-card__title) {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  :where(.muharrir-root .muharrir-db-card__props) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-1) var(--muharrir-space-3);
+  }
+  :where(.muharrir-root .muharrir-db-card__props:empty) {
+    display: none;
+  }
+  :where(.muharrir-root .muharrir-db-card__prop) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-card__more) {
+    position: absolute;
+    inset-block-start: var(--muharrir-space-1);
+    inset-inline-end: var(--muharrir-space-1);
+    display: grid;
+    place-items: center;
+    inline-size: var(--muharrir-control-sm);
+    block-size: var(--muharrir-control-sm);
+    padding: 0;
+    border: 0;
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg-overlay);
+    color: var(--muharrir-fg-muted);
+    cursor: pointer;
+    opacity: 0;
+    touch-action: none;
+  }
+  :where(.muharrir-root .muharrir-db-card:hover .muharrir-db-card__more),
+  :where(.muharrir-root .muharrir-db-card:focus-within .muharrir-db-card__more) {
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-card__more) {
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      background: transparent;
+      opacity: 1;
+    }
+    :where(.muharrir-root .muharrir-db-card:has(.muharrir-db-card__more) .muharrir-db-card__title) {
+      padding-inline-end: var(--muharrir-space-8);
+    }
+  }
+}

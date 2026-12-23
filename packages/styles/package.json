@@ -1,0 +1,65 @@
+{
+  "name": "@muharrir/styles",
+  "version": "1.1.0",
+  "description": "Muharrir CSS tokens, themes and layered component styles (zero JS).",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://github.com/jehaad1/muharrir#readme",
+  "bugs": {
+    "url": "https://github.com/jehaad1/muharrir/issues"
+  },
+  "keywords": [
+    "muharrir",
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "block-editor",
+    "prosemirror",
+    "tiptap",
+    "react",
+    "nextjs",
+    "expo",
+    "rtl",
+    "arabic",
+    "i18n",
+    "collaboration"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./muharrir.css": "./dist/muharrir.css",
+    "./*.css": "./dist/*.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/muharrir.git",
+    "directory": "packages/styles"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {}
+}

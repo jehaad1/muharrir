@@ -1,0 +1,180 @@
+@layer muharrir.ui {
+  /* Floating surfaces (bubble toolbar, popover, menu, tooltip) */
+  :where(.muharrir-popover, .muharrir-menu, .muharrir-tooltip, .muharrir-bubble) {
+    /* Coordinates are applied inline (physical viewport px from the positioning engine). */
+    position: fixed;
+    z-index: var(--muharrir-z-popover);
+    color: var(--muharrir-fg);
+    background: var(--muharrir-bg-elevated);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    box-shadow: var(--muharrir-shadow-md);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+    /* Never wider than the window with its 8 px margins (EC-OVL-04): what is inside gives way or scrolls. */
+    max-inline-size: calc(100vw - var(--muharrir-space-4));
+  }
+  /* Invisible (but focusable) until positioned, so nothing ever flashes at the origin; then fade in. */
+  :where(.muharrir-popover, .muharrir-menu, .muharrir-tooltip, .muharrir-bubble):not([data-ready]) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  :where(.muharrir-popover, .muharrir-menu, .muharrir-tooltip, .muharrir-bubble)[data-ready] {
+    animation: muharrir-pop var(--muharrir-duration-base) var(--muharrir-ease-out);
+  }
+  :where(.muharrir-bubble) {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    padding: var(--muharrir-space-1);
+    border-radius: var(--muharrir-radius-lg);
+  }
+  :where(.muharrir-popover) {
+    overflow-y: auto;
+    padding: var(--muharrir-space-3);
+    min-inline-size: 18rem;
+  }
+  :where(.muharrir-menu) {
+    z-index: var(--muharrir-z-menu);
+    min-inline-size: 12rem;
+    padding: var(--muharrir-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* The list takes the focus so its items can be highlighted in turn; the highlighted item already shows the place,
+     so the list draws no ring of its own (a second, square ring inside the rounded menu). */
+  :where(.muharrir-menu :is([role="menu"], [role="listbox"])):focus-visible {
+    box-shadow: none;
+  }
+  :where(.muharrir-menu-item) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--muharrir-control-md);
+    padding-inline: var(--muharrir-space-3);
+    background: transparent;
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background var(--muharrir-duration-fast) var(--muharrir-ease-out);
+  }
+  :where(.muharrir-menu-item:active) {
+    background: var(--muharrir-active);
+  }
+  :where(.muharrir-menu-item:hover, .muharrir-menu-item[data-highlighted="true"]) {
+    background: var(--muharrir-hover);
+  }
+  /* Slash and inline menus pick a row by pointer movement: a resting pointer does not wash a second row. */
+  :where(.muharrir-slash .muharrir-menu-item:not([data-highlighted="true"]):hover) {
+    background: transparent;
+  }
+  :where(.muharrir-menu-item[aria-checked="true"]) {
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-tooltip) {
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    background: var(--muharrir-fg);
+    border-color: transparent;
+    color: var(--muharrir-bg);
+    font-size: var(--muharrir-text-xs);
+    pointer-events: none;
+    z-index: var(--muharrir-z-toast);
+  }
+  :where(.muharrir-portal) {
+    /* The top-layer host is a transparent, non-interactive full-viewport box. */
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+  }
+  :where(.muharrir-portal > *) {
+    pointer-events: auto;
+  }
+  @keyframes muharrir-pop {
+    from {
+      opacity: 0;
+      /* Individual transform properties: the inline \`transform\` carries the position and must not be overridden. */
+      translate: 0 2px;
+      scale: 0.98;
+    }
+  }
+
+  /* Form controls inside popovers */
+  :where(.muharrir-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-field > label) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+  }
+  :where(.muharrir-input) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--muharrir-control-md);
+    padding-inline: var(--muharrir-space-3);
+    background: var(--muharrir-bg);
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-md);
+  }
+  /* iOS zooms the page into a field whose text is under 16 px. */
+  @media (pointer: coarse) {
+    :where(.muharrir-input) {
+      font-size: max(1rem, 16px);
+    }
+  }
+  /* One calm ring: the border turns accent and thickens by a hairline. No gap ring around it (that read as a double ring). */
+  :where(.muharrir-input:focus, .muharrir-input:focus-visible) {
+    border-color: var(--muharrir-accent);
+    box-shadow: 0 0 0 var(--muharrir-border-width) var(--muharrir-accent);
+    outline: none;
+  }
+  :where(.muharrir-input[aria-invalid="true"]) {
+    border-color: var(--muharrir-danger);
+  }
+  :where(.muharrir-field-error) {
+    color: var(--muharrir-danger);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-field-hint) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-chip[data-tone="warning"]) {
+    color: var(--muharrir-warning);
+    border: 1px solid var(--muharrir-warning);
+    border-radius: var(--muharrir-radius-sm);
+    padding-block: var(--muharrir-space-1);
+    padding-inline: var(--muharrir-space-2);
+  }
+  :where(.muharrir-row) {
+    display: flex;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    margin-block-start: var(--muharrir-space-3);
+  }
+  /* A row that opens its container (the link popover's address line) has nothing above it to space from. */
+  :where(.muharrir-row:first-child) {
+    margin-block-start: 0;
+  }
+  /* On paper there is the document, and nothing to press. */
+  @media print {
+    :where(.muharrir-portal, .muharrir-toolbar, .muharrir-status, .muharrir-find) {
+      display: none;
+    }
+  }
+}

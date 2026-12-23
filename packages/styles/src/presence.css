@@ -1,0 +1,69 @@
+@layer muharrir.content {
+  /* Remote collaborators: carets, selections and the block they are in. The color arrives per user as a custom property. */
+  :where(.muharrir-prose) {
+    --muharrir-presence-color: var(--muharrir-accent);
+  }
+  :where(.muharrir-prose .muharrir-presence-selection) {
+    background: color-mix(in srgb, var(--muharrir-presence-color) 22%, transparent);
+  }
+  :where(.muharrir-prose .muharrir-presence-caret) {
+    position: relative;
+    display: inline-block;
+    inline-size: 0;
+    block-size: 1.15em;
+    margin-inline: -1px;
+    border-inline-start: 2px solid var(--muharrir-presence-color);
+    vertical-align: text-bottom;
+    pointer-events: none;
+    user-select: none;
+  }
+  :where(.muharrir-prose .muharrir-presence-label) {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: -2px;
+    padding-block: 1px;
+    padding-inline: var(--muharrir-space-1);
+    border: 1px solid var(--muharrir-presence-color);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg);
+    font-size: var(--muharrir-text-xs);
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--muharrir-duration-fast) var(--muharrir-ease);
+  }
+  :where(.muharrir-prose .muharrir-presence-caret:hover .muharrir-presence-label),
+  :where(.muharrir-prose .muharrir-presence-caret[data-typing] .muharrir-presence-label) {
+    opacity: 1;
+  }
+  :where(.muharrir-prose [data-presence]) {
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--muharrir-presence-color) 55%, transparent);
+  }
+  :where(.muharrir-prose [data-presence]:dir(rtl)) {
+    box-shadow: inset -2px 0 0 color-mix(in srgb, var(--muharrir-presence-color) 55%, transparent);
+  }
+  /* Comment anchors: a quiet underline, stronger while the thread is open. */
+  :where(.muharrir-prose .muharrir-comment) {
+    background: color-mix(in srgb, var(--muharrir-warning) 18%, transparent);
+    border-block-end: 2px solid color-mix(in srgb, var(--muharrir-warning) 55%, transparent);
+    cursor: pointer;
+  }
+  :where(.muharrir-prose .muharrir-comment[data-active]) {
+    background: color-mix(in srgb, var(--muharrir-warning) 34%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.muharrir-prose .muharrir-presence-label) {
+      transition: none;
+    }
+  }
+}
+
+@layer muharrir.content {
+  /* Inline AI suggestion after the caret: quiet, never selectable text. */
+  :where(.muharrir-prose .muharrir-ghost) {
+    color: var(--muharrir-fg-muted);
+    pointer-events: none;
+    user-select: none;
+  }
+}

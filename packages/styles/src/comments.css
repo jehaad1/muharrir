@@ -1,0 +1,187 @@
+@layer muharrir.ui {
+  /* Sync status ------------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-sync) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    margin-inline-start: auto;
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-sync__dot) {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--muharrir-success);
+  }
+  :where(.muharrir-root .muharrir-sync[data-state="syncing"] .muharrir-sync__dot),
+  :where(.muharrir-root .muharrir-sync[data-state="connecting"] .muharrir-sync__dot) {
+    background: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-sync[data-state="offline"] .muharrir-sync__dot) {
+    background: var(--muharrir-warning);
+  }
+  :where(.muharrir-root .muharrir-sync__locked) {
+    padding-inline: var(--muharrir-space-2);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+  }
+
+  /* Comments panel --------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-comments) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    min-inline-size: 18rem;
+    padding: var(--muharrir-space-3);
+    border-inline-start: 1px solid var(--muharrir-border);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg);
+  }
+  /* Under the text inside the editor's own frame: a line above it, and the frame's corners. */
+  :where(.muharrir-root .muharrir-editor > .muharrir-comments) {
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--muharrir-border);
+    border-inline-start: 0;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  :where(.muharrir-root .muharrir-comments__title) {
+    margin: 0;
+    font-size: var(--muharrir-text-lg);
+  }
+  :where(.muharrir-root .muharrir-comments__tabs) {
+    display: flex;
+    gap: var(--muharrir-space-1);
+    border-block-end: 1px solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-comments__tab) {
+    padding-block: var(--muharrir-space-2);
+    padding-inline: var(--muharrir-space-3);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-comments__tab[aria-selected="true"]) {
+    border-block-end-color: var(--muharrir-accent);
+    color: var(--muharrir-fg);
+  }
+  :where(.muharrir-root .muharrir-comments__tab:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-comments__count) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-comments__list) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    overflow-y: auto;
+  }
+  :where(.muharrir-root .muharrir-comments__empty) {
+    margin: 0;
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-thread) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    padding: var(--muharrir-space-3);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg);
+  }
+  :where(.muharrir-root .muharrir-thread[data-active]) {
+    border-color: var(--muharrir-accent);
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-thread[data-resolved]) {
+    opacity: 0.8;
+  }
+  :where(.muharrir-root .muharrir-thread__anchor) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-thread__anchor:disabled) {
+    cursor: default;
+  }
+  :where(.muharrir-root .muharrir-thread__anchor q) {
+    padding-inline-start: var(--muharrir-space-2);
+    border-inline-start: 2px solid var(--muharrir-warning);
+    quotes: none;
+  }
+  :where(.muharrir-root .muharrir-thread__hint) {
+    margin: 0;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-thread__comments) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.muharrir-root .muharrir-thread__actions),
+  :where(.muharrir-root .muharrir-comment-item__actions),
+  :where(.muharrir-root .muharrir-composer__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-comment-item__head) {
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-comment-item__author) {
+    color: var(--muharrir-fg);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-avatar) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    border-radius: 50%;
+    background: var(--muharrir-accent);
+    color: var(--muharrir-fg-on-accent);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-comment-item__error),
+  :where(.muharrir-root .muharrir-thread__error) {
+    margin: 0;
+    color: var(--muharrir-danger);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-composer) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    min-inline-size: 16rem;
+  }
+  :where(.muharrir-root .muharrir-composer__input) {
+    min-block-size: 3.5rem;
+    padding: var(--muharrir-space-2);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg);
+  }
+  :where(.muharrir-root .muharrir-composer__input:focus-within) {
+    border-color: var(--muharrir-border-focus);
+  }
+}

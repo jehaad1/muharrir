@@ -1,0 +1,382 @@
+@layer muharrir.content {
+  /* ProseMirror essentials (the engine ships no CSS of its own here: injectCSS is off). */
+  :where(.ProseMirror) {
+    position: relative;
+    word-wrap: break-word;
+    white-space: break-spaces;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0;
+    outline: none;
+  }
+  :where(.ProseMirror pre) {
+    white-space: pre-wrap;
+  }
+  :where(.ProseMirror li) {
+    position: relative;
+  }
+  :where(.ProseMirror-hideselection *::selection) {
+    background: transparent;
+  }
+  :where(.ProseMirror img.ProseMirror-separator) {
+    display: inline;
+    border: 0;
+    margin: 0;
+  }
+  :where(.ProseMirror-gapcursor) {
+    display: none;
+    pointer-events: none;
+    position: absolute;
+    margin-block-start: -2px;
+  }
+  :where(.ProseMirror-gapcursor::after) {
+    content: "";
+    display: block;
+    position: absolute;
+    inset-block-start: -2px;
+    inline-size: 20px;
+    border-block-start: 1px solid var(--muharrir-caret);
+    animation: muharrir-blink 1.1s steps(2, start) infinite;
+  }
+  :where(.ProseMirror-focused .ProseMirror-gapcursor) {
+    display: block;
+  }
+  @keyframes muharrir-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  /* The prose surface */
+  :where(.muharrir-prose) {
+    padding-block: var(--muharrir-space-4);
+    caret-color: var(--muharrir-caret);
+    font-size: var(--muharrir-text-base);
+    line-height: var(--muharrir-lh-normal);
+    color: var(--muharrir-fg);
+    overflow-wrap: anywhere;
+  }
+  :where(.muharrir-prose)::selection,
+  :where(.muharrir-prose *)::selection {
+    background: var(--muharrir-selection-bg);
+  }
+  /* Direction: blocks without an explicit dir resolve it from their first strong character. */
+  :where(.muharrir-prose) :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, summary):not([dir]) {
+    unicode-bidi: plaintext;
+  }
+  :where(.muharrir-prose) [data-align="center"] {
+    text-align: center;
+  }
+  :where(.muharrir-prose) [data-align="end"] {
+    text-align: end;
+  }
+  :where(.muharrir-prose) [data-align="justify"] {
+    text-align: justify;
+  }
+  :where(.muharrir-prose) [data-line-height="tight"] {
+    line-height: var(--muharrir-lh-tight);
+  }
+  :where(.muharrir-prose) [data-line-height="relaxed"] {
+    line-height: var(--muharrir-lh-relaxed);
+  }
+  :where(.muharrir-prose) [data-line-height="loose"] {
+    line-height: var(--muharrir-lh-loose);
+  }
+
+  /* Blocks */
+  :where(.muharrir-prose p) {
+    margin-block: 0;
+    min-block-size: 1.65em;
+  }
+  :where(.muharrir-prose :is(h1, h2, h3, h4, h5, h6)) {
+    margin-block: 0;
+    line-height: var(--muharrir-h-lh);
+    text-wrap: balance;
+    scroll-margin-block-start: var(--muharrir-space-12);
+  }
+  :where(.muharrir-prose h1) {
+    font-size: var(--muharrir-h1-size);
+    font-weight: var(--muharrir-h1-weight);
+  }
+  :where(.muharrir-prose h2) {
+    font-size: var(--muharrir-h2-size);
+    font-weight: var(--muharrir-h2-weight);
+  }
+  :where(.muharrir-prose h3) {
+    font-size: var(--muharrir-h3-size);
+    font-weight: var(--muharrir-h3-weight);
+  }
+  :where(.muharrir-prose h4) {
+    font-size: var(--muharrir-h4-size);
+    font-weight: var(--muharrir-h4-weight);
+  }
+  :where(.muharrir-prose h5) {
+    font-size: var(--muharrir-h5-size);
+    font-weight: var(--muharrir-h5-weight);
+  }
+  :where(.muharrir-prose h6) {
+    font-size: var(--muharrir-h6-size);
+    font-weight: var(--muharrir-h6-weight);
+    color: var(--muharrir-fg-muted);
+  }
+
+  :where(.muharrir-prose blockquote) {
+    margin-inline: 0;
+    padding-inline-start: var(--muharrir-space-4);
+    border-inline-start: 3px solid var(--muharrir-border-strong);
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-prose blockquote > :not(:first-child)) {
+    margin-block-start: var(--muharrir-block-gap);
+  }
+  :where(.muharrir-prose hr) {
+    margin-block: var(--muharrir-space-6);
+    border: 0;
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-prose pre) {
+    direction: ltr;
+    margin-block: 0;
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    overflow-x: auto;
+    background: var(--muharrir-bg-subtle);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    font-family: var(--muharrir-font-mono);
+    font-size: 0.875em;
+    line-height: 1.6;
+    tab-size: 2;
+    text-align: start;
+  }
+
+  /* Lists */
+  :where(.muharrir-prose :is(ul, ol)) {
+    margin-block: 0;
+    padding-inline-start: 1.6em;
+  }
+
+  /* Vertical rhythm, in one place and after every reset above (so both builds agree: the flat one gives these rules
+     specificity). One gap between lines of text, a slightly larger one around a block with its own surface, a large one
+     above a heading. The first block of the page has nothing to stand off from. */
+  :where(.muharrir-prose > :not(:first-child)) {
+    margin-block-start: var(--muharrir-block-gap);
+  }
+  :where(.muharrir-prose > :is(h1, h2, h3, h4, h5, h6):not(:first-child)) {
+    margin-block-start: 1.6em;
+  }
+  :where(.muharrir-prose > hr:not(:first-child)) {
+    margin-block-start: var(--muharrir-space-6);
+  }
+  :where(
+    .muharrir-prose
+      > :is(pre, .muharrir-callout, .muharrir-columns, .muharrir-toc, div.muharrir-math)
+  ) {
+    margin-block-end: var(--muharrir-space-3);
+  }
+  :where(
+    .muharrir-prose
+      > :is(pre, .muharrir-callout, .muharrir-columns, .muharrir-toc, div.muharrir-math):not(
+        :first-child
+      )
+  ) {
+    margin-block-start: var(--muharrir-space-3);
+  }
+  /* Marker styles are explicit: hosts reset `list-style` (preflight, normalize) and the UA default must not be relied on. */
+  :where(.muharrir-prose ul) {
+    list-style-type: disc;
+  }
+  :where(.muharrir-prose ul ul) {
+    list-style-type: circle;
+  }
+  :where(.muharrir-prose ul ul ul) {
+    list-style-type: square;
+  }
+  :where(.muharrir-prose ol) {
+    list-style-type: decimal;
+  }
+  /* Opt-in Arabic-Indic digits for the markers; the text itself is never rewritten (EC-LST-11). */
+  :where(.muharrir-root[data-muharrir-numerals="arab"] .muharrir-prose ol) {
+    list-style-type: arabic-indic;
+  }
+  :where(.muharrir-prose ol ol) {
+    list-style-type: lower-alpha;
+  }
+  :where(.muharrir-prose ol ol ol) {
+    list-style-type: lower-roman;
+  }
+  :where(.muharrir-prose li) {
+    margin-block-start: 0.2em;
+  }
+  :where(.muharrir-prose li::marker) {
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-prose li > :is(ul, ol)) {
+    margin-block-start: 0.2em;
+  }
+  :where(.muharrir-prose li > p) {
+    margin-block: 0;
+  }
+  :where(.muharrir-prose ul[data-type="taskList"]) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  /* Task items are found by `data-checked` (the node view has no `data-type`); the input IS the box in both renderings. */
+  :where(.muharrir-prose li[data-checked]) {
+    display: flex;
+    gap: 0.6em;
+    align-items: flex-start;
+  }
+  :where(.muharrir-prose li[data-checked] > label) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    block-size: 1.65em;
+    user-select: none;
+  }
+  :where(.muharrir-prose li[data-checked] > label > input) {
+    position: relative;
+    flex: none;
+    appearance: none;
+    inline-size: 1.15em;
+    block-size: 1.15em;
+    margin: 0;
+    border: 1.5px solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-xs);
+    background: var(--muharrir-bg);
+    cursor: pointer;
+    transition: border-color var(--muharrir-duration-fast) var(--muharrir-ease-out);
+  }
+  /* By finger the box answers in 44 px around it (the drawing keeps its size, and the rows their rhythm). */
+  @media (pointer: coarse) {
+    :where(.muharrir-prose li[data-checked] > label > input)::before {
+      position: absolute;
+      inset: calc((1.15em - 44px) / 2);
+      content: "";
+    }
+  }
+  :where(.muharrir-prose li[data-checked] > label > input + span:empty) {
+    display: none;
+  }
+  :where(.muharrir-prose li[data-checked] > label > input:hover) {
+    border-color: var(--muharrir-accent);
+  }
+  :where(.muharrir-prose li[data-checked] > label > input:checked) {
+    background: var(--muharrir-accent);
+    border-color: var(--muharrir-accent);
+  }
+  /* The tick: two borders of a small box, turned and centered with auto margins (the same in either direction). */
+  :where(.muharrir-prose li[data-checked] > label > input:checked)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    inline-size: 0.28em;
+    block-size: 0.56em;
+    border: solid var(--muharrir-fg-on-accent);
+    border-width: 0 2px 2px 0;
+    translate: 0 -8%;
+    rotate: 45deg;
+  }
+  :where(.muharrir-prose li[data-checked] > label > input:focus-visible) {
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-prose li[data-checked] > div) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  /* A done task's own lines are dimmed and struck (≥ 4.5:1: EC-LST-09); its sub-tasks keep their own state. */
+  :where(.muharrir-prose li[data-checked="true"] > div > :not(ul, ol)) {
+    color: var(--muharrir-fg-subtle);
+    text-decoration: line-through;
+    text-decoration-color: var(--muharrir-border-strong);
+  }
+
+  /* Marks */
+  :where(.muharrir-prose a) {
+    color: var(--muharrir-fg-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  :where(.muharrir-prose a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  /* Inline marks never depend on UA styles either (a reset-everything sheet flattens them). */
+  :where(.muharrir-prose :is(strong, b)) {
+    font-weight: 700;
+  }
+  :where(.muharrir-prose :is(em, i)) {
+    font-style: italic;
+  }
+  :where(.muharrir-prose u) {
+    text-decoration: underline;
+  }
+  :where(.muharrir-prose :is(s, del)) {
+    text-decoration: line-through;
+  }
+  :where(.muharrir-prose code) {
+    padding: 0.12em 0.36em;
+    background: var(--muharrir-bg-muted);
+    border-radius: var(--muharrir-radius-sm);
+    font-family: var(--muharrir-font-mono);
+    font-size: 0.875em;
+    unicode-bidi: isolate;
+  }
+  /* A code block is one surface: its lines are not chips of their own. */
+  :where(.muharrir-prose pre code) {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+  }
+  :where(.muharrir-prose mark) {
+    padding-inline: 0.12em;
+    background: var(--muharrir-yellow-bg);
+    color: inherit;
+    border-radius: var(--muharrir-radius-xs);
+  }
+  :where(.muharrir-prose sub, .muharrir-prose sup) {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+  /* Italic has no slant in Arabic script: emphasize with a dotted underline instead. */
+  :where(.muharrir-prose :dir(rtl) em) {
+    font-style: normal;
+    font-synthesis: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Placeholder */
+  :where(.muharrir-prose .is-editor-empty)::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    unicode-bidi: plaintext;
+    color: var(--muharrir-fg-subtle);
+    pointer-events: none;
+  }
+  /* A toggle's empty title says what it is for, focused or not (the view puts the words on it). */
+  :where(
+    .muharrir-prose
+      .muharrir-toggle__summary[data-placeholder]:is(
+        :empty,
+        :has(> br.ProseMirror-trailingBreak:only-child)
+      )
+  )::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    unicode-bidi: plaintext;
+    color: var(--muharrir-fg-subtle);
+    pointer-events: none;
+  }
+
+  /* Selection affordances */
+  :where(.muharrir-prose .ProseMirror-selectednode) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 2px;
+    border-radius: var(--muharrir-radius-xs);
+  }
+  :where(.muharrir-prose[contenteditable="false"]) {
+    cursor: default;
+  }
+}

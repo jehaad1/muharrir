@@ -1,0 +1,197 @@
+/* An embed's states (`features/embed/view.ts`, EC-EMB-14): split from media.css, which stays under the size budget. */
+@layer muharrir.content {
+  /* Until the provider's page is up, a soft card in the note's own colors and type stands in for the frame: the site
+     and the address, a quiet shimmer while it loads, one line and its actions when it cannot. The frame itself is
+     never shown before it has loaded (a refused or offline frame paints the browser's white error page). */
+  :where(.muharrir-prose .muharrir-embed[data-embed-state] .muharrir-media__frame) {
+    background: var(--muharrir-bg-subtle);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="loaded"] .muharrir-media__frame) {
+    background: transparent;
+    border-color: transparent;
+  }
+  :where(
+    .muharrir-prose .muharrir-embed[data-embed-state]:not([data-embed-state="loaded"]) iframe
+  ) {
+    opacity: 0;
+  }
+  /* One calm composition in the middle of the frame's reserved size (no jump when the frame arrives): the drawn mark,
+     the site and its address, then the one line and its two actions. */
+  :where(.muharrir-prose .muharrir-embed__cover) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    justify-content: center;
+    align-items: center;
+    padding: var(--muharrir-space-4);
+    overflow: hidden;
+    color: var(--muharrir-fg-muted);
+    font-family: inherit;
+    font-size: var(--muharrir-text-sm);
+    line-height: 1.45;
+    text-align: center;
+  }
+  /* The cover is as tall as the frame's reserved size, so what fits is asked of the cover itself: a short frame (a phone,
+     a sound player) keeps the line and the actions, then the site's name, and lets the mark and the address go. */
+  :where(.muharrir-prose .muharrir-embed:not([data-embed-state="blocked"]) .muharrir-embed__cover) {
+    container: muharrir-embed / size;
+  }
+  @container muharrir-embed (max-block-size: 15rem) {
+    :where(.muharrir-prose .muharrir-embed__cover)
+      :where(.muharrir-embed__mark, .muharrir-embed__address) {
+      display: none;
+    }
+    :where(.muharrir-prose .muharrir-embed__cover > *) {
+      margin-block: calc(var(--muharrir-space-1) * -0.5);
+    }
+  }
+  @container muharrir-embed (max-block-size: 8.5rem) {
+    :where(.muharrir-prose .muharrir-embed__cover) :where(.muharrir-embed__text) {
+      display: none;
+    }
+  }
+  :where(.muharrir-prose .muharrir-embed__mark) {
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="loaded"] .muharrir-embed__cover) {
+    display: none;
+  }
+  :where(.muharrir-prose .muharrir-embed__text) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+    max-inline-size: min(28rem, 100%);
+  }
+  /* Refused by the page's policy, the frame will never load here: the card closes up to its text, like a link card. */
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="blocked"] .muharrir-media__frame) {
+    aspect-ratio: auto;
+  }
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="blocked"] iframe) {
+    display: none;
+  }
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="blocked"] .muharrir-embed__cover) {
+    position: static;
+  }
+  :where(.muharrir-prose .muharrir-embed__site) {
+    color: var(--muharrir-fg);
+    font-size: var(--muharrir-text-base);
+    font-weight: 600;
+  }
+  :where(.muharrir-prose .muharrir-embed__address) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    unicode-bidi: isolate;
+  }
+  :where(.muharrir-prose .muharrir-embed__status:empty),
+  :where(.muharrir-prose .muharrir-embed[data-embed-state="loading"] .muharrir-embed__status) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :where(.muharrir-prose .muharrir-embed__status) {
+    color: var(--muharrir-fg);
+  }
+  :where(.muharrir-prose .muharrir-embed__actions) {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    justify-content: center;
+  }
+  :where(
+    .muharrir-prose
+      .muharrir-embed:is(
+        [data-embed-state="offline"],
+        [data-embed-state="failed"],
+        [data-embed-state="blocked"]
+      )
+      .muharrir-embed__actions
+  ) {
+    display: flex;
+  }
+  :where(.muharrir-prose .muharrir-embed__actions [hidden]) {
+    display: none;
+  }
+  /* "Open on {site}" is the quiet half of the pair: the same size as "Try again", text only until hovered. */
+  :where(.muharrir-prose .muharrir-embed__open) {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--muharrir-space-1);
+    padding-inline: var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    text-decoration: none;
+    border: var(--muharrir-border-width) solid transparent;
+    border-radius: var(--muharrir-radius-sm);
+  }
+  :where(.muharrir-prose .muharrir-embed__open:hover) {
+    color: var(--muharrir-fg);
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-prose .muharrir-embed__open:focus-visible) {
+    box-shadow: var(--muharrir-focus-ring);
+    outline: none;
+  }
+  /* The shimmer: one soft band of light sweeping across the card while the frame loads, in reading order. */
+  :where(
+    .muharrir-prose .muharrir-embed[data-embed-state="loading"] .muharrir-embed__cover
+  )::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--muharrir-fg) 6%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 45% 100%;
+    background-repeat: no-repeat;
+    content: "";
+    animation: muharrir-embed-shimmer 1.8s var(--muharrir-ease-in-out) infinite;
+  }
+  :where(
+    [dir="rtl"] .muharrir-prose .muharrir-embed[data-embed-state="loading"] .muharrir-embed__cover
+  )::before {
+    animation-direction: reverse;
+  }
+  @keyframes muharrir-embed-shimmer {
+    from {
+      background-position: -60% 0;
+    }
+    to {
+      background-position: 160% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(
+        .muharrir-prose .muharrir-embed[data-embed-state="loading"] .muharrir-embed__cover
+      )::before {
+      animation: none;
+    }
+  }
+  :where(
+    [data-muharrir-motion="reduce"]
+      .muharrir-prose
+      .muharrir-embed[data-embed-state="loading"]
+      .muharrir-embed__cover
+  )::before {
+    animation: none;
+  }
+}

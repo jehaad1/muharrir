@@ -1,0 +1,418 @@
+@layer muharrir.ui {
+  /* Virtual scroller (table, list, gallery) -------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-scroll) {
+    position: relative;
+    max-block-size: var(--muharrir-database-height, 28rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.muharrir-root .muharrir-db-body) {
+    position: relative;
+  }
+
+  /* Table ------------------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-db-grid) {
+    position: relative;
+    min-inline-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-row) {
+    display: grid;
+    align-items: stretch;
+    background: var(--muharrir-bg);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  /* A row that comes or goes while scrolling is the only thing the browser lays out and restyles again. */
+  :where(.muharrir-root .muharrir-db-body > .muharrir-db-row) {
+    position: absolute;
+    inset-inline-start: 0;
+    contain: layout style;
+  }
+  /* The cell being edited may be taller than its row: it covers the rows below. */
+  :where(.muharrir-root .muharrir-db-body > .muharrir-db-row:focus-within) {
+    z-index: 1;
+  }
+  :where(.muharrir-root .muharrir-db-row--head) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    /* A cell never outgrows the row: the frozen ones are opaque and would cover the line below. */
+    grid-template-rows: 100%;
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-row--foot) {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 3;
+    background: var(--muharrir-bg);
+    border-block-end: 0;
+  }
+  :where(.muharrir-root .muharrir-db-td--sum) {
+    border-inline-end-color: transparent;
+  }
+  /* The sums of columns that are scrolled out of view, said at the start of the row. */
+  :where(.muharrir-root .muharrir-db-sum-away) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-sum-away > *) {
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    padding-inline: var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-row[data-selected]) {
+    background: var(--muharrir-block-selected-bg);
+  }
+  :where(
+    .muharrir-root .muharrir-db-row:hover:not(.muharrir-db-row--head, .muharrir-db-row--foot)
+  ) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-th),
+  :where(.muharrir-root .muharrir-db-td) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: var(--muharrir-space-2);
+    border-inline-end: var(--muharrir-border-width) solid var(--muharrir-border);
+    overflow: hidden;
+  }
+  /* Its name is cut by itself; the resize handle reaches past the column's line. */
+  :where(.muharrir-root .muharrir-db-th) {
+    overflow: visible;
+  }
+  :where(.muharrir-root .muharrir-db-td) {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* The current cell is marked while the table has the focus, not on a table nobody is using. */
+  :where(.muharrir-root .muharrir-db-scroll:focus-within .muharrir-db-td[data-active]) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: -2px;
+    border-radius: var(--muharrir-radius-sm);
+  }
+  :where(.muharrir-root .muharrir-db-td:focus-visible) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: -2px;
+  }
+  :where(.muharrir-root .muharrir-db-cell) {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+  :where(
+    .muharrir-root
+      .muharrir-db-cell
+      > span:not(.muharrir-db-chips, .muharrir-db-chip, .muharrir-db-person)
+  ) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-td[data-type="number"] .muharrir-db-cell) {
+    justify-content: flex-end;
+    inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root [data-frozen]) {
+    position: sticky;
+    z-index: 2;
+    background: inherit;
+  }
+  :where(.muharrir-root [data-frozen][data-edge]) {
+    box-shadow: var(--muharrir-shadow-sm);
+  }
+  :where(.muharrir-root .muharrir-db-th--lead),
+  :where(.muharrir-root .muharrir-db-td--lead) {
+    gap: var(--muharrir-space-1);
+    padding-inline-end: 0;
+    border-inline-end: 0;
+  }
+  :where(.muharrir-root .muharrir-db-pick) {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    block-size: 100%;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-pick input) {
+    margin: 0;
+  }
+  :where(.muharrir-root .muharrir-db-td--lead .muharrir-db-row__more) {
+    inline-size: 1.25rem;
+    min-inline-size: 0;
+    block-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-grip .muharrir-icon),
+  :where(.muharrir-root .muharrir-db-row__more .muharrir-icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(.muharrir-root .muharrir-db-grip),
+  :where(.muharrir-root .muharrir-db-row__more) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-subtle);
+    cursor: grab;
+    opacity: 0;
+  }
+  :where(.muharrir-root .muharrir-db-row:hover .muharrir-db-grip),
+  :where(.muharrir-root .muharrir-db-row:hover .muharrir-db-row__more),
+  :where(.muharrir-root .muharrir-db-row:focus-within .muharrir-db-row__more),
+  :where(.muharrir-root .muharrir-db-row:focus-within .muharrir-db-grip) {
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-td--lead),
+    :where(.muharrir-root .muharrir-db-th--lead) {
+      gap: 0;
+      padding-inline: 0;
+    }
+    :where(.muharrir-root .muharrir-db-pick) {
+      inline-size: var(--muharrir-hit-target);
+    }
+    /* One handle for a finger: a tap opens the row's menu, a drag moves the row. */
+    :where(.muharrir-root .muharrir-db-td--lead .muharrir-db-grip) {
+      display: none;
+    }
+    :where(.muharrir-root .muharrir-db-td--lead .muharrir-db-row__more) {
+      inline-size: var(--muharrir-hit-target);
+      opacity: 1;
+      touch-action: none;
+    }
+    :where(.muharrir-root .muharrir-db-th__label) {
+      block-size: 100%;
+    }
+    :where(.muharrir-root .muharrir-db-th__menu) {
+      opacity: 1;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-th__label) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-th__name) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-th__sort[data-dir="asc"]) {
+    transform: rotate(180deg);
+  }
+  :where(.muharrir-root .muharrir-db-th__menu) {
+    opacity: 0;
+  }
+  :where(.muharrir-root .muharrir-db-th:hover .muharrir-db-th__menu),
+  :where(.muharrir-root .muharrir-db-th:focus-within .muharrir-db-th__menu) {
+    opacity: 1;
+  }
+  :where(.muharrir-root .muharrir-db-th__resize) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 6px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  @media (pointer: coarse) {
+    /* Straddles the column line: wide enough for a finger, without covering the column's menu. */
+    :where(.muharrir-root .muharrir-db-th__resize) {
+      inset-inline-end: -0.75rem;
+      z-index: 1;
+      inline-size: 1.5rem;
+      background: transparent;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-th__resize:hover),
+  :where(.muharrir-root .muharrir-db-th__resize:focus-visible) {
+    background: var(--muharrir-accent);
+    outline: none;
+  }
+  :where(.muharrir-root .muharrir-db-row--group) {
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-group) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding-inline: var(--muharrir-space-2);
+    position: sticky;
+    inset-inline-start: 0;
+  }
+  :where(.muharrir-root .muharrir-db-group button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-group__chev) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--muharrir-fg-muted);
+    rotate: -90deg;
+  }
+  :where(.muharrir-root .muharrir-db-group__chev:dir(rtl)) {
+    rotate: 90deg;
+  }
+  :where(.muharrir-root .muharrir-db-group__chev[data-open]) {
+    rotate: none;
+  }
+  :where(.muharrir-root .muharrir-db-group__count) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 400;
+  }
+  :where(.muharrir-root .muharrir-db-sum) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    font-size: var(--muharrir-text-xs);
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-sum:disabled) {
+    cursor: default;
+  }
+  :where(.muharrir-root .muharrir-db-sum__value) {
+    color: var(--muharrir-fg);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-db-addrow) {
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    inline-size: 100%;
+    min-block-size: var(--muharrir-control-lg);
+    padding: 0 var(--muharrir-space-3);
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-addrow:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-drop) {
+    position: absolute;
+    inset-inline: 0;
+    block-size: 2px;
+    background: var(--muharrir-accent);
+    pointer-events: none;
+    z-index: 4;
+  }
+  :where(.muharrir-root .muharrir-db-drop--card) {
+    position: static;
+    margin-block: var(--muharrir-space-1);
+  }
+
+  /* List and gallery -------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-list__row) {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-4);
+    padding-inline: var(--muharrir-space-4);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-list__row:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-list__row:focus-visible) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: -2px;
+  }
+  :where(.muharrir-root .muharrir-db-list__title) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-list__props) {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-list__row[data-narrow]) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-root .muharrir-db-list__row[data-narrow] .muharrir-db-list__title) {
+    flex: none;
+  }
+  :where(.muharrir-root .muharrir-db-list__row[data-narrow] .muharrir-db-list__props) {
+    /* One line: a value that does not fit goes to a second one, out of sight, instead of being cut mid-word. */
+    flex-wrap: wrap;
+    block-size: 1.5rem;
+    overflow: hidden;
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-db-list__row[data-narrow] .muharrir-db-list__prop) {
+    align-items: center;
+    max-inline-size: 100%;
+    block-size: 1.5rem;
+  }
+  :where(.muharrir-root .muharrir-db-gallery__line) {
+    position: absolute;
+    inset-inline: 0;
+    display: grid;
+  }
+  :where(.muharrir-root .muharrir-db-gallery .muharrir-db-card) {
+    block-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-gallery .muharrir-db-card__cover) {
+    block-size: 45%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+        .muharrir-root .muharrir-db-th__menu,
+        .muharrir-root .muharrir-db-grip,
+        .muharrir-root .muharrir-db-card__more
+      ) {
+      transition: opacity var(--muharrir-duration-fast) var(--muharrir-ease-out);
+    }
+  }
+}

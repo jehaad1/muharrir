@@ -1,0 +1,361 @@
+@layer muharrir.ui {
+  /* Block frame ------------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-database) {
+    position: relative;
+    margin-block: var(--muharrir-block-gap);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg);
+    contain: content;
+  }
+  :where(.muharrir-root .muharrir-database[data-selected]) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 2px;
+  }
+  :where(.muharrir-root .muharrir-database__placeholder) {
+    padding: var(--muharrir-space-4);
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-database__placeholder:not(:only-child)) {
+    display: none;
+  }
+  :where(.muharrir-root .muharrir-database__host[inert]) {
+    pointer-events: none;
+  }
+
+  /* Database shell --------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db) {
+    /* Its content (wide tables, tab bars) scrolls inside it: it never makes the page around it wider. */
+    container: muharrir-db / inline-size;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    color: var(--muharrir-fg);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+  }
+  /* A finger gets a full touch target from every control of the block and of its popovers. */
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db),
+    :where(.muharrir-root .muharrir-db-dialog) {
+      --muharrir-control-sm: var(--muharrir-hit-target);
+      --muharrir-control-md: var(--muharrir-hit-target);
+    }
+  }
+  :where(.muharrir-root .muharrir-db__title) {
+    display: flex;
+    align-items: baseline;
+    gap: var(--muharrir-space-2);
+    margin: 0;
+    padding: var(--muharrir-space-3) var(--muharrir-space-4) 0;
+    font-size: var(--muharrir-text-lg);
+    font-weight: 650;
+  }
+  :where(.muharrir-root .muharrir-db__count) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root .muharrir-db--unavailable),
+  :where(.muharrir-root .muharrir-db-empty),
+  :where(.muharrir-root .muharrir-db-skeleton) {
+    padding: var(--muharrir-space-6) var(--muharrir-space-4);
+    color: var(--muharrir-fg-muted);
+    text-align: center;
+  }
+  :where(.muharrir-root .muharrir-db-muted) {
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-loading) {
+    padding: var(--muharrir-space-2) var(--muharrir-space-4);
+    color: var(--muharrir-fg-muted);
+  }
+
+  /* Toolbar ---------------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-toolbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-1) var(--muharrir-space-3);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-tabs) {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-tabs > .muharrir-btn) {
+    flex: none;
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-tablist) {
+    display: flex;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+    padding: var(--muharrir-space-1);
+    margin-inline-start: calc(-1 * var(--muharrir-space-1));
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  :where(.muharrir-root .muharrir-db-tab) {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: var(--muharrir-space-2);
+    min-block-size: var(--muharrir-control-md);
+    padding-block: 0;
+    padding-inline: var(--muharrir-space-3);
+    border: 0;
+    border-radius: var(--muharrir-radius-md);
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-tab[aria-selected="true"]) {
+    background: var(--muharrir-bg-muted);
+    color: var(--muharrir-fg);
+  }
+  :where(.muharrir-root .muharrir-db-tab:not([aria-selected="true"]):hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-tab:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-toolbar__tools) {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+  }
+  :where(.muharrir-root .muharrir-db-new) {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  :where(.muharrir-root .muharrir-db-tool__count) {
+    font-size: var(--muharrir-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root .muharrir-db-toolbar__status) {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  /* Nothing to say to the eye: the live region stays, without a line of its own. */
+  :where(.muharrir-root .muharrir-db-toolbar__status[data-quiet]) {
+    position: absolute;
+  }
+  :where(.muharrir-root .muharrir-db-dirty) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-toolbar .muharrir-btn[data-active]) {
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-search) {
+    display: flex;
+    flex: 0 1 14rem;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+    min-inline-size: var(--muharrir-control-md);
+    block-size: var(--muharrir-control-md);
+    padding-inline: var(--muharrir-space-2);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg-subtle);
+    color: var(--muharrir-fg-muted);
+    cursor: text;
+  }
+  :where(.muharrir-root .muharrir-db-search:focus-within) {
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-search__input) {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    appearance: none;
+    background: transparent;
+    color: var(--muharrir-fg);
+    font: inherit;
+  }
+  :where(.muharrir-root .muharrir-db-search__input)::placeholder {
+    color: var(--muharrir-fg-muted);
+  }
+  /* Narrow: the tools are icons (their names stay for assistive tech), the search is one too until it is used. */
+  @container muharrir-db (inline-size < 44rem) {
+    :where(.muharrir-db-tabs, .muharrir-db-toolbar__tools) {
+      flex-basis: 100%;
+    }
+  }
+  @container muharrir-db (inline-size < 36rem) {
+    :where(.muharrir-db-toolbar) {
+      padding-inline: var(--muharrir-space-2);
+    }
+    /* Icons in full touch targets have air of their own: without a gap they fit one row of the narrowest phone. */
+    :where(.muharrir-db-toolbar__tools) {
+      flex-wrap: wrap;
+      column-gap: 0;
+    }
+    :where(.muharrir-db-toolbar__tools .muharrir-btn:not(.muharrir-db-new)) {
+      gap: var(--muharrir-space-1);
+      min-inline-size: var(--muharrir-control-md);
+      padding-inline: 0;
+    }
+    :where(.muharrir-db-tool__label) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :where(.muharrir-db-search) {
+      flex: none;
+      inline-size: var(--muharrir-control-md);
+      padding-inline: calc((var(--muharrir-control-md) - 1.25rem) / 2);
+      overflow: hidden;
+      background: transparent;
+      color: var(--muharrir-fg);
+    }
+    :where(
+        .muharrir-db-search:focus-within,
+        .muharrir-db-search:has(input:not(:placeholder-shown))
+      ) {
+      flex: 1 0 100%;
+      order: 1;
+      background: var(--muharrir-bg-subtle);
+      color: var(--muharrir-fg-muted);
+    }
+  }
+
+  /* Cell content ----------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-chips) {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-root .muharrir-db-chip) {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--muharrir-space-2);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-gray-bg);
+    color: var(--muharrir-gray-fg);
+    font-size: var(--muharrir-text-xs);
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="brown"]) {
+    background: var(--muharrir-brown-bg);
+    color: var(--muharrir-brown-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="orange"]) {
+    background: var(--muharrir-orange-bg);
+    color: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="yellow"]) {
+    background: var(--muharrir-yellow-bg);
+    color: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="green"]) {
+    background: var(--muharrir-green-bg);
+    color: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="blue"]) {
+    background: var(--muharrir-blue-bg);
+    color: var(--muharrir-blue-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="purple"]) {
+    background: var(--muharrir-purple-bg);
+    color: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="pink"]) {
+    background: var(--muharrir-pink-bg);
+    color: var(--muharrir-pink-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-color="red"]) {
+    background: var(--muharrir-red-bg);
+    color: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-root .muharrir-db-chip[data-removed]) {
+    text-decoration: line-through;
+  }
+  :where(.muharrir-root .muharrir-db-error) {
+    color: var(--muharrir-fg-muted);
+    font-style: italic;
+  }
+  :where(.muharrir-root .muharrir-db-prop__name) {
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-check) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    padding: 0;
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-xs);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg-on-accent);
+    font-size: var(--muharrir-text-xs);
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    /* The box keeps its size; what a finger can hit around it is the whole touch target. */
+    :where(.muharrir-root .muharrir-db-check) {
+      position: relative;
+    }
+    :where(.muharrir-root .muharrir-db-check:not(:disabled))::before {
+      content: "";
+      position: absolute;
+      inset: calc((100% - var(--muharrir-hit-target)) / 2);
+    }
+  }
+  :where(.muharrir-root .muharrir-db-check[data-checked]) {
+    border-color: var(--muharrir-accent);
+    background: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-check:disabled) {
+    cursor: default;
+  }
+  :where(.muharrir-root .muharrir-db-rating) {
+    color: var(--muharrir-yellow-fg);
+    letter-spacing: 1px;
+  }
+  :where(.muharrir-root .muharrir-db-rating__rest) {
+    color: var(--muharrir-border-strong);
+  }
+  :where(.muharrir-root .muharrir-db-link) {
+    color: var(--muharrir-fg-link);
+    text-decoration: underline;
+  }
+  :where(.muharrir-root .muharrir-db-person)::before {
+    content: attr(data-initial);
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: var(--muharrir-space-1);
+    border-radius: var(--muharrir-radius-full);
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-accent);
+    font-size: var(--muharrir-text-xs);
+  }
+}

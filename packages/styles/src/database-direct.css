@@ -1,0 +1,374 @@
+@layer muharrir.ui {
+  /* Direct manipulation: drag handles, "+" bars, drop lines, ghosts (docs/internals/database.md, capabilities) ---------------------------- */
+  :where(.muharrir-root .muharrir-db-th__label[data-reorder]) {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  :where(.muharrir-root .muharrir-db-th__label[data-dragging]) {
+    color: var(--muharrir-accent);
+    cursor: grabbing;
+  }
+  :where(.muharrir-root .muharrir-db-th-drop) {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 2px;
+    margin-inline-start: -1px;
+    background: var(--muharrir-accent);
+    pointer-events: none;
+    z-index: 5;
+  }
+  :where(.muharrir-root .muharrir-db-th-add-cell) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    inline-size: 2rem;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-th-add-cell) {
+      inline-size: var(--muharrir-hit-target);
+    }
+  }
+  :where(.muharrir-root .muharrir-db-th-add) {
+    display: flex;
+    inline-size: 100%;
+    block-size: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-subtle);
+    cursor: col-resize;
+    touch-action: none;
+  }
+  :where(
+    .muharrir-root .muharrir-db-th-add:hover,
+    .muharrir-root .muharrir-db-th-add:focus-visible
+  ) {
+    background: var(--muharrir-hover);
+    color: var(--muharrir-fg);
+    outline: none;
+  }
+  :where(.muharrir-root .muharrir-db-addrow[data-dragging]) {
+    cursor: row-resize;
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-addrow) {
+    touch-action: none;
+    user-select: none;
+  }
+  :where(.muharrir-root .muharrir-db-ghost) {
+    background: color-mix(in srgb, var(--muharrir-accent) 10%, transparent);
+    border: 1px dashed var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-ghost--col) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + 2rem);
+  }
+  :where(.muharrir-root .muharrir-db-ghost[data-remove]) {
+    min-block-size: 0.5rem;
+    border-color: var(--muharrir-danger);
+    background: color-mix(in srgb, var(--muharrir-danger) 12%, transparent);
+  }
+  :where(.muharrir-root .muharrir-db-drop--v) {
+    inset-inline-end: auto;
+    inline-size: 2px;
+    block-size: auto;
+  }
+  /* In the column's own padding, so that the name starts where the cards do. */
+  :where(.muharrir-root .muharrir-db-column__grip) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--muharrir-space-2));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-subtle);
+    cursor: grab;
+    touch-action: none;
+    opacity: 0;
+  }
+  :where(
+    .muharrir-root .muharrir-db-column:hover .muharrir-db-column__grip,
+    .muharrir-root .muharrir-db-column__grip:focus-visible,
+    .muharrir-root .muharrir-db-board[data-reordering] .muharrir-db-column__grip
+  ) {
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-column__grip) {
+      position: static;
+      order: 1;
+      inline-size: var(--muharrir-hit-target);
+      block-size: var(--muharrir-hit-target);
+      opacity: 1;
+    }
+    :where(.muharrir-root .muharrir-db-column__head > .muharrir-btn) {
+      order: 2;
+    }
+    /* What a resting finger drags must not start a text selection or the system's own menu. */
+    :where(
+        .muharrir-root .muharrir-db-card,
+        .muharrir-root .muharrir-db-list__row,
+        .muharrir-root .muharrir-db-th__label,
+        .muharrir-root .muharrir-db-cal-day,
+        .muharrir-root .muharrir-db-tg-col,
+        .muharrir-root .muharrir-db-tl-newlane
+      ) {
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-column__grip:disabled) {
+    visibility: hidden;
+  }
+  :where(.muharrir-root .muharrir-db-column[data-column-dragging]) {
+    opacity: 0.55;
+  }
+  :where(.muharrir-root .muharrir-db-column[data-column-drop="before"]) {
+    border-inline-start: 3px solid var(--muharrir-accent);
+    padding-inline-start: calc(var(--muharrir-space-2) - 3px);
+  }
+  :where(.muharrir-root .muharrir-db-column[data-column-drop="after"]) {
+    border-inline-end: 3px solid var(--muharrir-accent);
+    padding-inline-end: calc(var(--muharrir-space-2) - 3px);
+  }
+  :where(.muharrir-root .muharrir-db-addcolumn) {
+    align-self: flex-start;
+    flex: none;
+  }
+
+  /* Inputs and dialogs ------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-db-input),
+  :where(.muharrir-root .muharrir-db-cell-input) {
+    min-block-size: var(--muharrir-control-sm);
+    padding-inline: var(--muharrir-space-2);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-bg);
+    color: inherit;
+    font: inherit;
+  }
+  /* In a dialog, one look for what is typed and what is chosen. */
+  :where(.muharrir-root .muharrir-db-dialog .muharrir-db-input),
+  :where(.muharrir-root .muharrir-db-dialog .muharrir-db-cell-input) {
+    padding-inline: var(--muharrir-space-3);
+    border-color: transparent;
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-input:focus-visible),
+  :where(.muharrir-root .muharrir-db-cell-input:focus-visible) {
+    outline: none;
+    border-color: var(--muharrir-accent);
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-cell-input) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-formula) {
+    padding-block: var(--muharrir-space-2);
+    font-family: var(--muharrir-font-mono);
+    resize: vertical;
+  }
+  :where(.muharrir-root .muharrir-db-dialog) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    min-inline-size: min(18rem, 80vw);
+    max-inline-size: min(34rem, 92vw);
+    padding: var(--muharrir-space-3);
+  }
+  /* The popover has its own padding, and stays inside a phone's edges with it. */
+  :where(.muharrir-root .muharrir-popover .muharrir-db-dialog) {
+    max-inline-size: min(34rem, calc(100vw - 3.5rem));
+    padding: var(--muharrir-space-1);
+  }
+  :where(.muharrir-root .muharrir-db-dialog__title) {
+    margin: 0;
+    font-size: var(--muharrir-text-base);
+  }
+  :where(.muharrir-root .muharrir-db-dialog__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  /* A choice looks like the inputs around it in a dialog, and like plain text with a chevron in a toolbar. */
+  :where(.muharrir-root .muharrir-db-choice) {
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :where(.muharrir-root .muharrir-db-choice[data-look="field"]) {
+    justify-content: space-between;
+    padding-inline: var(--muharrir-space-3) var(--muharrir-space-2);
+    background: var(--muharrir-bg-subtle);
+    color: var(--muharrir-fg);
+    font-weight: 400;
+  }
+  :where(.muharrir-root .muharrir-db-choice[data-look="field"]:hover:not(:disabled)) {
+    background: var(--muharrir-bg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-choice__value) {
+    overflow: hidden;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+  }
+  :where(.muharrir-root .muharrir-db-choice .muharrir-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--muharrir-fg-muted);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch) {
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: var(--muharrir-radius-xs);
+    background: var(--muharrir-swatch, var(--muharrir-gray-fg));
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="brown"]) {
+    --muharrir-swatch: var(--muharrir-brown-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="orange"]) {
+    --muharrir-swatch: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="yellow"]) {
+    --muharrir-swatch: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="green"]) {
+    --muharrir-swatch: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="blue"]) {
+    --muharrir-swatch: var(--muharrir-blue-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="purple"]) {
+    --muharrir-swatch: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="pink"]) {
+    --muharrir-swatch: var(--muharrir-pink-fg);
+  }
+  :where(.muharrir-root .muharrir-db-choice__swatch[data-color="red"]) {
+    --muharrir-swatch: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-root .muharrir-db-field-row),
+  :where(.muharrir-root .muharrir-db-condition),
+  :where(.muharrir-root .muharrir-db-option-row),
+  :where(.muharrir-root .muharrir-db-relative),
+  :where(.muharrir-root .muharrir-db-check-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-group-editor),
+  :where(.muharrir-root .muharrir-db-subgroup) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-subgroup) {
+    padding-inline-start: var(--muharrir-space-3);
+    border-inline-start: 2px solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-functions) {
+    max-block-size: 11rem;
+    overflow-y: auto;
+  }
+  :where(.muharrir-root .muharrir-db-fn) {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-fn:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-fn code) {
+    font-family: var(--muharrir-font-mono);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-db-fieldlist) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.muharrir-root .muharrir-db-chips-edit) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-1);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(.muharrir-root .muharrir-db-chips-edit input) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-db-chips-edit .muharrir-db-chip) {
+    cursor: pointer;
+    opacity: 0.55;
+  }
+  :where(.muharrir-root .muharrir-db-chips-edit .muharrir-db-chip[data-on]) {
+    opacity: 1;
+    outline: 2px solid var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-chips-edit .muharrir-db-chip:focus-within) {
+    box-shadow: var(--muharrir-focus-ring);
+  }
+
+  /* Option picker ---------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-picker) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    min-inline-size: 14rem;
+    padding: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-db-picker__list) {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 16rem;
+    overflow-y: auto;
+  }
+  :where(.muharrir-root .muharrir-db-picker__item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    border-radius: var(--muharrir-radius-sm);
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-db-picker__item[data-active]),
+  :where(.muharrir-root .muharrir-db-picker__item:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-picker__empty) {
+    padding: var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+  }
+}

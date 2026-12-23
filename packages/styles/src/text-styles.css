@@ -1,0 +1,146 @@
+@layer muharrir.content {
+  /* Font size and family marks (M-09/M-10): tokens only; custom pixel sizes carry an inline style. */
+  :where(.muharrir-prose) span[data-size="xs"] {
+    font-size: 0.75em;
+  }
+  :where(.muharrir-prose) span[data-size="sm"] {
+    font-size: 0.875em;
+  }
+  :where(.muharrir-prose) span[data-size="lg"] {
+    font-size: 1.25em;
+  }
+  :where(.muharrir-prose) span[data-size="xl"] {
+    font-size: 1.5em;
+  }
+  :where(.muharrir-prose) span[data-size="2xl"] {
+    font-size: 2em;
+  }
+  :where(.muharrir-prose) span[data-size="3xl"] {
+    font-size: 3em;
+  }
+  :where(.muharrir-root) [data-font="sans"] {
+    font-family: var(--muharrir-font-sans);
+  }
+  :where(.muharrir-root) [data-font="serif"] {
+    font-family: var(--muharrir-font-serif);
+  }
+  :where(.muharrir-root) [data-font="mono"] {
+    font-family: var(--muharrir-font-mono);
+  }
+
+  /* Colors (tokens only), indent */
+  :where(.muharrir-prose) [data-color="gray"] {
+    color: var(--muharrir-gray-fg);
+  }
+  :where(.muharrir-prose) [data-bg="gray-bg"] {
+    background-color: var(--muharrir-gray-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="gray"] {
+    background-color: var(--muharrir-gray-bg);
+    color: var(--muharrir-gray-fg);
+  }
+  :where(.muharrir-prose) [data-color="brown"] {
+    color: var(--muharrir-brown-fg);
+  }
+  :where(.muharrir-prose) [data-bg="brown-bg"] {
+    background-color: var(--muharrir-brown-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="brown"] {
+    background-color: var(--muharrir-brown-bg);
+    color: var(--muharrir-brown-fg);
+  }
+  :where(.muharrir-prose) [data-color="red"] {
+    color: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-prose) [data-bg="red-bg"] {
+    background-color: var(--muharrir-red-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="red"] {
+    background-color: var(--muharrir-red-bg);
+    color: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-prose) [data-color="orange"] {
+    color: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-prose) [data-bg="orange-bg"] {
+    background-color: var(--muharrir-orange-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="orange"] {
+    background-color: var(--muharrir-orange-bg);
+    color: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-prose) [data-color="yellow"] {
+    color: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-prose) [data-bg="yellow-bg"] {
+    background-color: var(--muharrir-yellow-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="yellow"] {
+    background-color: var(--muharrir-yellow-bg);
+    color: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-prose) [data-color="green"] {
+    color: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-prose) [data-bg="green-bg"] {
+    background-color: var(--muharrir-green-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="green"] {
+    background-color: var(--muharrir-green-bg);
+    color: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-prose) [data-color="blue"] {
+    color: var(--muharrir-blue-fg);
+  }
+  :where(.muharrir-prose) [data-bg="blue-bg"] {
+    background-color: var(--muharrir-blue-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="blue"] {
+    background-color: var(--muharrir-blue-bg);
+    color: var(--muharrir-blue-fg);
+  }
+  :where(.muharrir-prose) [data-color="purple"] {
+    color: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-prose) [data-bg="purple-bg"] {
+    background-color: var(--muharrir-purple-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="purple"] {
+    background-color: var(--muharrir-purple-bg);
+    color: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-prose) [data-color="pink"] {
+    color: var(--muharrir-pink-fg);
+  }
+  :where(.muharrir-prose) [data-bg="pink-bg"] {
+    background-color: var(--muharrir-pink-bg);
+  }
+  :where(.muharrir-prose) mark[data-color="pink"] {
+    background-color: var(--muharrir-pink-bg);
+    color: var(--muharrir-pink-fg);
+  }
+  :where(.muharrir-prose) [data-indent="1"] {
+    margin-inline-start: 1.5em;
+  }
+  :where(.muharrir-prose) [data-indent="2"] {
+    margin-inline-start: 3em;
+  }
+  :where(.muharrir-prose) [data-indent="3"] {
+    margin-inline-start: 4.5em;
+  }
+  :where(.muharrir-prose) [data-indent="4"] {
+    margin-inline-start: 6em;
+  }
+  :where(.muharrir-prose) [data-indent="5"] {
+    margin-inline-start: 7.5em;
+  }
+  :where(.muharrir-prose) [data-indent="6"] {
+    margin-inline-start: 9em;
+  }
+  :where(.muharrir-prose) [data-indent="7"] {
+    margin-inline-start: 10.5em;
+  }
+  :where(.muharrir-prose) [data-indent="8"] {
+    margin-inline-start: 12em;
+  }
+}

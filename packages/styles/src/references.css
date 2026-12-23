@@ -1,0 +1,374 @@
+/* Links between notes, #tags and due dates (`features/note-link`, `tag`, `due`): soft accent squircles, never pills. */
+/* A labeled due chip's size, fixed on the chip (registered, so `1em` is resolved there, not inside its hidden words). */
+@property --muharrir-due-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+@layer muharrir.content {
+  :where(.muharrir-root) {
+    --muharrir-ref-bg: color-mix(in srgb, var(--muharrir-accent) 12%, transparent);
+    --muharrir-ref-bg-hover: color-mix(in srgb, var(--muharrir-accent) 20%, transparent);
+    --muharrir-ref-fg: color-mix(in srgb, var(--muharrir-accent) 70%, var(--muharrir-fg));
+    --muharrir-icon-due: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='5.5' width='16' height='14.5' rx='4'/%3E%3Cpath d='M8.5 3.5v4M15.5 3.5v4M4 10.5h16'/%3E%3C/svg%3E");
+    --muharrir-icon-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.75'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0'/%3E%3C/svg%3E");
+    --muharrir-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  }
+  :where(.muharrir-prose .muharrir-note-link) {
+    display: inline;
+    padding-block: 0.05em;
+    padding-inline: 0.3em 0.35em;
+    color: var(--muharrir-fg);
+    background: var(--muharrir-ref-bg);
+    border-radius: var(--muharrir-radius-md);
+    text-decoration: none;
+    box-decoration-break: clone;
+    cursor: pointer;
+    transition: background-color var(--muharrir-duration-fast) ease;
+  }
+  :where(.muharrir-prose .muharrir-note-link)::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-end: 0.25em;
+    vertical-align: -0.05em;
+    background: var(--muharrir-ref-fg);
+    mask: var(--muharrir-icon-file) center / contain no-repeat;
+  }
+  :where(.muharrir-prose .muharrir-note-link:hover) {
+    background: var(--muharrir-ref-bg-hover);
+  }
+  :where(.muharrir-prose .muharrir-note-link.ProseMirror-selectednode) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-prose .muharrir-note-link[data-note-id=""]) {
+    color: var(--muharrir-fg-muted);
+    text-decoration: line-through;
+  }
+  :where(.muharrir-prose .muharrir-tag) {
+    padding-inline: 0.15em;
+    color: var(--muharrir-ref-fg);
+    background: var(--muharrir-ref-bg);
+    border-radius: var(--muharrir-radius-sm);
+    box-decoration-break: clone;
+  }
+  /* A soft squircle that never changes the line's height (inline padding only), with a calm press. */
+  :where(.muharrir-prose .muharrir-due) {
+    padding-inline: 0.3em;
+    color: var(--muharrir-ref-fg);
+    background: var(--muharrir-ref-bg);
+    border-radius: var(--muharrir-radius-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--muharrir-duration-fast) var(--muharrir-ease-out);
+    box-decoration-break: clone;
+  }
+  :where(.muharrir-prose .muharrir-due:hover) {
+    background: var(--muharrir-ref-bg-hover);
+  }
+  :where(.muharrir-prose .muharrir-due:active) {
+    background: color-mix(in srgb, var(--muharrir-accent) 26%, transparent);
+  }
+  /* A host's label (`due.label`) stands in for the words as typed, which stay in the text but take no room. */
+  :where(.muharrir-prose .muharrir-due) {
+    --muharrir-due-size: 1em;
+  }
+  :where(.muharrir-prose .muharrir-due__words) {
+    font-size: 0;
+  }
+  :where(.muharrir-prose .muharrir-due__words[data-label])::before {
+    font-size: var(--muharrir-due-size);
+    content: attr(data-label);
+  }
+  :where(.muharrir-prose li[data-checked="true"] > div > :not(ul, ol) .muharrir-due) {
+    color: var(--muharrir-fg-muted);
+    background: transparent;
+  }
+}
+
+@layer muharrir.ui {
+  /* The `[[` picker's rows: a drawn page for a note, a plus for "New note". */
+  :where(.muharrir-inline-note) {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: var(--muharrir-fg-muted);
+    mask: var(--muharrir-icon-file) center / contain no-repeat;
+  }
+  :where(.muharrir-inline-note[data-kind="new"]) {
+    background: var(--muharrir-accent);
+    mask-image: var(--muharrir-icon-plus);
+  }
+  :where(.muharrir-inline-note[data-kind="date"]) {
+    mask-image: var(--muharrir-icon-due);
+  }
+  :where(.muharrir-inline-note[data-kind="person"]) {
+    mask-image: var(--muharrir-icon-person);
+  }
+  /* The `@` menu's due rows: a drawn calendar page in the accent. */
+  :where(.muharrir-inline-note[data-kind="due"]) {
+    background: var(--muharrir-accent);
+    mask-image: var(--muharrir-icon-due);
+  }
+}
+
+@layer muharrir.ui {
+  /* The date popover of a due chip: a month, quick picks, a time and Remove. Soft squares, never pills. */
+  :where(.muharrir-due-pop) {
+    display: grid;
+    gap: var(--muharrir-space-2);
+    inline-size: min(17.5rem, calc(100vw - var(--muharrir-space-6)));
+    padding: var(--muharrir-space-3);
+  }
+  :where(.muharrir-due-pop__head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-due-pop__month) {
+    font-size: var(--muharrir-text-sm);
+    font-weight: 600;
+  }
+  :where(
+    .muharrir-due-pop__step,
+    .muharrir-due-pop__day,
+    .muharrir-due-pop__pick,
+    .muharrir-due-pop__remove
+  ) {
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--muharrir-duration-fast) var(--muharrir-ease-out);
+  }
+  :where(.muharrir-due-pop__step) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: var(--muharrir-fg-muted);
+  }
+  /* A chevron that points to its side of the line, in either direction. */
+  :where(.muharrir-due-pop__step)::before {
+    content: "";
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-block-end: 1.5px solid currentColor;
+  }
+  :where(.muharrir-due-pop__step[data-side="start"])::before {
+    border-inline-start: 1.5px solid currentColor;
+    rotate: 45deg;
+    translate: 0.1rem 0;
+  }
+  :where(.muharrir-due-pop__step[data-side="end"])::before {
+    border-inline-end: 1.5px solid currentColor;
+    rotate: -45deg;
+    translate: -0.1rem 0;
+  }
+  :where(.muharrir-due-pop__step[data-side="start"]:dir(rtl))::before {
+    rotate: -45deg;
+    translate: -0.1rem 0;
+  }
+  :where(.muharrir-due-pop__step[data-side="end"]:dir(rtl))::before {
+    rotate: 45deg;
+    translate: 0.1rem 0;
+  }
+  :where(.muharrir-due-pop__grid) {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  :where(.muharrir-due-pop__weekday) {
+    padding-block: var(--muharrir-space-1);
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-xs);
+    text-align: center;
+  }
+  :where(.muharrir-due-pop__day) {
+    aspect-ratio: 1;
+    font-size: var(--muharrir-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-due-pop__day[data-outside]) {
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-due-pop__day[data-today]) {
+    color: var(--muharrir-accent);
+    font-weight: 600;
+  }
+  :where(.muharrir-due-pop__step, .muharrir-due-pop__day, .muharrir-due-pop__remove):hover {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-due-pop__day[aria-pressed="true"]) {
+    background: var(--muharrir-accent);
+    color: var(--muharrir-fg-on-accent);
+  }
+  :where(.muharrir-due-pop__day[aria-pressed="true"]):hover {
+    background: var(--muharrir-accent-hover);
+  }
+  :where(.muharrir-due-pop__picks) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-due-pop__pick) {
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    text-align: start;
+    background: var(--muharrir-bg-muted);
+    font-size: var(--muharrir-text-sm);
+  }
+  /* A tile: its name, and the day it stands for beneath it in the reader's words. */
+  :where(.muharrir-due-pop__picks .muharrir-due-pop__pick) {
+    display: grid;
+    gap: 1px;
+    padding-block: var(--muharrir-space-1);
+  }
+  :where(.muharrir-due-pop__pick-date) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-due-pop__pick[aria-pressed="true"] .muharrir-due-pop__pick-date) {
+    color: inherit;
+    opacity: 0.85;
+  }
+  :where(.muharrir-due-pop__pick):hover {
+    background: var(--muharrir-accent-subtle);
+  }
+  :where(.muharrir-due-pop__time) {
+    display: grid;
+    gap: var(--muharrir-space-1);
+    container: muharrir-due-time / inline-size;
+  }
+  /* The field keeps the whole row; its reading is a quiet hint inside it, at the end side in either direction. */
+  :where(.muharrir-due-pop__time-row) {
+    position: relative;
+    display: grid;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-due-pop__time-field) {
+    min-inline-size: 0;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg);
+    font: inherit;
+    font-size: var(--muharrir-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(
+    .muharrir-due-pop__time-field:has(+ .muharrir-due-pop__time-read:not(:empty, [data-bad]))
+  ) {
+    padding-inline-end: 5.5rem;
+  }
+  :where(.muharrir-due-pop__time-field)::placeholder {
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-due-pop__time-field[aria-invalid="true"]) {
+    border-color: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-due-pop__time-read) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--muharrir-space-2);
+    display: flex;
+    align-items: center;
+    max-inline-size: 5rem;
+    overflow: hidden;
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  :where(.muharrir-due-pop__time-read:empty) {
+    display: none;
+  }
+  :where(.muharrir-due-pop__time-read[data-bad]) {
+    position: static;
+    max-inline-size: none;
+    color: var(--muharrir-red-fg);
+    white-space: normal;
+  }
+  /* Four quick times share a row; "No time" is a fifth when the row has room for it, else a bar beneath. */
+  :where(.muharrir-due-pop__times) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-due-pop__times .muharrir-due-pop__pick) {
+    padding-inline: var(--muharrir-space-1);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  :where(.muharrir-due-pop__pick[data-clear]) {
+    grid-column: 1 / -1;
+    color: var(--muharrir-fg-muted);
+  }
+  @container muharrir-due-time (inline-size >= 22rem) {
+    :where(.muharrir-due-pop__times) {
+      grid-template-columns: repeat(4, 1fr) auto;
+    }
+    :where(.muharrir-due-pop__pick[data-clear]) {
+      grid-column: auto;
+      padding-inline: var(--muharrir-space-2);
+    }
+  }
+  :where(.muharrir-due-pop__pick[aria-pressed="true"]) {
+    background: var(--muharrir-accent);
+    color: var(--muharrir-fg-on-accent);
+  }
+  :where(.muharrir-due-pop__foot) {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: var(--muharrir-space-2);
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-due-pop__remove) {
+    white-space: nowrap;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    color: var(--muharrir-red-fg);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-due-pop button, .muharrir-due-pop input):focus-visible {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  /* By finger every day, arrow and time is a 44 px target (a day is as wide as a seventh of a 320 px window allows). */
+  @media (pointer: coarse) {
+    :where(.muharrir-due-pop) {
+      inline-size: min(20rem, calc(100vw - 2.75rem));
+      padding: 0;
+    }
+    :where(.muharrir-due-pop__step) {
+      inline-size: 44px;
+      block-size: 44px;
+    }
+    :where(.muharrir-due-pop__day) {
+      aspect-ratio: auto;
+      min-block-size: 44px;
+    }
+    :where(.muharrir-due-pop__grid) {
+      gap: 0;
+    }
+    :where(
+        .muharrir-due-pop__pick,
+        .muharrir-due-pop__times .muharrir-due-pop__pick,
+        .muharrir-due-pop__time-field,
+        .muharrir-due-pop__remove
+      ) {
+      min-block-size: 44px;
+    }
+    :where(.muharrir-due-pop__time-field) {
+      font-size: max(1rem, 16px);
+    }
+  }
+}

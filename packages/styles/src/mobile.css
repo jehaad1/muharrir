@@ -1,0 +1,129 @@
+@layer muharrir.ui {
+  /* Safe areas (notch, home indicator): from the platform, or set inline by hosts that know better (Expo `safeArea`). */
+  :where(.muharrir-root) {
+    --muharrir-safe-top: env(safe-area-inset-top, 0px);
+    --muharrir-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --muharrir-safe-left: env(safe-area-inset-left, 0px);
+    --muharrir-safe-right: env(safe-area-inset-right, 0px);
+    --muharrir-safe-inline-start: var(--muharrir-safe-left);
+    --muharrir-safe-inline-end: var(--muharrir-safe-right);
+  }
+  /* Hosts that know the OS preference (Expo webviews) can force reduced motion: every animation reads these tokens. */
+  :where(.muharrir-root[data-muharrir-motion="reduce"]) {
+    --muharrir-duration-fast: 0ms;
+    --muharrir-duration-base: 0ms;
+    --muharrir-duration-slow: 0ms;
+  }
+  :where(.muharrir-root:dir(rtl)) {
+    --muharrir-safe-inline-start: var(--muharrir-safe-right);
+    --muharrir-safe-inline-end: var(--muharrir-safe-left);
+  }
+  /* MobileToolbar: docked above the on-screen keyboard (`--muharrir-keyboard-inset` is set inline from visualViewport). */
+  :where(.muharrir-root .muharrir-mobile-toolbar) {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: var(--muharrir-keyboard-inset, 0px);
+    z-index: var(--muharrir-z-popover);
+    display: flex;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+    padding-block: var(--muharrir-space-1);
+    padding-block-end: calc(var(--muharrir-space-1) + var(--muharrir-safe-bottom, 0px));
+    padding-inline: max(var(--muharrir-space-2), var(--muharrir-safe-inline-start, 0px))
+      max(var(--muharrir-space-2), var(--muharrir-safe-inline-end, 0px));
+    color: var(--muharrir-fg);
+    background: var(--muharrir-bg-elevated);
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+    box-shadow: var(--muharrir-shadow-md);
+    font-family: var(--muharrir-font-ui);
+    touch-action: manipulation;
+  }
+  /* Touch behavior of the editing surface: no double-tap zoom delay, no pull-to-refresh chaining, stable text size. */
+  :where(.muharrir-root .muharrir-editor-body) {
+    overscroll-behavior: contain;
+    touch-action: manipulation;
+  }
+  :where(.muharrir-root .muharrir-prose) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Room below the content for the docked toolbar (set by the MobileToolbar while it is open). */
+  :where(.muharrir-root .muharrir-editor-body)::after {
+    display: block;
+    block-size: var(--muharrir-scroll-pad-end, 0px);
+    content: "";
+  }
+  :where(.muharrir-root .muharrir-mobile-toolbar:not([data-ready])) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  :where(.muharrir-root .muharrir-mobile-scroll) {
+    display: flex;
+    flex: 1;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+    min-inline-size: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Fade masks hint at more controls on either side (logical, so they follow the direction). */
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      var(--muharrir-fg) var(--muharrir-space-3),
+      var(--muharrir-fg) calc(100% - var(--muharrir-space-3)),
+      transparent 100%
+    );
+  }
+  :where(.muharrir-root .muharrir-mobile-toolbar:dir(rtl) .muharrir-mobile-scroll) {
+    mask-image: linear-gradient(
+      to left,
+      transparent 0,
+      var(--muharrir-fg) var(--muharrir-space-3),
+      var(--muharrir-fg) calc(100% - var(--muharrir-space-3)),
+      transparent 100%
+    );
+  }
+  :where(.muharrir-root .muharrir-mobile-scroll::-webkit-scrollbar) {
+    display: none;
+  }
+  :where(.muharrir-root .muharrir-mobile-toolbar .muharrir-btn) {
+    flex: none;
+    min-inline-size: var(--muharrir-hit-target, 44px);
+    min-block-size: var(--muharrir-hit-target, 44px);
+  }
+  /* The block handle's place on touch: dragging it moves the block, never the page. */
+  :where(.muharrir-root .muharrir-mobile-toolbar .muharrir-grip) {
+    color: var(--muharrir-fg-muted);
+    touch-action: none;
+  }
+  /* Buttons at one even distance: whichever starts the row, the last one in it is whole. */
+  :where(.muharrir-root .muharrir-mobile-scroll .muharrir-toolbar-sep) {
+    display: none;
+  }
+  :where(.muharrir-root .muharrir-mobile-scroll .muharrir-toolbar-group) {
+    gap: var(--muharrir-space-1);
+  }
+  /* The row stops at a whole button (react/geometry/whole-items.ts) and scrolls from button to button. */
+  :where(.muharrir-root .muharrir-mobile-scroll .muharrir-btn) {
+    scroll-snap-align: start;
+  }
+  :where(.muharrir-root .muharrir-mobile-hide) {
+    margin-inline-start: auto;
+  }
+  :where(.muharrir-root .muharrir-mobile-toolbar .muharrir-toolbar-sep) {
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.muharrir-root .muharrir-mobile-toolbar[data-ready]) {
+      animation: muharrir-sheet-in var(--muharrir-duration-base) var(--muharrir-ease-out);
+    }
+  }
+  @keyframes muharrir-sheet-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}

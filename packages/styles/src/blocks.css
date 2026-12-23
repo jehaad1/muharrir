@@ -1,0 +1,438 @@
+@layer muharrir.content {
+  /* Callout ------------------------------------------------------------------------------------------------ */
+  :where(.muharrir-prose .muharrir-callout) {
+    --_bg: var(--muharrir-blue-bg);
+    --_fg: var(--muharrir-blue-fg);
+    display: flex;
+    gap: var(--muharrir-space-3);
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    background: var(--_bg);
+    border: var(--muharrir-border-width) solid color-mix(in oklab, var(--_fg) 30%, transparent);
+    border-radius: var(--muharrir-radius-md);
+    color: var(--muharrir-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="success"]) {
+    --_bg: var(--muharrir-green-bg);
+    --_fg: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="warning"]) {
+    --_bg: var(--muharrir-yellow-bg);
+    --_fg: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="danger"]) {
+    --_bg: var(--muharrir-red-bg);
+    --_fg: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="note"]) {
+    --_bg: var(--muharrir-purple-bg);
+    --_fg: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="tip"]) {
+    --_bg: var(--muharrir-orange-bg);
+    --_fg: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="neutral"]) {
+    --_bg: var(--muharrir-gray-bg);
+    --_fg: var(--muharrir-gray-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="red"]) {
+    --_bg: var(--muharrir-red-bg);
+    --_fg: var(--muharrir-red-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="orange"]) {
+    --_bg: var(--muharrir-orange-bg);
+    --_fg: var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="yellow"]) {
+    --_bg: var(--muharrir-yellow-bg);
+    --_fg: var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="green"]) {
+    --_bg: var(--muharrir-green-bg);
+    --_fg: var(--muharrir-green-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="blue"]) {
+    --_bg: var(--muharrir-blue-bg);
+    --_fg: var(--muharrir-blue-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="purple"]) {
+    --_bg: var(--muharrir-purple-bg);
+    --_fg: var(--muharrir-purple-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="pink"]) {
+    --_bg: var(--muharrir-pink-bg);
+    --_fg: var(--muharrir-pink-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="gray"]) {
+    --_bg: var(--muharrir-gray-bg);
+    --_fg: var(--muharrir-gray-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="custom"][data-color="brown"]) {
+    --_bg: var(--muharrir-brown-bg);
+    --_fg: var(--muharrir-brown-fg);
+  }
+  :where(.muharrir-prose .muharrir-callout__icon) {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin-block-start: 0.1em;
+    color: var(--_fg);
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+    text-align: center;
+    user-select: none;
+  }
+  /* Default glyph per variant (a mask so it follows the variant color; no external assets). */
+  :where(.muharrir-prose .muharrir-callout__icon:empty)::before {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background: currentcolor;
+    content: "";
+    mask:
+      var(
+        --_glyph,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E")
+      )
+      center / 1.25rem no-repeat;
+  }
+  :where(
+    .muharrir-prose .muharrir-callout[data-variant="warning"],
+    .muharrir-prose .muharrir-callout[data-variant="danger"]
+  ) {
+    --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3z'/%3E%3Cpath d='M12 10v4M12 17h.01'/%3E%3C/svg%3E");
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="success"]) {
+    --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l3 3 5-6'/%3E%3C/svg%3E");
+  }
+  :where(.muharrir-prose .muharrir-callout[data-variant="tip"]) {
+    --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z'/%3E%3C/svg%3E");
+  }
+  :where(.muharrir-prose .muharrir-callout__body) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  :where(.muharrir-prose .muharrir-callout__body > :not(:first-child)) {
+    margin-block-start: var(--muharrir-block-gap);
+  }
+
+  /* Quote variants --------------------------------------------------------------------------------------- */
+  :where(.muharrir-prose blockquote[data-variant="large"]) {
+    border-inline-start-width: 4px;
+    color: var(--muharrir-fg);
+    font-size: 1.25em;
+    line-height: var(--muharrir-lh-tight);
+  }
+  :where(.muharrir-prose blockquote[data-variant="minimal"]) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    font-style: italic;
+  }
+  :where(.muharrir-prose blockquote[data-cite])::after {
+    display: block;
+    margin-block-start: var(--muharrir-space-2);
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-sm);
+    font-style: normal;
+    content: "— " attr(data-cite);
+  }
+
+  /* Toggle (static <details> and the editing view) ------------------------------------------------------- */
+  :where(.muharrir-prose .muharrir-toggle) {
+    margin-block: 0;
+  }
+  :where(.muharrir-prose .muharrir-toggle__summary) {
+    cursor: pointer;
+    font-weight: 500;
+  }
+  :where(.muharrir-prose details.muharrir-toggle > summary) {
+    list-style-position: outside;
+  }
+  :where(.muharrir-prose .muharrir-toggle__content) {
+    padding-inline-start: var(--muharrir-space-6);
+  }
+  :where(.muharrir-prose .muharrir-toggle__content > :not(:first-child)) {
+    margin-block-start: var(--muharrir-block-gap);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-level="1"] > .muharrir-toggle__summary) {
+    font-size: var(--muharrir-h1-size);
+    font-weight: var(--muharrir-h1-weight);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-level="2"] > .muharrir-toggle__summary) {
+    font-size: var(--muharrir-h2-size);
+    font-weight: var(--muharrir-h2-weight);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-level="3"] > .muharrir-toggle__summary) {
+    font-size: var(--muharrir-h3-size);
+    font-weight: var(--muharrir-h3-weight);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-level="4"] > .muharrir-toggle__summary) {
+    font-size: var(--muharrir-h4-size);
+    font-weight: var(--muharrir-h4-weight);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-level="5"] > .muharrir-toggle__summary),
+  :where(.muharrir-prose .muharrir-toggle[data-level="6"] > .muharrir-toggle__summary) {
+    font-size: var(--muharrir-h5-size);
+    font-weight: var(--muharrir-h5-weight);
+  }
+
+  /* Columns ---------------------------------------------------------------------------------------------- */
+  :where(.muharrir-prose .muharrir-columns) {
+    --_gap: var(--muharrir-space-6);
+    display: flex;
+    gap: var(--_gap);
+  }
+  :where(.muharrir-prose .muharrir-columns[data-gap="sm"]) {
+    --_gap: var(--muharrir-space-3);
+  }
+  :where(.muharrir-prose .muharrir-columns[data-gap="lg"]) {
+    --_gap: var(--muharrir-space-10);
+  }
+  :where(.muharrir-prose .muharrir-column) {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  :where(.muharrir-prose .muharrir-column > :not(:first-child)) {
+    margin-block-start: var(--muharrir-block-gap);
+  }
+  @media (max-width: 40rem) {
+    :where(.muharrir-prose .muharrir-columns) {
+      flex-direction: column;
+    }
+  }
+
+  /* Page break, math, table of contents ------------------------------------------------------------------ */
+  :where(.muharrir-prose .muharrir-page-break) {
+    block-size: 0;
+    margin-block: var(--muharrir-space-6);
+    border-block-start: 2px dashed var(--muharrir-border-strong);
+    break-after: page;
+    page-break-after: always;
+  }
+  :where(.muharrir-prose .muharrir-math) {
+    font-family: var(--muharrir-font-mono);
+  }
+  :where(.muharrir-prose div.muharrir-math) {
+    padding: var(--muharrir-space-3);
+    overflow-x: auto;
+    background: var(--muharrir-bg-subtle);
+    border-radius: var(--muharrir-radius-md);
+    direction: ltr;
+    text-align: center;
+  }
+  :where(.muharrir-prose span.muharrir-math) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  /* EC-BID-04: the block under the caret says how its first letter reads (`data-auto-dir`, editor DOM only). Blink
+     moves the caret and extends a selection by `direction`, which `unicode-bidi: plaintext` does not change. It is no
+     `dir` attribute because hosts match `[dir]`; these are layered, so a host rule still wins. */
+  :where(.muharrir-prose) [data-auto-dir="rtl"] {
+    direction: rtl;
+  }
+  :where(.muharrir-prose) [data-auto-dir="ltr"] {
+    direction: ltr;
+  }
+  /* A line with no letter yet has no way of its own and `plaintext` would send it to the left. An empty block takes
+     the way it inherits; the editor marks the others (`data-auto-lines`) with the way of the text before them. */
+  :where(.muharrir-prose)
+  :is(p, h1, h2, h3, h4, h5, h6, summary):is(
+    [data-auto-lines],
+    :has(> br.ProseMirror-trailingBreak:only-child)
+  ) {
+    unicode-bidi: isolate;
+  }
+  /* An item that reads the other way from its list keeps its marker at its own start: the list's indent moves over. */
+  :where(.muharrir-prose :is(ul:not([data-type="taskList"]), ol) > li[data-auto-dir]) {
+    margin-inline: 1.6em -1.6em;
+  }
+  /* EC-BID-03: inline code reads in the direction of its own first letter, sealed off from the line around it.
+     Inherited right-to-left, "x = -1;" would show its semicolon before the x. A code block and math keep
+     their own direction. */
+  :where(.muharrir-prose :not(pre, .muharrir-math) > code) {
+    unicode-bidi: plaintext;
+  }
+  :where(.muharrir-prose .muharrir-math code) {
+    padding: 0;
+    background: transparent;
+  }
+  :where(.muharrir-prose .muharrir-math) {
+    cursor: pointer;
+  }
+  :where(.muharrir-prose span.muharrir-math) {
+    padding-inline: 0.15em;
+    border-radius: var(--muharrir-radius-sm);
+  }
+  :where(.muharrir-prose .muharrir-math:hover) {
+    background: var(--muharrir-bg-muted);
+  }
+  :where(.muharrir-prose .muharrir-math.ProseMirror-selectednode) {
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-prose .muharrir-math__empty) {
+    color: var(--muharrir-fg-subtle);
+    font-family: var(--muharrir-font-sans, inherit);
+    font-style: italic;
+  }
+  /* The TeX field, under the live preview while an equation is being edited. */
+  :where(.muharrir-prose .muharrir-math__edit) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    margin-block-start: var(--muharrir-space-2);
+    text-align: start;
+    cursor: auto;
+  }
+  :where(.muharrir-prose span.muharrir-math.is-editing) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    vertical-align: top;
+    min-inline-size: 16em;
+    padding: var(--muharrir-space-2);
+    background: var(--muharrir-bg-subtle);
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-prose .muharrir-math__field) {
+    inline-size: 100%;
+    min-block-size: 2.2em;
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    resize: none;
+    overflow: hidden;
+    color: var(--muharrir-fg);
+    font: inherit;
+    font-family: var(--muharrir-font-mono);
+    font-size: 0.9em;
+    line-height: 1.5;
+    background: var(--muharrir-bg);
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    box-shadow: inset 0 0 0 1px var(--muharrir-border);
+    outline: none;
+  }
+  :where(.muharrir-prose .muharrir-math__field:focus) {
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-prose .muharrir-math__hint) {
+    color: var(--muharrir-fg-subtle);
+    font-family: var(--muharrir-font-sans, inherit);
+    font-size: 0.75em;
+  }
+  :where(.muharrir-prose nav.muharrir-toc) {
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    background: var(--muharrir-bg-subtle);
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-prose nav.muharrir-toc ol) {
+    margin: 0;
+    padding-inline-start: var(--muharrir-space-4);
+    list-style: none;
+  }
+  :where(.muharrir-prose nav.muharrir-toc a) {
+    color: var(--muharrir-fg-muted);
+    text-decoration: none;
+  }
+  :where(.muharrir-prose nav.muharrir-toc a:hover) {
+    color: var(--muharrir-accent);
+    text-decoration: underline;
+  }
+  @media print {
+    :where(.muharrir-prose .muharrir-page-break) {
+      border: 0;
+    }
+  }
+}
+
+@layer muharrir.content {
+  :where(.muharrir-prose nav.muharrir-toc .muharrir-toc__empty) {
+    margin: 0;
+    color: var(--muharrir-fg-subtle);
+  }
+}
+
+@layer muharrir.content {
+  /* Tables --------------------------------------------------------------------------------------------------- */
+  :where(.muharrir-prose .tableWrapper) {
+    /* Scrolls horizontally instead of overflowing the page; scrolling starts at the inline-start edge (also in RTL). */
+    max-inline-size: 100%;
+    margin-block: var(--muharrir-space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  :where(.muharrir-prose table) {
+    min-inline-size: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  :where(.muharrir-prose th, .muharrir-prose td) {
+    position: relative;
+    min-inline-size: var(--muharrir-control-md);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  :where(.muharrir-prose th) {
+    background: var(--muharrir-gray-bg);
+    font-weight: 600;
+  }
+  :where(.muharrir-prose th, .muharrir-prose td)[data-bg] {
+    color: var(--muharrir-fg);
+  }
+  :where(.muharrir-prose td > :first-child, .muharrir-prose th > :first-child) {
+    margin-block-start: 0;
+  }
+  :where(.muharrir-prose td > :last-child, .muharrir-prose th > :last-child) {
+    margin-block-end: 0;
+  }
+  /* A selection of several cells (`CellSelection`): tint, and hide the native text selection inside. */
+  :where(.muharrir-prose .selectedCell)::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--muharrir-selection-bg);
+    content: "";
+    pointer-events: none;
+  }
+  :where(.muharrir-prose .selectedCell) ::selection {
+    background: transparent;
+  }
+  /* Column resize: the cursor over a border is set by the controller (`data-col-resize`). */
+  :where(.muharrir-prose [data-col-resize]) {
+    cursor: col-resize;
+  }
+  :where(.muharrir-prose [data-col-resize] *) {
+    cursor: col-resize;
+  }
+  :where(.muharrir-prose [data-col-resizing]) {
+    user-select: none;
+  }
+  @media print {
+    :where(.muharrir-prose table) {
+      min-inline-size: 0;
+      inline-size: 100%;
+    }
+    :where(.muharrir-prose tr) {
+      break-inside: avoid;
+    }
+    :where(.muharrir-prose thead) {
+      display: table-header-group;
+    }
+  }
+
+  /* A React-rendered block that threw (EC-RCT-04): the rest of the document keeps working. */
+  :where(.muharrir-block-error) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    background: var(--muharrir-bg-subtle);
+    border: var(--muharrir-border-width) dashed var(--muharrir-danger);
+    border-radius: var(--muharrir-radius-md);
+    color: var(--muharrir-fg);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+  }
+}

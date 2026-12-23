@@ -1,0 +1,350 @@
+@layer muharrir.ui {
+  /* Editor shell */
+  :where(.muharrir-editor) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background: var(--muharrir-bg);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-lg);
+  }
+  :where(.muharrir-editor[data-frame="none"]) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  :where(.muharrir-editor:focus-within) {
+    border-color: var(--muharrir-border-strong);
+  }
+  :where(.muharrir-editor-body) {
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    padding-inline: var(--muharrir-gutter);
+    overflow: auto;
+  }
+  /* With a mouse the block grip stands beside the text: a narrow editor keeps just enough margin for it. */
+  @media (pointer: fine) {
+    :where(
+        .muharrir-editor[data-preset="blocks"],
+        .muharrir-editor[data-preset="article"],
+        .muharrir-editor[data-preset="document"]
+      )
+      > :where(.muharrir-editor-body) {
+      padding-inline: max(
+        var(--muharrir-gutter),
+        calc(var(--muharrir-handle-size) + var(--muharrir-space-3))
+      );
+    }
+  }
+  :where(.muharrir-editor-body > .muharrir-prose) {
+    inline-size: 100%;
+    max-inline-size: var(--muharrir-content-width);
+    margin-inline: auto;
+  }
+  /* Room to click into. A document shown without an editor is only as tall as its text. */
+  :where(.muharrir-editor-body > .muharrir-prose) {
+    min-block-size: 8em;
+  }
+  :where(.muharrir-editor[data-preset="inline"]) .muharrir-prose {
+    min-block-size: 0;
+    padding-block: var(--muharrir-space-2);
+  }
+  :where(
+      .muharrir-editor[data-preset="mini"],
+      .muharrir-editor[data-preset="chat"],
+      .muharrir-editor[data-preset="comment"]
+    )
+    .muharrir-prose {
+    min-block-size: 3.25em;
+    padding-block: var(--muharrir-space-2);
+  }
+  :where(
+    .muharrir-editor[data-preset="mini"],
+    .muharrir-editor[data-preset="chat"],
+    .muharrir-editor[data-preset="comment"],
+    .muharrir-editor[data-preset="inline"]
+  ) {
+    --muharrir-content-width: 100%;
+  }
+  :where(.muharrir-editor[data-width="narrow"]) {
+    --muharrir-content-width: var(--muharrir-width-narrow);
+  }
+  :where(.muharrir-editor[data-width="wide"]) {
+    --muharrir-content-width: var(--muharrir-width-wide);
+  }
+  :where(.muharrir-editor[data-width="full"]) {
+    --muharrir-content-width: 100%;
+  }
+
+  /* Buttons */
+  :where(.muharrir-btn) {
+    display: inline-flex;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--muharrir-control-md);
+    block-size: var(--muharrir-control-md);
+    padding-block: 0;
+    padding-inline: var(--muharrir-space-3);
+    background: transparent;
+    border: 0;
+    border-radius: var(--muharrir-radius-md);
+    color: var(--muharrir-fg);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background var(--muharrir-duration-fast) var(--muharrir-ease-out),
+      color var(--muharrir-duration-fast) var(--muharrir-ease-out),
+      scale var(--muharrir-duration-fast) var(--muharrir-ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(.muharrir-btn:hover:not(:disabled)) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-btn:active:not(:disabled, [aria-disabled="true"])) {
+    background: var(--muharrir-active);
+    scale: var(--muharrir-press-scale);
+  }
+  :where(
+    .muharrir-btn[aria-pressed="true"],
+    .muharrir-btn[aria-expanded="true"],
+    .muharrir-btn[data-active="true"]
+  ) {
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-btn:disabled, .muharrir-btn[aria-disabled="true"]) {
+    color: var(--muharrir-fg-subtle);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  :where(.muharrir-btn[data-variant="primary"]) {
+    background: var(--muharrir-accent);
+    color: var(--muharrir-fg-on-accent);
+  }
+  :where(.muharrir-btn[data-variant="primary"]:hover:not(:disabled)) {
+    background: var(--muharrir-accent-hover);
+  }
+  :where(.muharrir-btn[data-variant="outline"]) {
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+  }
+  :where(.muharrir-btn[data-icon-only]) {
+    padding-inline: 0;
+    inline-size: var(--muharrir-hit-target);
+    block-size: var(--muharrir-hit-target);
+  }
+  /* The block handle stands in the margin: its buttons have a size of their own (here, after the icon button's). */
+  :where(.muharrir-root .muharrir-handle .muharrir-btn) {
+    min-inline-size: 0;
+    inline-size: var(--muharrir-handle-size);
+    block-size: var(--muharrir-handle-size);
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-icon) {
+    display: block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :where(.muharrir-icon[data-mirror]) {
+    transform: scaleX(1);
+  }
+  :where(:dir(rtl) .muharrir-icon[data-mirror]) {
+    transform: scaleX(-1);
+  }
+
+  /* Text color button: the letter with a bar in the current color (the toolbar never changes size). */
+  :where(.muharrir-color-button) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  :where(.muharrir-color-button .muharrir-icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(.muharrir-color-bar) {
+    inline-size: 1rem;
+    block-size: 3px;
+    border-radius: var(--muharrir-radius-full);
+    box-shadow: inset 0 0 0 1px var(--muharrir-border);
+  }
+
+  /* Toolbar */
+  /* A toolbar never wraps: what does not fit collapses into the trailing "more" button (react/geometry/toolbar-fit.ts). */
+  :where(.muharrir-toolbar) {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+    overflow: hidden;
+    /* The width comes from the page, never from the sum of the items (those collapse instead of pushing the layout wide). */
+    contain: inline-size;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    background: var(--muharrir-bg);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  :where(.muharrir-toolbar[data-sticky]) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--muharrir-z-handle);
+  }
+  :where(.muharrir-toolbar > *) {
+    flex: none;
+  }
+  :where(.muharrir-toolbar-cell) {
+    display: flex;
+    align-items: center;
+  }
+  /* Not fitting: kept in the page (so it can be measured and keeps its state) but out of sight and out of reach. */
+  :where(.muharrir-toolbar [data-overflow]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  :where(.muharrir-toolbar .muharrir-toolbar-more) {
+    inline-size: 2.75rem;
+    margin-inline-start: auto;
+  }
+  :where(.muharrir-toolbar .muharrir-toolbar-more[hidden]) {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-toolbar .muharrir-toolbar-more) {
+      block-size: 2.75rem;
+    }
+  }
+  :where(.muharrir-toolbar-group) {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+  :where(.muharrir-toolbar-sep) {
+    inline-size: var(--muharrir-border-width);
+    block-size: 1.25rem;
+    margin-block: 0;
+    margin-inline: var(--muharrir-space-1);
+    background: var(--muharrir-border);
+    border: 0;
+  }
+
+  /* Status bar */
+  :where(.muharrir-status) {
+    display: flex;
+    gap: var(--muharrir-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--muharrir-space-1) var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+
+  :where(.muharrir-status .muharrir-status__a11y) {
+    color: var(--muharrir-fg);
+    font-weight: 600;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+
+  /* Compliance watermark slot: a diagonal tiling label that never takes pointer events and never enters the document. */
+  :where(.muharrir-root .muharrir-watermark) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: var(--muharrir-z-handle);
+  }
+  :where(.muharrir-root .muharrir-watermark__grid) {
+    position: absolute;
+    inset-block-start: -50%;
+    inset-inline-start: -50%;
+    inline-size: 200%;
+    block-size: 200%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: space-around;
+    gap: var(--muharrir-space-8) var(--muharrir-space-6);
+    rotate: -24deg;
+  }
+  :where(.muharrir-root .muharrir-watermark__tile) {
+    color: var(--muharrir-fg-muted);
+    opacity: 0.18;
+    font-size: var(--muharrir-text-lg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media print {
+    :where(.muharrir-root .muharrir-watermark__tile) {
+      opacity: 0.3;
+    }
+  }
+
+  /* `image.requireAlt`: the findings are mandatory, not advice. */
+  :where(.muharrir-status .muharrir-status__a11y[data-required]) {
+    color: var(--muharrir-danger);
+  }
+
+  /* Upload tray */
+  :where(.muharrir-upload-tray) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-upload-row) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+  }
+  :where(.muharrir-upload-name) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-upload-row progress) {
+    inline-size: 8rem;
+    accent-color: var(--muharrir-accent);
+  }
+  :where(.muharrir-upload-row[data-status="failed"] .muharrir-upload-name) {
+    color: var(--muharrir-danger);
+  }
+
+  @media (forced-colors: active) {
+    :where(
+        .muharrir-popover,
+        .muharrir-menu,
+        .muharrir-tooltip,
+        .muharrir-bubble,
+        .muharrir-editor
+      ) {
+      border: 1px solid CanvasText;
+    }
+    :where(.muharrir-btn[aria-pressed="true"]) {
+      outline: 2px solid Highlight;
+    }
+  }
+}

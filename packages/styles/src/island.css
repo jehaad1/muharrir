@@ -1,0 +1,119 @@
+@layer muharrir.content {
+  /* Island: an embedded editor (docs/internals/nested-editors.md). The frame is chrome; the host is the child editor's own surface. */
+  :where(.muharrir-island) {
+    margin-block: var(--muharrir-space-3);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    /* The room around the words belongs to the frame: a press there takes the card, a press on the words goes in. */
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-island[data-selected]) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 2px;
+  }
+  :where(.muharrir-island__host) {
+    cursor: auto;
+  }
+  :where(.muharrir-island__host[data-filled] > .muharrir-island__preview) {
+    display: none;
+  }
+  :where(.muharrir-island__preview) {
+    color: var(--muharrir-fg-muted);
+    white-space: pre-wrap;
+  }
+  :where(.muharrir-island__status) {
+    color: var(--muharrir-fg-muted);
+    padding-block: var(--muharrir-space-1);
+  }
+  :where(
+    .muharrir-island__status[data-status="circular"],
+    .muharrir-island__status[data-status="error"]
+  ) {
+    color: var(--muharrir-danger);
+  }
+  :where(.muharrir-island__frame[data-save-failed]) {
+    outline: 1px dashed var(--muharrir-danger);
+    outline-offset: 2px;
+  }
+  /* Reference picker: search box + listbox that replaces the body until a document is chosen. */
+  :where(.muharrir-island__picker) {
+    display: grid;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+  }
+  :where(.muharrir-island__picker-input) {
+    inline-size: 100%;
+    padding-block: var(--muharrir-space-2);
+    padding-inline: var(--muharrir-space-3);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg);
+    font: inherit;
+  }
+  :where(.muharrir-island__picker-input:focus-visible) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 1px;
+  }
+  :where(.muharrir-island__picker-list) {
+    display: grid;
+    max-block-size: 14rem;
+    overflow-y: auto;
+  }
+  :where(.muharrir-island__picker-option) {
+    padding-block: var(--muharrir-space-2);
+    padding-inline: var(--muharrir-space-3);
+    border-radius: var(--muharrir-radius-sm);
+    cursor: pointer;
+  }
+  :where(.muharrir-island__picker-option[data-active]) {
+    background: var(--muharrir-bg-muted);
+  }
+  :where(.muharrir-island__picker-option[data-kind="create"]) {
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-island__picker-note) {
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    color: var(--muharrir-fg-muted);
+  }
+  /* "Change document": a small corner button, shown on hover / focus / selection. */
+  :where(.muharrir-island__frame) {
+    position: relative;
+  }
+  :where(.muharrir-island__change) {
+    position: absolute;
+    inset-block-start: var(--muharrir-space-1);
+    inset-inline-end: var(--muharrir-space-1);
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--muharrir-control-sm, 1.75rem);
+    block-size: var(--muharrir-control-sm, 1.75rem);
+    padding: 0;
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg-muted);
+    cursor: pointer;
+    opacity: 0;
+  }
+  :where(
+    .muharrir-island__frame:hover .muharrir-island__change,
+    .muharrir-island__frame:focus-within .muharrir-island__change,
+    .muharrir-island[data-selected] .muharrir-island__change,
+    .muharrir-island__change:focus-visible
+  ) {
+    opacity: 1;
+  }
+  /* One surface: the card's own. */
+  :where(.muharrir-island .muharrir-root) {
+    background: transparent;
+  }
+  :where(.muharrir-island .muharrir-editor) {
+    margin: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

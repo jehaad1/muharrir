@@ -1,0 +1,98 @@
+@layer muharrir.ui {
+  /* Chat composer -------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-chat) {
+    --muharrir-chat-rows-min: 1;
+    --muharrir-chat-rows-max: 8;
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    padding: var(--muharrir-space-2);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-lg);
+    background: var(--muharrir-bg);
+  }
+  :where(.muharrir-root .muharrir-chat:focus-within) {
+    border-color: var(--muharrir-border-focus);
+  }
+  :where(.muharrir-root .muharrir-chat__input) {
+    min-block-size: calc(var(--muharrir-chat-rows-min) * 1lh + var(--muharrir-space-2));
+    max-block-size: calc(var(--muharrir-chat-rows-max) * 1lh + var(--muharrir-space-2));
+    overflow-block: auto;
+    padding-inline: var(--muharrir-space-1);
+  }
+  /* The container's focus ring (`.muharrir-chat:focus-within`) is the indicator: an outline or ring on the surface itself would
+     be clipped by the scrolling input and show as two stray lines. */
+  :where(.muharrir-root .muharrir-chat__input .muharrir-prose) {
+    /* A message starts at the composer's own edge: no reading column inside a one-line field. */
+    max-inline-size: none;
+    min-block-size: 0;
+    padding-block: 0;
+    outline: none;
+    box-shadow: none;
+  }
+  :where(.muharrir-root .muharrir-chat[data-busy] .muharrir-chat__input) {
+    opacity: 0.6;
+  }
+  :where(.muharrir-root .muharrir-chat__bar) {
+    display: flex;
+    align-items: center;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-chat__spacer) {
+    flex: 1;
+  }
+  :where(.muharrir-root .muharrir-chat__counter) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root .muharrir-chat__counter[data-over]) {
+    color: var(--muharrir-danger);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-chat__error) {
+    margin: 0;
+    color: var(--muharrir-danger);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-chat__tray) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.muharrir-root .muharrir-chat__file) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+    max-inline-size: 16rem;
+    padding-block: var(--muharrir-space-1);
+    padding-inline: var(--muharrir-space-2);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-chat__file[data-status="failed"]) {
+    border-color: var(--muharrir-danger);
+  }
+  :where(.muharrir-root .muharrir-chat__file-name) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-chat__file progress) {
+    inline-size: 4rem;
+  }
+  :where(.muharrir-root .muharrir-chat__send) {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+  @media (pointer: fine) {
+    :where(.muharrir-root .muharrir-chat__send) {
+      min-inline-size: 0;
+      min-block-size: 0;
+    }
+  }
+}

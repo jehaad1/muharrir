@@ -1,0 +1,54 @@
+/*
+ * Content that scrolls sideways inside the page (a wide equation): a soft fade on the edge that is cut, and only while
+ * there is more to scroll that way. Pure CSS: a scroll-driven animation moves two mask stops with the scroll position;
+ * where the content fits, the timeline is inactive and nothing fades. Browsers without scroll timelines show the plain
+ * cut. The equation scrolls inside its card (`.muharrir-math__out`), so the card's own edge stays put. An equation
+ * reads left to right in either page direction (`direction: ltr`), so its cut end is on the right in Arabic too; the
+ * scroll timeline follows the computed direction, not `dir` (`:dir()` would wrongly flip it in a right-to-left note).
+ */
+@property --muharrir-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --muharrir-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@layer muharrir.content {
+  :where(.muharrir-prose div.muharrir-math__out) {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  @supports (animation-timeline: scroll()) {
+    :where(.muharrir-prose div.muharrir-math__out) {
+      --muharrir-fade-size: var(--muharrir-space-8);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--muharrir-fade-start),
+        black calc(100% - var(--muharrir-fade-end)),
+        transparent
+      );
+      animation: muharrir-scroll-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @keyframes muharrir-scroll-edges {
+    0% {
+      --muharrir-fade-start: 0px;
+      --muharrir-fade-end: var(--muharrir-fade-size);
+    }
+    8% {
+      --muharrir-fade-start: var(--muharrir-fade-size);
+    }
+    92% {
+      --muharrir-fade-end: var(--muharrir-fade-size);
+    }
+    100% {
+      --muharrir-fade-start: var(--muharrir-fade-size);
+      --muharrir-fade-end: 0px;
+    }
+  }
+}

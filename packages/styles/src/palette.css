@@ -1,0 +1,205 @@
+@layer muharrir.ui {
+  /* Modal dialogs (command palette, shortcuts): a backdrop in the overlay host and a centered panel. */
+  :where(.muharrir-root .muharrir-modal-backdrop) {
+    position: fixed;
+    inset: 0;
+    z-index: var(--muharrir-z-dialog);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh var(--muharrir-space-4) var(--muharrir-space-4);
+    background: var(--muharrir-backdrop);
+  }
+  :where(.muharrir-root .muharrir-modal) {
+    display: flex;
+    flex-direction: column;
+    inline-size: min(36rem, 100%);
+    max-block-size: min(32rem, 100%);
+    overflow: hidden;
+    color: var(--muharrir-fg);
+    background: var(--muharrir-bg-elevated);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-lg);
+    box-shadow: var(--muharrir-shadow-lg);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.muharrir-root .muharrir-modal) {
+      animation: muharrir-pop var(--muharrir-duration-base) var(--muharrir-ease-out);
+    }
+  }
+  :where(.muharrir-root .muharrir-palette-input) {
+    flex: none;
+    min-block-size: calc(var(--muharrir-control-lg) + var(--muharrir-space-3));
+    padding-inline: var(--muharrir-space-4);
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+    font: inherit;
+    font-size: var(--muharrir-text-base);
+  }
+  :where(.muharrir-root .muharrir-palette-input:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+  :where(.muharrir-root .muharrir-palette-list, .muharrir-root .muharrir-shortcuts-body) {
+    flex: 1;
+    min-block-size: 0;
+    padding: var(--muharrir-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* More below: the list fades into its end instead of cutting a row in half. */
+  :where(.muharrir-root .muharrir-palette-list) {
+    padding-block-end: var(--muharrir-space-6);
+    scroll-padding-block-end: var(--muharrir-space-8);
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--muharrir-space-8)), transparent);
+  }
+  :where(.muharrir-root .muharrir-palette-group) {
+    margin: 0;
+    padding: var(--muharrir-space-2) var(--muharrir-space-3) var(--muharrir-space-1);
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  :where(.muharrir-root .muharrir-palette-label) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-palette-noicon) {
+    inline-size: 1.25em;
+    flex: none;
+  }
+  :where(.muharrir-root .muharrir-kbd) {
+    flex: none;
+    padding: 0.1em 0.45em;
+    color: var(--muharrir-fg-muted);
+    background: var(--muharrir-bg-muted);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-sm);
+    font-family: var(--muharrir-font-mono);
+    font-size: var(--muharrir-text-xs);
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-shortcuts-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--muharrir-space-2) 0;
+    padding-inline: var(--muharrir-space-4) var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-shortcuts-title) {
+    margin: 0;
+    font-size: var(--muharrir-text-base);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-shortcuts-group dl) {
+    margin: 0;
+  }
+  :where(.muharrir-root .muharrir-shortcuts-row) {
+    display: flex;
+    gap: var(--muharrir-space-4);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--muharrir-space-1) var(--muharrir-space-3);
+  }
+  :where(.muharrir-root .muharrir-shortcuts-row dt) {
+    min-inline-size: 0;
+  }
+  :where(.muharrir-root .muharrir-shortcuts-row dd) {
+    margin: 0;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-modal-backdrop) {
+      padding-block-start: var(--muharrir-space-4);
+    }
+  }
+
+  /* Bottom sheet: the touch form of a menu or dialog (swipe down on the handle, Esc, backdrop, close button). */
+  :where(.muharrir-root .muharrir-sheet-backdrop) {
+    position: fixed;
+    inset: 0;
+    z-index: var(--muharrir-z-dialog);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--muharrir-backdrop);
+  }
+  :where(.muharrir-root .muharrir-sheet) {
+    display: flex;
+    flex-direction: column;
+    inline-size: min(40rem, 100%);
+    max-block-size: 85vh;
+    overflow: hidden;
+    padding-block-end: var(--muharrir-safe-bottom, 0px);
+    color: var(--muharrir-fg);
+    background: var(--muharrir-bg-elevated);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-block-end: 0;
+    border-start-start-radius: var(--muharrir-radius-lg);
+    border-start-end-radius: var(--muharrir-radius-lg);
+    box-shadow: var(--muharrir-shadow-lg);
+    font-family: var(--muharrir-font-ui);
+    font-size: var(--muharrir-text-sm);
+    touch-action: pan-x;
+  }
+  :where(.muharrir-root .muharrir-sheet[data-dragging]) {
+    transition: none;
+  }
+  :where(.muharrir-root .muharrir-sheet__grab) {
+    flex: none;
+    inline-size: 100%;
+    block-size: var(--muharrir-space-4);
+    cursor: grab;
+    touch-action: none;
+  }
+  :where(.muharrir-root .muharrir-sheet__grab)::after {
+    content: "";
+    display: block;
+    inline-size: var(--muharrir-space-8);
+    block-size: var(--muharrir-space-1);
+    margin: var(--muharrir-space-1) auto 0;
+    background: var(--muharrir-border-strong, var(--muharrir-border));
+    border-radius: var(--muharrir-radius-sm);
+  }
+  :where(.muharrir-root .muharrir-sheet__bar) {
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    padding-inline: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-sheet__body) {
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--muharrir-space-2) var(--muharrir-space-4) var(--muharrir-space-4);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.muharrir-root .muharrir-sheet) {
+      animation: muharrir-sheet-rise 220ms var(--muharrir-ease-out);
+    }
+  }
+  @keyframes muharrir-sheet-rise {
+    from {
+      translate: 0 100%;
+    }
+  }
+  /* Tooltip body is hoverable (WCAG 1.4.13) even though the floating box itself never intercepts the pointer. */
+  :where(.muharrir-root .muharrir-tooltip__body) {
+    display: inline-flex;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    pointer-events: auto;
+  }
+  :where(.muharrir-root .muharrir-tooltip__key) {
+    font: inherit;
+    opacity: 0.75;
+  }
+}

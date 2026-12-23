@@ -1,0 +1,33 @@
+@layer muharrir.ui {
+  /* LazyEditor: static preview that becomes an editor on intent ---------------------------------------------- */
+  :where(.muharrir-root.muharrir-lazy) {
+    border-radius: var(--muharrir-radius-md);
+    cursor: text;
+  }
+  /* `<Content>` standing in for an editor is one more element, and a root that sets the column back to its default. */
+  :where(.muharrir-root .muharrir-editor-body > .muharrir-content) {
+    --muharrir-content-width: inherit;
+  }
+  :where(.muharrir-root .muharrir-editor-body > .muharrir-content > .muharrir-prose) {
+    inline-size: 100%;
+    max-inline-size: var(--muharrir-content-width);
+    margin-inline: auto;
+  }
+  :where(.muharrir-root.muharrir-lazy .muharrir-lazy__placeholder) {
+    margin: 0;
+    color: var(--muharrir-fg-muted);
+  }
+
+  /* NestedEditorView: static document until the nested editor is created ---------------------------------------- */
+  :where(.muharrir-nested) {
+    display: block;
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-nested[data-status="idle"]) {
+    cursor: text;
+  }
+  :where(.muharrir-nested[data-status="idle"]:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+}

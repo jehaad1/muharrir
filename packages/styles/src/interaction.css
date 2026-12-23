@@ -1,0 +1,450 @@
+@layer muharrir.ui {
+  /* Menus: sections, hints, empty state, swatches ------------------------------------------------------- */
+  :where(.muharrir-menu-heading) {
+    padding: var(--muharrir-space-2) var(--muharrir-space-3) var(--muharrir-space-1);
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  /* A long name gives way with an ellipsis; its code or keys beside it stay whole. */
+  :where(.muharrir-menu-label) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A name in the other script is cut at its own end, and stands at the same side as the rest. */
+  :where(.muharrir-menu-label[dir="auto"]) {
+    text-align: match-parent;
+  }
+  @supports (text-align: -webkit-match-parent) {
+    :where(.muharrir-menu-label[dir="auto"]) {
+      text-align: -webkit-match-parent;
+    }
+  }
+  :where(.muharrir-menu-back) {
+    color: var(--muharrir-fg-muted);
+    font-weight: 600;
+  }
+  :where(.muharrir-menu-item[aria-haspopup] > svg:last-child) {
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-menu-separator) {
+    margin: var(--muharrir-space-1) 0;
+    border: 0;
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-menu-hint) {
+    color: var(--muharrir-fg-subtle);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-menu-empty) {
+    padding: var(--muharrir-space-3);
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-slash) {
+    --muharrir-menu-max: 24rem;
+    inline-size: 18rem;
+    scroll-padding-block: var(--muharrir-space-8);
+  }
+  :where(.muharrir-menu fieldset.muharrir-menu-swatches) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(.muharrir-menu-swatch-row) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-1);
+    padding: var(--muharrir-space-1) var(--muharrir-space-3) var(--muharrir-space-2);
+  }
+  :where(.muharrir-swatch) {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    padding: 0;
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-full);
+    cursor: pointer;
+  }
+  /* By finger: five larger colors to a row, each with 44 px of its own. */
+  @media (pointer: coarse) {
+    :where(.muharrir-menu-swatch-row) {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      justify-items: center;
+      padding-block: var(--muharrir-space-3) var(--muharrir-space-4);
+    }
+    :where(.muharrir-swatch) {
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+    }
+    :where(.muharrir-swatch)::before {
+      position: absolute;
+      inset: -0.5rem;
+      content: "";
+    }
+  }
+  /* Low contrast with the text: a small half-filled disc (the contrast glyph) on the swatch's corner, in neutral ink.
+     The swatch's own label says why; the disc is decoration. */
+  :where(.muharrir-swatch) {
+    position: relative;
+  }
+  :where(.muharrir-swatch[data-warn])::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -0.2rem;
+    inset-inline-end: -0.2rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background: linear-gradient(
+      90deg,
+      var(--muharrir-bg-elevated) 50%,
+      var(--muharrir-fg-muted) 50%
+    );
+    border: var(--muharrir-border-width) solid var(--muharrir-fg-muted);
+    border-radius: var(--muharrir-radius-full);
+    box-shadow: 0 0 0 var(--muharrir-border-width) var(--muharrir-bg-elevated);
+    pointer-events: none;
+  }
+  :where(.muharrir-swatch[aria-checked="true"]) {
+    box-shadow:
+      0 0 0 2px var(--muharrir-bg-elevated),
+      0 0 0 4px var(--muharrir-accent);
+  }
+  :where(.muharrir-swatch[data-highlighted="true"]) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 1px;
+  }
+
+  /* Block handle ---------------------------------------------------------------------------------------- */
+  :where(.muharrir-handle) {
+    z-index: var(--muharrir-z-handle);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
+  :where(.muharrir-handle-row) {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-handle .muharrir-grip) {
+    cursor: grab;
+    touch-action: none;
+  }
+  /* Table grips, "+" handles and the reorder drop line ---------------------------------------------------- */
+  :where(.muharrir-table-grips) {
+    position: fixed;
+    inset: 0;
+    z-index: var(--muharrir-z-handle);
+    pointer-events: none;
+  }
+  :where(.muharrir-table-grips > *) {
+    position: fixed;
+    box-sizing: border-box;
+    pointer-events: auto;
+  }
+  :where(.muharrir-table-grip, .muharrir-table-add) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--muharrir-fg-subtle);
+    background: transparent;
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    cursor: pointer;
+    touch-action: none;
+    overflow: hidden;
+  }
+  :where(.muharrir-table-grip) {
+    cursor: grab;
+    background: var(--muharrir-bg-subtle);
+    opacity: 0.55;
+  }
+  :where(.muharrir-table-grip .muharrir-icon, .muharrir-table-add .muharrir-icon) {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+  :where(.muharrir-table-grip[data-axis="column"] .muharrir-icon) {
+    rotate: 90deg;
+  }
+  :where(.muharrir-table-add) {
+    opacity: 0;
+    background: var(--muharrir-bg-subtle);
+    transition: opacity var(--muharrir-duration-fast);
+  }
+  :where(.muharrir-table-grips:hover .muharrir-table-add, .muharrir-table-add:focus-visible) {
+    opacity: 0.7;
+  }
+  :where(.muharrir-table-grip:hover, .muharrir-table-grip[data-active], .muharrir-table-add:hover) {
+    color: var(--muharrir-fg);
+    background: var(--muharrir-hover);
+    opacity: 1;
+  }
+  :where(.muharrir-table-grip[data-dragging]) {
+    color: var(--muharrir-accent);
+    cursor: grabbing;
+    opacity: 1;
+  }
+  :where(.muharrir-table-add[data-axis="row"]) {
+    cursor: row-resize;
+  }
+  :where(.muharrir-table-add[data-axis="column"]) {
+    cursor: col-resize;
+  }
+  :where(.muharrir-table-grip:focus-visible, .muharrir-table-add:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-table-drop) {
+    background: var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-full);
+    pointer-events: none;
+  }
+  :where(.muharrir-table-ghost) {
+    background: color-mix(in srgb, var(--muharrir-accent) 12%, transparent);
+    border: 1px dashed var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    pointer-events: none;
+  }
+  :where(.muharrir-table-ghost[data-remove]) {
+    background: color-mix(in srgb, var(--muharrir-danger) 14%, transparent);
+    border-color: var(--muharrir-border-strong);
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-table-grips) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.muharrir-table-add) {
+      transition: none;
+    }
+  }
+
+  /* Drag and drop --------------------------------------------------------------------------------------- */
+  :where(html.muharrir-dragging, html.muharrir-dragging *) {
+    cursor: grabbing;
+    user-select: none;
+  }
+  :where(.muharrir-drag-source) {
+    opacity: 0.4;
+    transition: opacity var(--muharrir-duration-fast) var(--muharrir-ease-out);
+  }
+  :where(.muharrir-drag-ghost) {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--muharrir-z-toast);
+    margin: 0;
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    overflow: hidden;
+    max-block-size: 6rem;
+    background: var(--muharrir-bg-elevated);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    box-shadow: var(--muharrir-shadow-md);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+  :where(.muharrir-drop-indicator) {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--muharrir-z-toast);
+    block-size: 2px;
+    background: var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-full);
+    pointer-events: none;
+  }
+  :where(.muharrir-drop-indicator[hidden]) {
+    display: none;
+  }
+  :where(.muharrir-rubberband) {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--muharrir-z-handle);
+    background: color-mix(in srgb, var(--muharrir-accent) 12%, transparent);
+    border: 1px solid var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    pointer-events: none;
+  }
+
+  /* The block a `#block-id` link jumped to (EC-LNK-09): a short highlight that fades out. */
+  :where(.muharrir-prose [data-flash]) {
+    border-radius: var(--muharrir-radius-sm);
+    animation: muharrir-flash calc(var(--muharrir-duration-slow) * 5) var(--muharrir-ease-out);
+  }
+  @keyframes muharrir-flash {
+    from {
+      background: var(--muharrir-block-selected-bg);
+      box-shadow: 0 0 0 4px var(--muharrir-block-selected-bg);
+    }
+  }
+
+  /* A locked block (EC-MOD-04) refuses edits, moves and deletes: a quiet stripe in the margin says so. */
+  :where(.muharrir-prose [data-locked="true"]) {
+    position: relative;
+  }
+  :where(.muharrir-prose [data-locked="true"])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--muharrir-space-3));
+    inline-size: 2px;
+    background: var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-full);
+    pointer-events: none;
+  }
+
+  /* Block selection (docs/internals/behaviors.md §2) ------------------------------------------------------------------------ */
+  :where(.muharrir-prose .muharrir-block-selected) {
+    transition: background var(--muharrir-duration-fast) var(--muharrir-ease-out);
+    background: var(--muharrir-block-selected-bg);
+    border-radius: var(--muharrir-radius-sm);
+    box-shadow: 0 0 0 4px var(--muharrir-block-selected-bg);
+  }
+  :where(.muharrir-prose .ProseMirror-selectednode) {
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: 2px;
+    border-radius: var(--muharrir-radius-sm);
+  }
+
+  /* Find & replace -------------------------------------------------------------------------------------- */
+  :where(.muharrir-find) {
+    display: flex;
+    container: muharrir-find / inline-size;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    background: var(--muharrir-bg-subtle);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-find-row) {
+    display: flex;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+  }
+  :where(.muharrir-find-replace, .muharrir-find-islands) {
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-find-options) {
+    display: flex;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-root .muharrir-find .muharrir-input) {
+    flex: 1 1 0;
+    inline-size: 0;
+    min-inline-size: 0;
+  }
+  /* The browser's own clear glyph (a blue cross in Chromium) is not one of ours; Esc closes the bar. */
+  :where(.muharrir-find .muharrir-input)::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  :where(.muharrir-find-count) {
+    min-inline-size: 5rem;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  /* A narrow bar is three even rows: what to find and where to go, the count and how to match, what to put instead. */
+  @container muharrir-find (inline-size < 36rem) {
+    :where(.muharrir-find-row:first-child) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+      gap: var(--muharrir-space-2) var(--muharrir-space-1);
+    }
+    :where(.muharrir-root .muharrir-find-row:first-child > .muharrir-input) {
+      inline-size: 100%;
+    }
+    :where(.muharrir-find-close) {
+      grid-area: 1 / 4;
+    }
+    :where(.muharrir-find-row:first-child > .muharrir-find-count) {
+      grid-area: 2 / 1;
+      padding-inline-start: var(--muharrir-space-3);
+      text-align: start;
+    }
+    :where(.muharrir-find-options) {
+      grid-area: 2 / 2 / auto / -1;
+      justify-content: flex-end;
+    }
+  }
+  /* The narrowest phones: the words to put in have a row of their own over the two buttons. */
+  @container muharrir-find (inline-size < 20rem) {
+    :where(.muharrir-find-replace) {
+      flex-wrap: wrap;
+    }
+    :where(.muharrir-root .muharrir-find-replace > .muharrir-input) {
+      flex-basis: 100%;
+    }
+    :where(.muharrir-find-replace > .muharrir-btn) {
+      flex: 1;
+    }
+  }
+  :where(.muharrir-find-option[aria-pressed="true"]) {
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-prose .muharrir-search-match) {
+    background: var(--muharrir-yellow-bg);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--muharrir-yellow-fg);
+  }
+  :where(.muharrir-prose .muharrir-search-current) {
+    background: var(--muharrir-orange-bg);
+    box-shadow: 0 0 0 2px var(--muharrir-orange-fg);
+  }
+  :where(.muharrir-toast) {
+    position: fixed;
+    inset-block-end: var(--muharrir-space-6);
+    inset-inline-start: 50%;
+    z-index: var(--muharrir-z-toast);
+    max-inline-size: min(32rem, calc(100vw - var(--muharrir-space-6)));
+    padding: var(--muharrir-space-3) var(--muharrir-space-5);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg-elevated);
+    box-shadow: var(--muharrir-shadow-md);
+    color: var(--muharrir-fg);
+    font-size: var(--muharrir-text-sm);
+    translate: -50% 0;
+  }
+  :where(.muharrir-toast[dir="rtl"]) {
+    translate: 50% 0;
+  }
+  :where(.muharrir-toast[data-level="warning"]) {
+    border-color: var(--muharrir-orange-fg);
+  }
+  /* Large-document mode (> 5 000 top-level blocks): isolate each block's layout. `contain: content` is caret-safe
+     (unlike `content-visibility`, which is banned on editable text: docs/internals/performance.md §3.1). */
+  :where(.muharrir-prose[data-large] > *) {
+    contain: content;
+  }
+  :where(.muharrir-banner) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+    margin-block-end: var(--muharrir-space-3);
+    padding: var(--muharrir-space-3) var(--muharrir-space-4);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-fg);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-banner[data-kind="safe-mode"], .muharrir-banner[data-kind="error"]) {
+    border-color: var(--muharrir-orange-fg);
+    background: var(--muharrir-orange-bg);
+  }
+}

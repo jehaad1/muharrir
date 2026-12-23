@@ -1,0 +1,101 @@
+@layer muharrir.ui {
+  /* Version history ------------------------------------------------------------------------------------------ */
+  :where(.muharrir-root .muharrir-versions, .muharrir-root.muharrir-versions) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    min-inline-size: 16rem;
+  }
+  :where(.muharrir-root .muharrir-versions__title),
+  :where(.muharrir-root .muharrir-versions__subtitle) {
+    margin: 0;
+    font-size: var(--muharrir-text-md);
+  }
+  :where(.muharrir-root .muharrir-versions__save) {
+    display: flex;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-versions__save .muharrir-input) {
+    text-overflow: ellipsis;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  :where(.muharrir-root .muharrir-versions__list) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-block-size: 16rem;
+    overflow-block: auto;
+  }
+  :where(.muharrir-root .muharrir-versions__item) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    padding: var(--muharrir-space-2);
+    border: 1px solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+    background: var(--muharrir-bg);
+    color: var(--muharrir-fg);
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.muharrir-root .muharrir-versions__item[aria-pressed="true"]) {
+    border-color: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-versions__label) {
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-versions__meta),
+  :where(.muharrir-root .muharrir-versions__empty) {
+    margin: 0;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-versions__error) {
+    margin: 0;
+    color: var(--muharrir-danger);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-versions__detail) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-2);
+  }
+  :where(.muharrir-root .muharrir-diff) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-block-size: 16rem;
+    overflow-block: auto;
+  }
+  :where(.muharrir-root .muharrir-diff__row) {
+    display: flex;
+    gap: var(--muharrir-space-2);
+    align-items: baseline;
+    padding-block: var(--muharrir-space-1);
+    border-block-end: 1px solid var(--muharrir-border);
+    font-size: var(--muharrir-text-sm);
+  }
+  :where(.muharrir-root .muharrir-diff__kind) {
+    flex: none;
+    min-inline-size: 4.5rem;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    text-transform: uppercase;
+  }
+  :where(.muharrir-root .muharrir-diff ins) {
+    background: color-mix(in srgb, var(--muharrir-success) 22%, transparent);
+    text-decoration: none;
+  }
+  :where(.muharrir-root .muharrir-diff del) {
+    background: color-mix(in srgb, var(--muharrir-danger) 18%, transparent);
+    text-decoration: line-through;
+  }
+}

@@ -1,0 +1,498 @@
+@layer muharrir.ui {
+  /* Shared view header ----------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-cal-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--muharrir-space-2) var(--muharrir-space-3);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+  }
+  :where(.muharrir-root .muharrir-db-cal-nav),
+  :where(.muharrir-root .muharrir-db-cal-controls),
+  :where(.muharrir-root .muharrir-db-segment) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--muharrir-space-1);
+  }
+  :where(.muharrir-root .muharrir-db-segment .muharrir-btn[aria-pressed="true"]) {
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-cal-title) {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+    font-size: var(--muharrir-text-base);
+    font-weight: 650;
+    text-align: center;
+  }
+  :where(.muharrir-root .muharrir-db-cal-pick) {
+    gap: var(--muharrir-space-1);
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-cal-pick__value) {
+    max-inline-size: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* The calendar answers the block's width queries itself: it can be narrower than its block. */
+  :where(.muharrir-root .muharrir-db-calendar) {
+    container: muharrir-db / inline-size;
+  }
+  /* Measured on the calendar itself, not the window, so a calendar in a side panel behaves like one on a phone:
+     the arrows and the month on the first row, the views and pickers on the second once they do not fit beside them. */
+  @container muharrir-db (inline-size < 48rem) {
+    :where(.muharrir-db-cal-head) {
+      gap: var(--muharrir-space-1) var(--muharrir-space-2);
+      padding-inline: var(--muharrir-space-2);
+    }
+    :where(.muharrir-db-calendar .muharrir-db-cal-head) {
+      flex-wrap: nowrap;
+    }
+    :where(.muharrir-db-calendar .muharrir-db-cal-controls) {
+      flex-wrap: nowrap;
+      min-inline-size: 0;
+    }
+    :where(.muharrir-db-cal-controls .muharrir-db-segment, .muharrir-db-cal-nav) {
+      flex: none;
+      flex-wrap: nowrap;
+    }
+    :where(.muharrir-db-cal-head .muharrir-btn:not([data-icon-only])) {
+      padding-inline: var(--muharrir-space-2);
+    }
+    :where(.muharrir-db-cal-pick) {
+      flex: 0 1 auto;
+    }
+    :where(.muharrir-db-cal-head) > .muharrir-db-choice[aria-haspopup="dialog"] {
+      margin-inline-start: auto;
+    }
+  }
+  @container muharrir-db (inline-size < 34rem) {
+    :where(.muharrir-db-calendar .muharrir-db-cal-head) {
+      flex-wrap: wrap;
+    }
+    :where(.muharrir-db-cal-title) {
+      text-align: end;
+      padding-inline-end: var(--muharrir-space-2);
+    }
+    :where(.muharrir-db-calendar .muharrir-db-cal-controls) {
+      flex: 1 0 100%;
+      flex-wrap: nowrap;
+      min-inline-size: 0;
+    }
+    :where(.muharrir-db-segment + .muharrir-db-cal-pick) {
+      margin-inline-start: auto;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-cal-undated) {
+    margin: 0;
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+  }
+
+  /* Calendar --------------------------------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-cal-grid) {
+    /* Kept in step with view/event-lines.ts, which works out how many lines of its title each bar has room for. */
+    --muharrir-cal-date: 2.1rem;
+    --muharrir-cal-lane-size: 1.7rem;
+    display: flex;
+    flex-direction: column;
+    border-block-start: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-cal-grid) {
+      --muharrir-cal-date: 2.75rem;
+      --muharrir-cal-lane-size: 2.875rem;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-cal-weekdays) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+    background: var(--muharrir-bg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-cal-wd) {
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+    font-weight: 600;
+  }
+  :where(.muharrir-root .muharrir-db-cal-week) {
+    display: grid;
+    position: relative;
+    min-block-size: calc(
+      var(--muharrir-cal-date) +
+      var(--muharrir-cal-lanes, 3) *
+      var(--muharrir-cal-lane-size) +
+      1.5rem
+    );
+    border-block-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-calendar[data-mode="week"] .muharrir-db-cal-week) {
+    min-block-size: 18rem;
+  }
+  :where(.muharrir-root .muharrir-db-calendar[data-mode="day"] .muharrir-db-cal-week) {
+    min-block-size: 22rem;
+  }
+  :where(.muharrir-root .muharrir-db-cal-day) {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    border-inline-end: var(--muharrir-border-width) solid var(--muharrir-border);
+  }
+  :where(.muharrir-root .muharrir-db-cal-day[data-out]) {
+    background: var(--muharrir-bg-subtle);
+    color: var(--muharrir-fg-subtle);
+  }
+  :where(.muharrir-root .muharrir-db-cal-day[data-drop]) {
+    background: var(--muharrir-block-selected-bg);
+    outline: 2px solid var(--muharrir-accent);
+    outline-offset: -2px;
+  }
+  :where(.muharrir-root .muharrir-db-cal-day[data-range]) {
+    background: color-mix(in srgb, var(--muharrir-accent) 14%, transparent);
+    outline: 1px dashed var(--muharrir-accent);
+    outline-offset: -1px;
+  }
+  :where(.muharrir-root .muharrir-db-tg-range) {
+    position: absolute;
+    inset-inline: 2px;
+    background: color-mix(in srgb, var(--muharrir-accent) 18%, transparent);
+    border: 1px dashed var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    pointer-events: none;
+    z-index: 2;
+  }
+  :where(.muharrir-root .muharrir-db-cal-day[data-today] .muharrir-db-cal-num) {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--muharrir-radius-full);
+    background: var(--muharrir-accent);
+    color: var(--muharrir-fg-on-accent);
+    font-weight: 650;
+  }
+  :where(.muharrir-root .muharrir-db-cal-num) {
+    font-size: var(--muharrir-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.muharrir-root .muharrir-db-cal-add) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    cursor: pointer;
+    opacity: 0;
+  }
+  :where(.muharrir-root .muharrir-db-cal-add .muharrir-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.muharrir-root .muharrir-db-cal-add:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-root .muharrir-db-cal-day:hover .muharrir-db-cal-add),
+  :where(.muharrir-root .muharrir-db-cal-add:focus-visible) {
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    /* For a finger the date's own strip adds to the day; a sign in each of 35 cells would be all one sees. */
+    :where(.muharrir-root .muharrir-db-cal-add) {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      block-size: var(--muharrir-cal-date);
+    }
+    :where(.muharrir-root .muharrir-db-cal-day:hover .muharrir-db-cal-add:not(:focus-visible)) {
+      opacity: 0;
+    }
+  }
+  :where(.muharrir-root .muharrir-db-cal-event) {
+    position: absolute;
+    inset-inline-start: var(--muharrir-space-1);
+    inset-block-start: calc(
+      var(--muharrir-cal-date) +
+      var(--muharrir-cal-lane, 0) *
+      var(--muharrir-cal-lane-size)
+    );
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--muharrir-cal-lines, 1);
+    line-clamp: var(--muharrir-cal-lines, 1);
+    /* Safari does not count lines that hold boxed words: without a limit the event grows over the next week. */
+    max-block-size: calc(var(--muharrir-cal-lines, 1) * 1.2rem + 0.25rem);
+    inline-size: calc(
+      var(--muharrir-cal-span, 1) *
+      100% -
+      var(--muharrir-space-2) +
+      (var(--muharrir-cal-span, 1) - 1) *
+      1px
+    );
+    z-index: 1;
+    overflow: hidden;
+    /* The padding is the border's: a clamped box would show a third line inside a real one. */
+    padding: 0 var(--muharrir-space-2);
+    border: 0 solid transparent;
+    border-block-width: 0.125rem;
+    border-radius: var(--muharrir-radius-sm);
+    background: var(--muharrir-accent-subtle);
+    color: var(--muharrir-accent);
+    font: inherit;
+    font-size: var(--muharrir-text-xs);
+    line-height: 1.2rem;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: grab;
+    touch-action: none;
+  }
+  :where(.muharrir-root .muharrir-db-cal-event[data-open-start]) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    inset-inline-start: 0;
+  }
+  :where(.muharrir-root .muharrir-db-cal-event[data-open-end]) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :where(.muharrir-root .muharrir-db-cal-event[data-dragging]) {
+    opacity: 0.45;
+  }
+  :where(.muharrir-root .muharrir-db-cal-event:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-root .muharrir-db-cal-event) {
+      min-block-size: calc(var(--muharrir-cal-lane-size) - 2px);
+    }
+  }
+  @container muharrir-db (inline-size < 30rem) {
+    :where(.muharrir-db-cal-event) {
+      /* Every pixel of a narrow day goes to the name. */
+      inset-inline-start: 1px;
+      inline-size: calc(
+        var(--muharrir-cal-span, 1) *
+        100% -
+        2px +
+        (var(--muharrir-cal-span, 1) - 1) *
+        1px
+      );
+      /* The side padding is the border's too: the ellipsis of the last line would show its first dot in a real one. */
+      padding-inline: 0;
+      border-inline-width: 0.125rem;
+      white-space: normal;
+      font-size: 0.6875rem;
+      letter-spacing: -0.01em;
+      overflow-wrap: normal;
+    }
+    /* A day is about as wide as one short word: a longer one ends in an ellipsis, never in half a letter. */
+    :where(.muharrir-db-word) {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow: hidden;
+      vertical-align: bottom;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    :where(.muharrir-db-cal-wd) {
+      padding-inline: 0;
+      text-align: center;
+    }
+    /* One letter per weekday where a name does not fit; the name stays for assistive tech. */
+    :where(.muharrir-db-cal-wd)::before {
+      content: attr(data-letter) / "";
+    }
+    :where(.muharrir-db-cal-wd__name) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :where(.muharrir-db-cal-day) {
+      padding-inline: var(--muharrir-space-1);
+    }
+  }
+  :where(.muharrir-root .muharrir-db-cal-more) {
+    position: absolute;
+    inset-inline-start: var(--muharrir-space-1);
+    inset-block-end: var(--muharrir-space-1);
+    z-index: 1;
+    padding: 0 var(--muharrir-space-1);
+    border: 0;
+    background: transparent;
+    color: var(--muharrir-fg-muted);
+    font: inherit;
+    font-size: var(--muharrir-text-xs);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* Time grid (week / day with times) ------------------------------------------------------------------------- */
+  :where(.muharrir-root .muharrir-db-calendar[data-timegrid]) {
+    --muharrir-tg-gutter: calc(var(--muharrir-space-8) * 2);
+    --muharrir-tg-step: var(--muharrir-space-3);
+  }
+  :where(.muharrir-root .muharrir-db-calendar[data-timegrid] .muharrir-db-cal-weekdays),
+  :where(.muharrir-root .muharrir-db-calendar[data-timegrid] .muharrir-db-cal-week) {
+    margin-inline-start: var(--muharrir-tg-gutter);
+  }
+  :where(.muharrir-root .muharrir-db-calendar[data-timegrid][data-mode] .muharrir-db-cal-week) {
+    min-block-size: calc(
+      var(--muharrir-cal-date) +
+      var(--muharrir-cal-lanes, 1) *
+      var(--muharrir-cal-lane-size) +
+      var(--muharrir-space-1)
+    );
+  }
+  :where(.muharrir-root .muharrir-db-tg-scroll) {
+    max-block-size: 28rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.muharrir-root .muharrir-db-tg-body) {
+    display: grid;
+    position: relative;
+    block-size: calc(var(--muharrir-tg-hour) * 24);
+  }
+  :where(.muharrir-root .muharrir-db-tg-gutter) {
+    position: relative;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-db-tg-hour) {
+    position: absolute;
+    inset-inline-end: var(--muharrir-space-2);
+    translate: 0 -50%;
+    white-space: nowrap;
+  }
+  :where(.muharrir-root .muharrir-db-tg-col) {
+    position: relative;
+    border-inline-start: var(--muharrir-border-width) solid var(--muharrir-border);
+    /* One line per hour, a fainter one per half hour. */
+    background-image:
+      linear-gradient(to bottom, var(--muharrir-border) var(--muharrir-border-width), transparent 0),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--muharrir-border) 45%, transparent) var(--muharrir-border-width),
+        transparent 0
+      );
+    background-size:
+      100% var(--muharrir-tg-hour),
+      100% calc(var(--muharrir-tg-hour) / 2);
+  }
+  :where(.muharrir-root .muharrir-db-tg-col[data-today]) {
+    background-color: color-mix(in srgb, var(--muharrir-accent) 5%, transparent);
+  }
+  :where(.muharrir-root .muharrir-db-tg-col[data-drop]) {
+    box-shadow: inset 0 0 0 var(--muharrir-border-width) var(--muharrir-accent);
+  }
+  :where(.muharrir-root .muharrir-db-tg-now) {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 2;
+    block-size: 0;
+    border-block-start: calc(var(--muharrir-border-width) * 2) solid var(--muharrir-db-now);
+    pointer-events: none;
+  }
+  /* Overlaps cascade: a later event sits on top, a step further along, and stays wide; `--muharrir-tg-col` and `-cols`
+     are its place among those it overlaps, and the steps together never take more than 60% of the column. */
+  :where(.muharrir-root .muharrir-db-tg-event) {
+    --muharrir-tg-off: calc(
+      var(--muharrir-tg-col, 0) *
+      min(var(--muharrir-tg-step), 60% / max(1, var(--muharrir-tg-cols, 1) - 1))
+    );
+    position: absolute;
+    z-index: calc(1 + var(--muharrir-tg-col, 0));
+    inset-inline-start: var(--muharrir-tg-off);
+    inline-size: calc(100% - var(--muharrir-tg-off));
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-block-size: calc(var(--muharrir-tg-hour) / 4);
+    padding: var(--muharrir-space-1) var(--muharrir-space-2);
+    overflow: hidden;
+    text-align: start;
+    color: var(--muharrir-fg);
+    background-color: var(--muharrir-bg);
+    background-image: linear-gradient(
+      var(--muharrir-blue-bg, var(--muharrir-accent-subtle, var(--muharrir-bg-subtle))),
+      var(--muharrir-blue-bg, var(--muharrir-accent-subtle, var(--muharrir-bg-subtle)))
+    );
+    border: var(--muharrir-border-width) solid var(--muharrir-accent);
+    border-radius: var(--muharrir-radius-sm);
+    /* A ring in the calendar's own color: the edge of each card in a stack reads cleanly against the one under it. */
+    box-shadow: 0 0 0 var(--muharrir-border-width) var(--muharrir-bg);
+    font: inherit;
+    font-size: var(--muharrir-text-xs);
+    cursor: grab;
+    touch-action: none;
+  }
+  /* A card whose title line is under the card above shows its color strip only (its name stays in its label). */
+  :where(.muharrir-root .muharrir-db-tg-event[data-cover="strip"] .muharrir-db-tg-title) {
+    visibility: hidden;
+  }
+  :where(.muharrir-root .muharrir-db-tg-event[data-dragging]) {
+    opacity: 0.7;
+    z-index: 30;
+  }
+  :where(.muharrir-root .muharrir-db-tg-event:focus-visible) {
+    outline: none;
+    box-shadow: var(--muharrir-focus-ring);
+  }
+  :where(.muharrir-root .muharrir-db-tg-time) {
+    overflow: hidden;
+    color: var(--muharrir-fg-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  :where(.muharrir-root .muharrir-db-tg-title) {
+    overflow: hidden;
+    overflow-wrap: normal;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  :where(.muharrir-root .muharrir-db-tg-home) {
+    display: block;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-root .muharrir-db-tg-resize) {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--muharrir-space-2);
+    cursor: ns-resize;
+  }
+  /* On a phone a day is one short word wide: the title takes the lines the hours give it, the grid tells the time. */
+  @container muharrir-db (inline-size < 30rem) {
+    :where(.muharrir-db-tg-event) {
+      --muharrir-tg-step: 0.375rem;
+      padding-inline: 0.125rem;
+    }
+    :where(.muharrir-db-tg-title) {
+      font-size: 0.6875rem;
+      white-space: normal;
+      text-overflow: clip;
+    }
+    :where(.muharrir-db-tg-time) {
+      display: none;
+    }
+  }
+}

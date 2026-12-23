@@ -1,0 +1,69 @@
+@layer muharrir.content {
+  /* Toggle: the editing view (a div with a chevron; static exports use <details>) ------------------------- */
+  :where(.muharrir-prose div.muharrir-toggle) {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    align-items: start;
+  }
+  :where(.muharrir-prose .muharrir-toggle__chevron) {
+    grid-column: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--muharrir-radius-sm);
+    color: var(--muharrir-fg-muted);
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    :where(.muharrir-prose .muharrir-toggle__chevron) {
+      position: relative;
+    }
+    :where(.muharrir-prose .muharrir-toggle__chevron)::after {
+      position: absolute;
+      inset: -0.5rem -0.625rem;
+      content: "";
+    }
+  }
+  :where(.muharrir-prose .muharrir-toggle__chevron:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-prose .muharrir-toggle__chevron)::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-inline-end: 2px solid currentcolor;
+    border-block-end: 2px solid currentcolor;
+    transform: rotate(-45deg);
+    transition: transform var(--muharrir-duration-fast) var(--muharrir-ease-out);
+  }
+  :where(.muharrir-prose .muharrir-toggle[data-open] .muharrir-toggle__chevron)::before {
+    transform: rotate(45deg);
+  }
+  /* The corner is drawn with logical borders, so it is already on the other side in right-to-left: it turns the
+     other way round to point at where reading goes (left) and, open, down (EC-BID-05). */
+  :where(.muharrir-prose .muharrir-toggle:dir(rtl) .muharrir-toggle__chevron)::before {
+    transform: rotate(45deg);
+  }
+  :where(.muharrir-prose .muharrir-toggle:dir(rtl)[data-open] .muharrir-toggle__chevron)::before {
+    transform: rotate(-45deg);
+  }
+  :where(.muharrir-prose .muharrir-toggle__body) {
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+  :where(
+    .muharrir-prose
+      .muharrir-toggle:not([data-open])
+      .muharrir-toggle__body
+      > .muharrir-toggle__content
+  ) {
+    display: none;
+  }
+  :where(.muharrir-prose div.muharrir-toggle .muharrir-toggle__content) {
+    padding-inline-start: 0;
+  }
+}

@@ -1,0 +1,459 @@
+@layer muharrir.content {
+  :where(.muharrir-root) {
+    --muharrir-icon-file: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v13H7zM14 3v5h5'/%3E%3C/svg%3E");
+  }
+  /* Media blocks: image / video / audio / file ----------------------------------------------------------------- */
+  :where(.muharrir-prose .muharrir-figure) {
+    inline-size: var(--muharrir-media-width, auto);
+    max-inline-size: 100%;
+    margin-block: var(--muharrir-space-3);
+    margin-inline: 0;
+  }
+  :where(.muharrir-prose .muharrir-figure[data-align="center"]) {
+    margin-inline: auto;
+  }
+  :where(.muharrir-prose .muharrir-figure[data-align="end"]) {
+    margin-inline: auto 0;
+  }
+  :where(.muharrir-prose .muharrir-figure[data-align="start"]) {
+    margin-inline: 0 auto;
+  }
+  :where(.muharrir-prose .muharrir-figure[data-align="full"]) {
+    inline-size: 100%;
+  }
+  :where(.muharrir-prose .muharrir-media__frame) {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--muharrir-media-ratio, auto);
+    border-radius: var(--muharrir-radius-md);
+    line-height: 0;
+  }
+  :where(.muharrir-prose .muharrir-media__frame > :is(img, video)) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 80vh;
+    object-fit: contain;
+  }
+  :where(.muharrir-prose .muharrir-media__frame > audio) {
+    display: block;
+    inline-size: 100%;
+  }
+  /* A static rendering's native controls take the player's height, so the page does not move when enhanceAudio swaps
+     them for it. */
+  :where(.muharrir-prose .muharrir-media__frame > audio[controls]) {
+    block-size: calc(2.25rem + 2 * var(--muharrir-space-2));
+  }
+  :where(.muharrir-prose .muharrir-media__caption) {
+    margin-block-start: var(--muharrir-space-2);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    line-height: 1.4;
+    text-align: center;
+  }
+  :where(.muharrir-prose .muharrir-media__caption) {
+    position: relative;
+  }
+  :where(
+    .muharrir-prose .muharrir-media__caption:has(> br.ProseMirror-trailingBreak:only-child)
+  )::before {
+    position: absolute;
+    inset-inline: 0;
+    color: var(--muharrir-fg-subtle);
+    content: var(--muharrir-caption-label, "");
+    pointer-events: none;
+  }
+  /* The picture's frame says that it is selected: no text tint over its empty caption. */
+  :where(.muharrir-prose .muharrir-figure.ProseMirror-selectednode) ::selection {
+    background: transparent;
+  }
+  /* An empty caption stays out of the way until the block is selected or edited (EC-MED-22). */
+  :where(.muharrir-prose .muharrir-figure:not(.ProseMirror-selectednode, :focus-within))
+  .muharrir-media__caption:has(> br.ProseMirror-trailingBreak:only-child) {
+    display: none;
+  }
+
+  /* Upload placeholders: skeleton + state label (set by the uploads plugin through `--muharrir-upload-label`). */
+  :where(
+    .muharrir-prose [data-upload-state] > .muharrir-media__frame:not(:has(> :is(img, video, audio)))
+  ) {
+    display: grid;
+    min-block-size: 8rem;
+    place-items: center;
+    background: var(--muharrir-gray-bg);
+    border: var(--muharrir-border-width) dashed var(--muharrir-border-strong);
+    line-height: 1.4;
+  }
+  :where(
+    .muharrir-prose [data-upload-state] > .muharrir-media__frame:not(:has(> :is(img, video, audio)))
+  )::after {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    content: var(--muharrir-upload-label, "");
+  }
+  :where(
+    .muharrir-prose
+      [data-upload-state="uploading"]
+      > .muharrir-media__frame:not(:has(> :is(img, video, audio)))
+  )::before {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 3px;
+    background: linear-gradient(90deg, transparent, var(--muharrir-accent), transparent);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    content: "";
+    animation: muharrir-upload-slide 1.2s linear infinite;
+  }
+  :where(.muharrir-prose [data-upload-state="failed"] > .muharrir-media__frame)::after {
+    color: var(--muharrir-danger);
+  }
+  @keyframes muharrir-upload-slide {
+    from {
+      background-position: -40% 0;
+    }
+    to {
+      background-position: 140% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.muharrir-prose [data-upload-state="uploading"] > .muharrir-media__frame)::before {
+      animation: none;
+      background: var(--muharrir-accent);
+    }
+  }
+
+  /* Load states (EC-MED-18/19): a quiet skeleton while the URL is signed or retried, a clear box when it gives up. */
+  :where(
+    .muharrir-prose
+      .muharrir-figure:is([data-load-state="loading"], [data-load-state="retrying"])
+      > .muharrir-media__frame:not(:has(> :is(img, video, audio)[src]))
+  ) {
+    min-block-size: 8rem;
+    background: var(--muharrir-gray-bg);
+  }
+  /* While a failed load is retried the browser would draw its broken-picture glyph and the alternative text: the
+     skeleton stands in until the picture arrives or the error box replaces it. */
+  :where(
+    .muharrir-prose
+      .muharrir-figure[data-load-state="retrying"]
+      > .muharrir-media__frame:has(> :is(img, video))
+  ) {
+    min-block-size: 8rem;
+    background: var(--muharrir-gray-bg);
+  }
+  :where(
+    .muharrir-prose
+      .muharrir-figure[data-load-state="retrying"]
+      > .muharrir-media__frame
+      > :is(img, video)
+  ) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  :where(
+    .muharrir-prose
+      .muharrir-figure[data-load-state="error"]
+      > .muharrir-media__frame
+      > :is(img, video, audio)
+  ) {
+    display: none;
+  }
+  /* Gave up loading: one calm, centered composition (a drawn mark, the name, one line, "Try again"). */
+  :where(.muharrir-prose .muharrir-media__error) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+    justify-content: center;
+    min-block-size: 8rem;
+    padding-block: var(--muharrir-space-5);
+    padding-inline: var(--muharrir-space-4);
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    line-height: 1.4;
+    text-align: center;
+    background: var(--muharrir-gray-bg);
+    border: var(--muharrir-border-width) dashed var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-prose .muharrir-media__error-mark) {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+  :where(.muharrir-prose .muharrir-media__error-text) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    align-items: center;
+    max-inline-size: 100%;
+  }
+  :where(.muharrir-prose .muharrir-media__error-name) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--muharrir-fg);
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  :where(.muharrir-prose .muharrir-media__error[hidden]) {
+    display: none;
+  }
+  :where(.muharrir-prose .muharrir-media__retry) {
+    padding-block: var(--muharrir-space-1);
+    padding-inline: var(--muharrir-space-3);
+    color: var(--muharrir-accent);
+    font: inherit;
+    background: var(--muharrir-bg);
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-sm);
+    cursor: pointer;
+  }
+  :where(.muharrir-prose .muharrir-media__retry:hover) {
+    background: var(--muharrir-gray-bg);
+  }
+  :where(.muharrir-prose .muharrir-media__retry:focus-visible) {
+    box-shadow: var(--muharrir-focus-ring);
+    outline: none;
+  }
+
+  /* File attachment row */
+  :where(.muharrir-prose .muharrir-file) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: center;
+    margin-block: var(--muharrir-space-3);
+    padding: var(--muharrir-space-2) var(--muharrir-space-3);
+    background: var(--muharrir-gray-bg);
+    border: var(--muharrir-border-width) solid var(--muharrir-border);
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-prose .muharrir-file)::before {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: currentcolor;
+    content: "";
+    mask: var(--muharrir-icon-file) center / contain no-repeat;
+  }
+  /* The name sits beside the icon in either direction (it reads in its own direction) and takes only its width; the
+     size goes to the far end. A long name gives way in the middle so its extension stays in sight. */
+  :where(.muharrir-prose .muharrir-file__link) {
+    display: flex;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--muharrir-fg);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  :where(.muharrir-prose .muharrir-file__base) {
+    --muharrir-file-fade: linear-gradient(
+      to right,
+      var(--muharrir-fg) calc(100% - var(--muharrir-space-6)),
+      transparent
+    );
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :where(.muharrir-prose .muharrir-file__link[dir="rtl"] .muharrir-file__base) {
+    --muharrir-file-fade: linear-gradient(
+      to left,
+      var(--muharrir-fg) calc(100% - var(--muharrir-space-6)),
+      transparent
+    );
+  }
+  /* Where the browser can tell, a cut name fades out at its end instead of an ellipsis, so the extension follows it
+     with no gap: the fade runs on the name's own scroll timeline, which is only live while the name overflows. */
+  @supports (animation-timeline: scroll()) {
+    :where(.muharrir-prose .muharrir-file__base) {
+      text-overflow: clip;
+      animation: muharrir-file-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @keyframes muharrir-file-fade {
+    from,
+    to {
+      mask-image: var(--muharrir-file-fade);
+    }
+  }
+  :where(.muharrir-prose .muharrir-file__ext) {
+    flex: none;
+  }
+  :where(.muharrir-prose .muharrir-file__size),
+  :where(.muharrir-prose .muharrir-file:not(:has(.muharrir-file__size))[data-upload-state])::after {
+    margin-inline-start: auto;
+  }
+  :where(.muharrir-prose .muharrir-file__link[href]:hover) {
+    text-decoration: underline;
+  }
+  :where(
+    .muharrir-prose .muharrir-file__size,
+    .muharrir-prose .muharrir-file[data-upload-state]::after
+  ) {
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    white-space: nowrap;
+  }
+  :where(.muharrir-prose .muharrir-file[data-upload-state])::after {
+    content: var(--muharrir-upload-label, "");
+  }
+
+  /* Embeds: the frame keeps the provider's aspect ratio; the iframe only takes the pointer once the block is selected
+     (EC-EMB-04: a page scroll or drag must never be swallowed by a third-party frame). */
+  :where(.muharrir-prose .muharrir-embed .muharrir-media__frame) {
+    aspect-ratio: var(--muharrir-media-ratio, 1.7778);
+    background: var(--muharrir-gray-bg);
+  }
+  :where(.muharrir-prose .muharrir-embed iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+  :where(.muharrir-prose .muharrir-embed:not(.ProseMirror-selectednode) iframe) {
+    pointer-events: none;
+  }
+  :where(.muharrir-prose .muharrir-embed .muharrir-media__frame:has(.muharrir-embed__fallback)) {
+    aspect-ratio: auto;
+    background: transparent;
+  }
+
+  /* Bookmark card (also the embed fallback) */
+  :where(.muharrir-prose .muharrir-bookmark) {
+    display: flex;
+    gap: var(--muharrir-space-3);
+    align-items: stretch;
+    justify-content: space-between;
+    margin-block: var(--muharrir-space-3);
+    overflow: hidden;
+    color: var(--muharrir-fg);
+    text-decoration: none;
+    background: var(--muharrir-bg);
+    border: var(--muharrir-border-width) solid var(--muharrir-border-strong);
+    border-radius: var(--muharrir-radius-md);
+  }
+  :where(.muharrir-prose .muharrir-bookmark[href]:hover) {
+    background: var(--muharrir-hover);
+  }
+  :where(.muharrir-prose .muharrir-bookmark__body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--muharrir-space-1);
+    min-inline-size: 0;
+    padding: var(--muharrir-space-3);
+  }
+  :where(.muharrir-prose .muharrir-bookmark__title) {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.muharrir-prose .muharrir-bookmark__description) {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  :where(.muharrir-prose .muharrir-bookmark__site) {
+    display: flex;
+    gap: var(--muharrir-space-2);
+    align-items: center;
+    color: var(--muharrir-fg-muted);
+    font-size: var(--muharrir-text-xs);
+  }
+  :where(.muharrir-prose .muharrir-bookmark__site img) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.muharrir-prose .muharrir-bookmark__image) {
+    flex: none;
+    inline-size: 30%;
+    max-inline-size: 12rem;
+    background: var(--muharrir-gray-bg);
+  }
+  :where(.muharrir-prose .muharrir-bookmark__image img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Inline atoms: mention, date, emoji. Each is isolated from the line around it and reads in the direction of its
+     own first letter (EC-BID-07): "@Sara Ali" inside Arabic must not show its @ after the name, nor "@سارة" inside
+     English before it. */
+  :where(.muharrir-prose .muharrir-mention) {
+    unicode-bidi: plaintext;
+    padding-inline: 0.25em;
+    color: var(--muharrir-accent);
+    background: var(--muharrir-accent-subtle);
+    border-radius: var(--muharrir-radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* A mention is a link inside a line of text: a soft underline tells it apart without relying on color (the tint
+     alone fails WCAG 1.4.1 on dark, where the accent and the text are close in lightness). */
+  :where(.muharrir-prose a.muharrir-mention) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  :where(.muharrir-prose a.muharrir-mention:hover) {
+    text-decoration-color: currentColor;
+  }
+  :where(.muharrir-prose .muharrir-date) {
+    unicode-bidi: plaintext;
+    padding-inline: 0.25em;
+    color: var(--muharrir-fg-muted);
+    background: var(--muharrir-gray-bg);
+    border-radius: var(--muharrir-radius-sm);
+    white-space: nowrap;
+  }
+  :where(.muharrir-prose .muharrir-date[data-invalid]) {
+    color: var(--muharrir-danger);
+    text-decoration: line-through;
+  }
+  :where(.muharrir-prose .muharrir-emoji) {
+    unicode-bidi: isolate;
+    font-family: var(--muharrir-font-emoji, inherit);
+    line-height: 1;
+  }
+  :where(.muharrir-prose .muharrir-emoji__img) {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    vertical-align: -0.2em;
+  }
+
+  /* Media tools and the resize handle (UI layer) */
+  :where(.muharrir-media-handle) {
+    position: fixed;
+    z-index: var(--muharrir-z-handle);
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background: var(--muharrir-accent);
+    border: 2px solid var(--muharrir-bg);
+    border-radius: var(--muharrir-radius-sm);
+    box-shadow: var(--muharrir-shadow-md);
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  :where(.muharrir-media-alt) {
+    inline-size: 14rem;
+  }
+}
