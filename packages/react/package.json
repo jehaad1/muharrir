@@ -1,0 +1,91 @@
+{
+  "name": "@muharrir/react",
+  "version": "1.1.0",
+  "description": "Muharrir for React and Next.js: <Editor>, <Content>, hooks and the default UI.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://github.com/jehaad1/muharrir#readme",
+  "bugs": {
+    "url": "https://github.com/jehaad1/muharrir/issues"
+  },
+  "keywords": [
+    "muharrir",
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "block-editor",
+    "prosemirror",
+    "tiptap",
+    "react",
+    "nextjs",
+    "expo",
+    "rtl",
+    "arabic",
+    "i18n",
+    "collaboration"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./lean": {
+      "types": "./dist/lean.d.ts",
+      "import": "./dist/lean.js"
+    },
+    "./profiles": {
+      "types": "./dist/profiles.d.ts",
+      "import": "./dist/profiles.js"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "import": "./dist/ssr.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/muharrir.git",
+    "directory": "packages/react"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "1.8.0",
+    "@muharrir/core": "1.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
