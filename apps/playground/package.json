@@ -18,11 +18,11 @@
     "@muharrir/export": "1.1.0",
     "@muharrir/react": "1.1.0",
     "@muharrir/styles": "1.1.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^5.0.0",
     "katex": "^0.19.1",
