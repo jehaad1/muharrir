@@ -1,0 +1,64 @@
+{
+  "name": "@muharrir/export",
+  "version": "1.1.0",
+  "description": "Muharrir export and import: DOCX, and table CSV and XLSX.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://github.com/jehaad1/muharrir#readme",
+  "bugs": {
+    "url": "https://github.com/jehaad1/muharrir/issues"
+  },
+  "keywords": [
+    "muharrir",
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "block-editor",
+    "prosemirror",
+    "tiptap",
+    "react",
+    "nextjs",
+    "expo",
+    "rtl",
+    "arabic",
+    "i18n",
+    "collaboration"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/muharrir.git",
+    "directory": "packages/export"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@muharrir/core": "1.1.0"
+  }
+}
