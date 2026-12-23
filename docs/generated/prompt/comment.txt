@@ -1,0 +1,20 @@
+The document model has schema version 1.
+Blocks and marks you may use:
+- block `paragraph`: A paragraph of text. (attrs: textAlign: start|center|end|justify)
+- mark `bold`: Bold text.
+- mark `italic`: Italic text.
+- mark `underline`: Underlined text.
+- mark `strike`: Strikethrough text.
+- mark `code`: Inline code.
+- mark `link`: A hyperlink. (attrs: href: URL (http/https/mailto/tel or relative); title: optional)
+- block `hardBreak`: A line break within a paragraph.
+- block `blockquote`: A block quotation containing blocks. (attrs: variant: default|large|minimal or null; cite: attribution text or null)
+- block `listItem`
+- block `bulletList`: A bulleted list of list items.
+- block `orderedList`: A numbered list. (attrs: start: first number (default 1))
+- block `taskList`, block `taskItem`: A checklist. (attrs: checked: boolean on taskItem)
+- block `codeBlock`: A code block. (attrs: language: language id or null)
+- mark `highlight`: Highlighted text. (attrs: color: color token or hex)
+- block `mention`: An inline mention of a user, page or custom entity. (attrs: kind: user|page|custom; targetId: entity id; label: snapshot of the display name; href: optional link)
+- block `emoji`: An inline emoji. (attrs: name: canonical shortcode; char: the glyph; src: custom emoji image URL)
+Operations: insert_blocks, update_block, delete_blocks, move_blocks, turn_into, sort_blocks, replace_text. Every block has a stable `id`; address blocks by id, never by position.

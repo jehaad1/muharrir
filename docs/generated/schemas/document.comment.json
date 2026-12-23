@@ -1,0 +1,714 @@
+{
+  "$defs": {
+    "mark": {
+      "oneOf": [
+        {
+          "properties": {
+            "attrs": {
+              "properties": {
+                "href": {},
+                "title": {}
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "link"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "bold"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "italic"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "underline"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "strike"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "code"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "attrs": {
+              "properties": {
+                "color": {}
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "highlight"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "node_blockquote": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "default": null
+            },
+            "cite": {
+              "default": null,
+              "description": "attribution text or null"
+            },
+            "dir": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "indent": {
+              "default": null
+            },
+            "lang": {
+              "default": null
+            },
+            "lineHeight": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            },
+            "textAlign": {
+              "default": null
+            },
+            "textColor": {
+              "default": null
+            },
+            "variant": {
+              "default": null,
+              "description": "default|large|minimal or null"
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_paragraph"
+              },
+              {
+                "$ref": "#/$defs/node_blockquote"
+              },
+              {
+                "$ref": "#/$defs/node_bulletList"
+              },
+              {
+                "$ref": "#/$defs/node_orderedList"
+              },
+              {
+                "$ref": "#/$defs/node_taskList"
+              },
+              {
+                "$ref": "#/$defs/node_codeBlock"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "blockquote"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_bulletList": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_listItem"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "bulletList"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_codeBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "default": null
+            },
+            "language": {
+              "default": null,
+              "description": "language id or null"
+            },
+            "locked": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_text"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "codeBlock"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_doc": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "default": "auto"
+            },
+            "lang": {
+              "default": null
+            },
+            "schemaVersion": {
+              "default": 1
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_paragraph"
+              },
+              {
+                "$ref": "#/$defs/node_blockquote"
+              },
+              {
+                "$ref": "#/$defs/node_bulletList"
+              },
+              {
+                "$ref": "#/$defs/node_orderedList"
+              },
+              {
+                "$ref": "#/$defs/node_taskList"
+              },
+              {
+                "$ref": "#/$defs/node_codeBlock"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "doc"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_emoji": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "char": {
+              "default": null,
+              "description": "the glyph"
+            },
+            "name": {
+              "default": null,
+              "description": "canonical shortcode"
+            },
+            "src": {
+              "default": null,
+              "description": "custom emoji image URL"
+            }
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "emoji"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_hardBreak": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "hardBreak"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_listItem": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            },
+            "textColor": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_paragraph"
+              },
+              {
+                "$ref": "#/$defs/node_blockquote"
+              },
+              {
+                "$ref": "#/$defs/node_bulletList"
+              },
+              {
+                "$ref": "#/$defs/node_orderedList"
+              },
+              {
+                "$ref": "#/$defs/node_taskList"
+              },
+              {
+                "$ref": "#/$defs/node_codeBlock"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "listItem"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_mention": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "href": {
+              "default": null,
+              "description": "optional link"
+            },
+            "kind": {
+              "default": null,
+              "description": "user|page|custom"
+            },
+            "label": {
+              "default": null,
+              "description": "snapshot of the display name"
+            },
+            "targetId": {
+              "default": null,
+              "description": "entity id"
+            }
+          },
+          "type": "object"
+        },
+        "type": {
+          "const": "mention"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_orderedList": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            },
+            "start": {
+              "default": 1,
+              "description": "first number (default 1)"
+            },
+            "type": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_listItem"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "orderedList"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_paragraph": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "default": null
+            },
+            "dir": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "indent": {
+              "default": null
+            },
+            "lang": {
+              "default": null
+            },
+            "lineHeight": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            },
+            "textAlign": {
+              "default": null,
+              "description": "start|center|end|justify"
+            },
+            "textColor": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_text"
+              },
+              {
+                "$ref": "#/$defs/node_hardBreak"
+              },
+              {
+                "$ref": "#/$defs/node_mention"
+              },
+              {
+                "$ref": "#/$defs/node_emoji"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "paragraph"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": [
+        "link",
+        "bold",
+        "italic",
+        "underline",
+        "strike",
+        "code",
+        "highlight"
+      ]
+    },
+    "node_taskItem": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "checked": {
+              "default": false,
+              "description": "boolean on taskItem"
+            },
+            "id": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_paragraph"
+              },
+              {
+                "$ref": "#/$defs/node_blockquote"
+              },
+              {
+                "$ref": "#/$defs/node_bulletList"
+              },
+              {
+                "$ref": "#/$defs/node_orderedList"
+              },
+              {
+                "$ref": "#/$defs/node_taskList"
+              },
+              {
+                "$ref": "#/$defs/node_codeBlock"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "taskItem"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_taskList": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_taskItem"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "taskList"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_text": {
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "items": {
+            "$ref": "#/$defs/mark"
+          },
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "text"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attrs": {
+      "type": "object"
+    },
+    "content": {
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/node_paragraph"
+          },
+          {
+            "$ref": "#/$defs/node_blockquote"
+          },
+          {
+            "$ref": "#/$defs/node_bulletList"
+          },
+          {
+            "$ref": "#/$defs/node_orderedList"
+          },
+          {
+            "$ref": "#/$defs/node_taskList"
+          },
+          {
+            "$ref": "#/$defs/node_codeBlock"
+          }
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "type": {
+      "const": "doc"
+    }
+  },
+  "required": [
+    "type",
+    "content"
+  ],
+  "title": "Muharrir document",
+  "type": "object"
+}

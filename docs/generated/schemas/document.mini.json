@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "mark": {
+      "oneOf": [
+        {
+          "properties": {
+            "attrs": {
+              "properties": {
+                "href": {},
+                "title": {}
+              },
+              "type": "object"
+            },
+            "type": {
+              "const": "link"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "bold"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "italic"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "underline"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "strike"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "code"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "node_doc": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "dir": {
+              "default": "auto"
+            },
+            "lang": {
+              "default": null
+            },
+            "schemaVersion": {
+              "default": 1
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_paragraph"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "doc"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_hardBreak": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "hardBreak"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    },
+    "node_paragraph": {
+      "additionalProperties": false,
+      "properties": {
+        "attrs": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "default": null
+            },
+            "dir": {
+              "default": null
+            },
+            "id": {
+              "default": null
+            },
+            "indent": {
+              "default": null
+            },
+            "lang": {
+              "default": null
+            },
+            "lineHeight": {
+              "default": null
+            },
+            "locked": {
+              "default": null
+            },
+            "textAlign": {
+              "default": null,
+              "description": "start|center|end|justify"
+            },
+            "textColor": {
+              "default": null
+            }
+          },
+          "type": "object"
+        },
+        "content": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/node_text"
+              },
+              {
+                "$ref": "#/$defs/node_hardBreak"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "type": {
+          "const": "paragraph"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": [
+        "link",
+        "bold",
+        "italic",
+        "underline",
+        "strike",
+        "code"
+      ]
+    },
+    "node_text": {
+      "additionalProperties": false,
+      "properties": {
+        "marks": {
+          "items": {
+            "$ref": "#/$defs/mark"
+          },
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": {
+          "const": "text"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "x-marks": []
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "attrs": {
+      "type": "object"
+    },
+    "content": {
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/node_paragraph"
+          }
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "type": {
+      "const": "doc"
+    }
+  },
+  "required": [
+    "type",
+    "content"
+  ],
+  "title": "Muharrir document",
+  "type": "object"
+}

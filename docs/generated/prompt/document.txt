@@ -1,0 +1,40 @@
+The document model has schema version 1.
+Blocks and marks you may use:
+- block `paragraph`: A paragraph of text. (attrs: textAlign: start|center|end|justify)
+- mark `bold`: Bold text.
+- mark `italic`: Italic text.
+- mark `underline`: Underlined text.
+- mark `strike`: Strikethrough text.
+- mark `code`: Inline code.
+- mark `link`: A hyperlink. (attrs: href: URL (http/https/mailto/tel or relative); title: optional)
+- block `hardBreak`: A line break within a paragraph.
+- block `heading`: A heading. (attrs: level: 1–6)
+- block `blockquote`: A block quotation containing blocks. (attrs: variant: default|large|minimal or null; cite: attribution text or null)
+- block `divider`: A horizontal divider.
+- block `listItem`
+- block `bulletList`: A bulleted list of list items.
+- block `orderedList`: A numbered list. (attrs: start: first number (default 1))
+- block `taskList`, block `taskItem`: A checklist. (attrs: checked: boolean on taskItem)
+- block `codeBlock`: A code block. (attrs: language: language id or null)
+- mark `highlight`: Highlighted text. (attrs: color: color token or hex)
+- mark `textColor`: Colored text. (attrs: color: color token (red, blue…) or hex)
+- mark `fontSize`: Text size. (attrs: size: token (sm, lg, xl…) or px (18px))
+- mark `fontFamily`: Font family. (attrs: family: sans | serif | mono | host id)
+- mark `subscript`: Subscript text.
+- mark `superscript`: Superscript text.
+- block `callout`: A highlighted callout containing blocks. (attrs: variant: info|success|warning|danger|note|tip|neutral|custom (null = info); iconKind: emoji|icon|image|none or null; icon: emoji char / icon id / image URL; color: color token or #hex when variant is custom)
+- block `mathBlock`, block `mathInline`: TeX equations (block and inline). Attribute `latex` holds the formula. (attrs: latex: TeX source without delimiters)
+- block `toc`: A generated table of contents of the document's headings. (attrs: minLevel: 1–6 or null; maxLevel: 1–6 or null; title: optional heading text)
+- block `pageBreak`: A forced page break for print and export.
+- block `table`, block `tableRow`, block `tableCell`, block `tableHeader`: A grid of rows and columns; cells hold blocks (no nested tables). Header row/column, merged cells, colors. (attrs: colspan: columns spanned; rowspan: rows spanned; colwidth: px widths; align: left|center|right; background: color token)
+- block `image`: An image with an optional caption (inline content). (attrs: src: URL (https/http, relative); null while uploading; align: start|center|end|full; width: percent of the column, 5-100; aspectRatio: width / height; alt: alternative text; title: tooltip)
+- block `video`: A video with an optional caption. (attrs: src: URL (https/http, relative); null while uploading; align: start|center|end|full; width: percent of the column, 5-100; aspectRatio: width / height; poster: poster image URL; controls: boolean; loop: boolean; muted: boolean; autoplay: boolean (only with muted))
+- block `audio`: An audio clip with an optional caption. (attrs: src: URL (https/http, relative); null while uploading; align: start|center|end|full; title: accessible title)
+- block `file`: A downloadable file attachment. (attrs: src: URL (https/http, relative); null while uploading; name: display file name; size: bytes; mime: MIME type)
+- block `embed`: Embedded content from an allow-listed provider (the stored value is the page URL). (attrs: url: https page URL (YouTube, Vimeo, Loom, Figma, Spotify, …); align: start|center|end|full; width: percent, 5-100)
+- block `bookmark`: A link card with a cached title, description and image. (attrs: url: http(s) URL; title: page title; description: short description; image: preview image URL; favicon: icon URL; siteName: site name)
+- block `mention`: An inline mention of a user, page or custom entity. (attrs: kind: user|page|custom; targetId: entity id; label: snapshot of the display name; href: optional link)
+- block `date`: An inline date or datetime. (attrs: value: YYYY-MM-DD or UTC ISO datetime; end: optional end of a range; hasTime: boolean; reminder: boolean)
+- block `emoji`: An inline emoji. (attrs: name: canonical shortcode; char: the glyph; src: custom emoji image URL)
+- mark `comment`: Anchor of a comment thread (managed by the comments API, not authored directly). (attrs: threadId: id of the thread in the comment store)
+Operations: insert_blocks, update_block, delete_blocks, move_blocks, turn_into, sort_blocks, replace_text. Every block has a stable `id`; address blocks by id, never by position.

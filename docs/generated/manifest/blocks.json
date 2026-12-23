@@ -1,0 +1,1162 @@
+{
+  "features": [
+    {
+      "attrs": {
+        "textAlign": "start|center|end|justify"
+      },
+      "description": "A paragraph of text.",
+      "group": "text",
+      "id": "paragraph",
+      "marks": [],
+      "nodes": [
+        "paragraph"
+      ],
+      "shortcuts": [
+        "Mod-Alt-0"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Bold text.",
+      "group": "mark",
+      "id": "bold",
+      "marks": [
+        "bold"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-b",
+        "Mod-B"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Italic text.",
+      "group": "mark",
+      "id": "italic",
+      "marks": [
+        "italic"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-i",
+        "Mod-I"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Underlined text.",
+      "group": "mark",
+      "id": "underline",
+      "marks": [
+        "underline"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-u",
+        "Mod-U"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Strikethrough text.",
+      "group": "mark",
+      "id": "strike",
+      "marks": [
+        "strike"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Shift-s",
+        "Mod-Shift-x"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Inline code.",
+      "group": "mark",
+      "id": "code",
+      "marks": [
+        "code"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-e"
+      ]
+    },
+    {
+      "attrs": {
+        "href": "URL (http/https/mailto/tel or relative)",
+        "title": "optional"
+      },
+      "description": "A hyperlink.",
+      "group": "mark",
+      "id": "link",
+      "marks": [
+        "link"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Shift-k"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "A line break within a paragraph.",
+      "group": "text",
+      "id": "hardBreak",
+      "marks": [],
+      "nodes": [
+        "hardBreak"
+      ],
+      "shortcuts": [
+        "Shift-Enter",
+        "Mod-Enter"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "history",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-z",
+        "Mod-y",
+        "Shift-Mod-z"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "placeholder",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": []
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "behaviors",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": [
+        "Enter",
+        "Enter",
+        "Mod-Enter",
+        "Backspace",
+        "Delete",
+        "Tab",
+        "Shift-Tab",
+        "Tab",
+        "Shift-Tab",
+        "Escape",
+        "Mod-a",
+        "Mod-Alt-Shift-ArrowRight",
+        "Mod-\\",
+        "Mod-Alt-Shift-ArrowLeft",
+        "ArrowUp",
+        "Shift-ArrowUp",
+        "ArrowDown",
+        "Shift-ArrowDown",
+        "Mod-Shift-ArrowUp",
+        "Mod-Shift-ArrowDown",
+        "Mod-d"
+      ]
+    },
+    {
+      "attrs": {
+        "level": "1–6"
+      },
+      "description": "A heading.",
+      "group": "text",
+      "id": "heading",
+      "marks": [],
+      "nodes": [
+        "heading"
+      ],
+      "shortcuts": [
+        "Mod-Alt-1",
+        "Mod-Alt-2",
+        "Mod-Alt-3",
+        "Mod-Alt-4",
+        "Mod-Alt-5",
+        "Mod-Alt-6"
+      ]
+    },
+    {
+      "attrs": {
+        "cite": "attribution text or null",
+        "variant": "default|large|minimal or null"
+      },
+      "description": "A block quotation containing blocks.",
+      "group": "structure",
+      "id": "blockquote",
+      "marks": [],
+      "nodes": [
+        "blockquote"
+      ],
+      "shortcuts": [
+        "Mod-Shift-b"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "A horizontal divider.",
+      "group": "structure",
+      "id": "divider",
+      "marks": [],
+      "nodes": [
+        "divider"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "list",
+      "id": "listItem",
+      "marks": [],
+      "nodes": [
+        "listItem"
+      ],
+      "shortcuts": [
+        "Enter",
+        "Tab",
+        "Shift-Tab"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "A bulleted list of list items.",
+      "group": "list",
+      "id": "bulletList",
+      "marks": [],
+      "nodes": [
+        "bulletList"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "start": "first number (default 1)"
+      },
+      "description": "A numbered list.",
+      "group": "list",
+      "id": "orderedList",
+      "marks": [],
+      "nodes": [
+        "orderedList"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "checked": "boolean on taskItem"
+      },
+      "description": "A checklist.",
+      "group": "list",
+      "id": "taskList",
+      "marks": [],
+      "nodes": [
+        "taskList",
+        "taskItem"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "language": "language id or null"
+      },
+      "description": "A code block.",
+      "group": "structure",
+      "id": "codeBlock",
+      "marks": [],
+      "nodes": [
+        "codeBlock"
+      ],
+      "shortcuts": [
+        "Mod-Alt-c"
+      ]
+    },
+    {
+      "attrs": {
+        "color": "color token or hex"
+      },
+      "description": "Highlighted text.",
+      "group": "mark",
+      "id": "highlight",
+      "marks": [
+        "highlight"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Shift-h"
+      ]
+    },
+    {
+      "attrs": {
+        "color": "color token (red, blue…) or hex"
+      },
+      "description": "Colored text.",
+      "group": "mark",
+      "id": "textColor",
+      "marks": [
+        "textColor"
+      ],
+      "nodes": [],
+      "shortcuts": []
+    },
+    {
+      "attrs": {},
+      "description": "Subscript text.",
+      "group": "mark",
+      "id": "subscript",
+      "marks": [
+        "subscript"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-,"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Superscript text.",
+      "group": "mark",
+      "id": "superscript",
+      "marks": [
+        "superscript"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-."
+      ]
+    },
+    {
+      "attrs": {
+        "color": "color token or #hex when variant is custom",
+        "icon": "emoji char / icon id / image URL",
+        "iconKind": "emoji|icon|image|none or null",
+        "variant": "info|success|warning|danger|note|tip|neutral|custom (null = info)"
+      },
+      "description": "A highlighted callout containing blocks.",
+      "group": "structure",
+      "id": "callout",
+      "marks": [],
+      "nodes": [
+        "callout"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "level": "summary heading level 1–6 or null",
+        "open": "true|false|null (null = per viewer)"
+      },
+      "description": "A collapsible block: a one-line summary and a body of blocks.",
+      "group": "structure",
+      "id": "toggle",
+      "marks": [],
+      "nodes": [
+        "toggle",
+        "toggleSummary",
+        "toggleContent"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "gap": "sm|md|lg or null",
+        "width": "relative weight on a column (default 1)"
+      },
+      "description": "2–5 side-by-side columns; each column holds blocks.",
+      "group": "structure",
+      "id": "columns",
+      "marks": [],
+      "nodes": [
+        "columns",
+        "column"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "latex": "TeX source without delimiters"
+      },
+      "description": "TeX equations (block and inline). Attribute `latex` holds the formula.",
+      "group": "inline",
+      "id": "math",
+      "marks": [],
+      "nodes": [
+        "mathBlock",
+        "mathInline"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "maxLevel": "1–6 or null",
+        "minLevel": "1–6 or null",
+        "title": "optional heading text"
+      },
+      "description": "A generated table of contents of the document's headings.",
+      "group": "structure",
+      "id": "toc",
+      "marks": [],
+      "nodes": [
+        "toc"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {},
+      "description": "A forced page break for print and export.",
+      "group": "structure",
+      "id": "pageBreak",
+      "marks": [],
+      "nodes": [
+        "pageBreak"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "doc": "child document JSON",
+        "label": "accessible name",
+        "preset": "child editor preset"
+      },
+      "description": "An embedded editor with its own document (stored in the node).",
+      "group": "structure",
+      "id": "island",
+      "marks": [],
+      "nodes": [
+        "island"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "align": "left|center|right",
+        "background": "color token",
+        "colspan": "columns spanned",
+        "colwidth": "px widths",
+        "rowspan": "rows spanned"
+      },
+      "description": "A grid of rows and columns; cells hold blocks (no nested tables). Header row/column, merged cells, colors.",
+      "group": "structure",
+      "id": "table",
+      "marks": [],
+      "nodes": [
+        "table",
+        "tableRow",
+        "tableCell",
+        "tableHeader"
+      ],
+      "shortcuts": [
+        "Tab",
+        "Shift-Tab",
+        "Mod-Alt-ArrowDown",
+        "Mod-Alt-ArrowUp",
+        "Mod-Alt-ArrowRight",
+        "Mod-Alt-Shift-ArrowUp",
+        "Mod-Alt-Shift-ArrowDown",
+        "Mod-Alt-Shift-ArrowLeft",
+        "Mod-Alt-Shift-ArrowRight",
+        "Mod-Alt-ArrowLeft"
+      ]
+    },
+    {
+      "attrs": {
+        "align": "start|center|end|full",
+        "alt": "alternative text",
+        "aspectRatio": "width / height",
+        "src": "URL (https/http, relative); null while uploading",
+        "title": "tooltip",
+        "width": "percent of the column, 5-100"
+      },
+      "description": "An image with an optional caption (inline content).",
+      "group": "media",
+      "id": "image",
+      "marks": [],
+      "nodes": [
+        "image"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "align": "start|center|end|full",
+        "aspectRatio": "width / height",
+        "autoplay": "boolean (only with muted)",
+        "controls": "boolean",
+        "loop": "boolean",
+        "muted": "boolean",
+        "poster": "poster image URL",
+        "src": "URL (https/http, relative); null while uploading",
+        "width": "percent of the column, 5-100"
+      },
+      "description": "A video with an optional caption.",
+      "group": "media",
+      "id": "video",
+      "marks": [],
+      "nodes": [
+        "video"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "align": "start|center|end|full",
+        "src": "URL (https/http, relative); null while uploading",
+        "title": "accessible title"
+      },
+      "description": "An audio clip with an optional caption.",
+      "group": "media",
+      "id": "audio",
+      "marks": [],
+      "nodes": [
+        "audio"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "mime": "MIME type",
+        "name": "display file name",
+        "size": "bytes",
+        "src": "URL (https/http, relative); null while uploading"
+      },
+      "description": "A downloadable file attachment.",
+      "group": "media",
+      "id": "file",
+      "marks": [],
+      "nodes": [
+        "file"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "align": "start|center|end|full",
+        "url": "https page URL (YouTube, Vimeo, Loom, Figma, Spotify, …)",
+        "width": "percent, 5-100"
+      },
+      "description": "Embedded content from an allow-listed provider (the stored value is the page URL).",
+      "group": "media",
+      "id": "embed",
+      "marks": [],
+      "nodes": [
+        "embed"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "description": "short description",
+        "favicon": "icon URL",
+        "image": "preview image URL",
+        "siteName": "site name",
+        "title": "page title",
+        "url": "http(s) URL"
+      },
+      "description": "A link card with a cached title, description and image.",
+      "group": "media",
+      "id": "bookmark",
+      "marks": [],
+      "nodes": [
+        "bookmark"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "href": "optional link",
+        "kind": "user|page|custom",
+        "label": "snapshot of the display name",
+        "targetId": "entity id"
+      },
+      "description": "An inline mention of a user, page or custom entity.",
+      "group": "inline",
+      "id": "mention",
+      "marks": [],
+      "nodes": [
+        "mention"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "end": "optional end of a range",
+        "hasTime": "boolean",
+        "reminder": "boolean",
+        "value": "YYYY-MM-DD or UTC ISO datetime"
+      },
+      "description": "An inline date or datetime.",
+      "group": "inline",
+      "id": "date",
+      "marks": [],
+      "nodes": [
+        "date"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "char": "the glyph",
+        "name": "canonical shortcode",
+        "src": "custom emoji image URL"
+      },
+      "description": "An inline emoji.",
+      "group": "inline",
+      "id": "emoji",
+      "marks": [],
+      "nodes": [
+        "emoji"
+      ],
+      "shortcuts": []
+    },
+    {
+      "attrs": {
+        "threadId": "id of the thread in the comment store"
+      },
+      "description": "Anchor of a comment thread (managed by the comments API, not authored directly).",
+      "group": "collab",
+      "id": "comment",
+      "marks": [
+        "comment"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Alt-m"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "ai",
+      "id": "ghost",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": [
+        "Tab",
+        "Mod-ArrowRight",
+        "Escape"
+      ]
+    }
+  ],
+  "limits": {
+    "maxBlocks": 200000,
+    "maxDepth": 32
+  },
+  "marks": [
+    {
+      "attrs": {
+        "href": null,
+        "title": null
+      },
+      "name": "link"
+    },
+    {
+      "attrs": {},
+      "name": "bold"
+    },
+    {
+      "attrs": {},
+      "name": "italic"
+    },
+    {
+      "attrs": {},
+      "name": "underline"
+    },
+    {
+      "attrs": {},
+      "name": "strike"
+    },
+    {
+      "attrs": {},
+      "name": "code"
+    },
+    {
+      "attrs": {
+        "color": null
+      },
+      "name": "highlight"
+    },
+    {
+      "attrs": {
+        "color": null
+      },
+      "name": "textColor"
+    },
+    {
+      "attrs": {},
+      "name": "subscript"
+    },
+    {
+      "attrs": {},
+      "name": "superscript"
+    },
+    {
+      "attrs": {
+        "threadId": null
+      },
+      "name": "comment"
+    }
+  ],
+  "name": "muharrir",
+  "nodes": [
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "dir": null,
+        "id": null,
+        "indent": null,
+        "lang": null,
+        "lineHeight": null,
+        "locked": null,
+        "textAlign": null,
+        "textColor": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "paragraph"
+    },
+    {
+      "attrs": {
+        "dir": "auto",
+        "lang": null,
+        "schemaVersion": 1
+      },
+      "content": "block+",
+      "group": null,
+      "name": "doc"
+    },
+    {
+      "attrs": {},
+      "content": null,
+      "group": "inline",
+      "name": "text"
+    },
+    {
+      "attrs": {},
+      "content": null,
+      "group": "inline",
+      "name": "hardBreak"
+    },
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "dir": null,
+        "id": null,
+        "indent": null,
+        "lang": null,
+        "level": 1,
+        "lineHeight": null,
+        "locked": null,
+        "textAlign": null,
+        "textColor": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "heading"
+    },
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "cite": null,
+        "dir": null,
+        "id": null,
+        "indent": null,
+        "lang": null,
+        "lineHeight": null,
+        "locked": null,
+        "textAlign": null,
+        "textColor": null,
+        "variant": null
+      },
+      "content": "block+",
+      "group": "block",
+      "name": "blockquote"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "locked": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "divider"
+    },
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "id": null,
+        "locked": null,
+        "textColor": null
+      },
+      "content": "paragraph block*",
+      "group": null,
+      "name": "listItem"
+    },
+    {
+      "attrs": {
+        "dir": null,
+        "id": null,
+        "locked": null
+      },
+      "content": "listItem+",
+      "group": "block list",
+      "name": "bulletList"
+    },
+    {
+      "attrs": {
+        "dir": null,
+        "id": null,
+        "locked": null,
+        "start": 1,
+        "type": null
+      },
+      "content": "listItem+",
+      "group": "block list",
+      "name": "orderedList"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "locked": null
+      },
+      "content": "taskItem+",
+      "group": "block list",
+      "name": "taskList"
+    },
+    {
+      "attrs": {
+        "checked": false,
+        "id": null,
+        "locked": null
+      },
+      "content": "paragraph block*",
+      "group": null,
+      "name": "taskItem"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "language": null,
+        "locked": null
+      },
+      "content": "text*",
+      "group": "block",
+      "name": "codeBlock"
+    },
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "color": null,
+        "dir": null,
+        "icon": null,
+        "iconKind": null,
+        "id": null,
+        "indent": null,
+        "lang": null,
+        "lineHeight": null,
+        "locked": null,
+        "textAlign": null,
+        "textColor": null,
+        "variant": null
+      },
+      "content": "block+",
+      "group": "block",
+      "name": "callout"
+    },
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "dir": null,
+        "id": null,
+        "level": null,
+        "locked": null,
+        "open": null,
+        "textColor": null
+      },
+      "content": "toggleSummary toggleContent",
+      "group": "block",
+      "name": "toggle"
+    },
+    {
+      "attrs": {},
+      "content": "inline*",
+      "group": null,
+      "name": "toggleSummary"
+    },
+    {
+      "attrs": {},
+      "content": "block*",
+      "group": null,
+      "name": "toggleContent"
+    },
+    {
+      "attrs": {
+        "gap": null,
+        "id": null,
+        "locked": null
+      },
+      "content": "column{2,5}",
+      "group": "block",
+      "name": "columns"
+    },
+    {
+      "attrs": {
+        "width": null
+      },
+      "content": "block+",
+      "group": null,
+      "name": "column"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "latex": "",
+        "locked": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "mathBlock"
+    },
+    {
+      "attrs": {
+        "latex": ""
+      },
+      "content": null,
+      "group": "inline",
+      "name": "mathInline"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "locked": null,
+        "maxLevel": null,
+        "minLevel": null,
+        "title": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "toc"
+    },
+    {
+      "attrs": {
+        "id": null,
+        "locked": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "pageBreak"
+    },
+    {
+      "attrs": {
+        "doc": null,
+        "docId": null,
+        "id": null,
+        "label": null,
+        "locked": null,
+        "preset": "comment",
+        "preview": null,
+        "title": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "island"
+    },
+    {
+      "attrs": {
+        "dir": null,
+        "id": null,
+        "locked": null
+      },
+      "content": "tableRow+",
+      "group": "block",
+      "name": "table"
+    },
+    {
+      "attrs": {},
+      "content": "(tableCell | tableHeader)*",
+      "group": null,
+      "name": "tableRow"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "background": null,
+        "colspan": 1,
+        "colwidth": null,
+        "rowspan": 1
+      },
+      "content": "(paragraph | heading | blockquote | bulletList | orderedList | taskList | codeBlock | callout | divider | mathBlock | island | image | video | audio | file)+",
+      "group": null,
+      "name": "tableHeader"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "background": null,
+        "colspan": 1,
+        "colwidth": null,
+        "rowspan": 1
+      },
+      "content": "(paragraph | heading | blockquote | bulletList | orderedList | taskList | codeBlock | callout | divider | mathBlock | island | image | video | audio | file)+",
+      "group": null,
+      "name": "tableCell"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "alt": null,
+        "aspectRatio": null,
+        "blurhash": null,
+        "dir": null,
+        "id": null,
+        "locked": null,
+        "naturalHeight": null,
+        "naturalWidth": null,
+        "src": null,
+        "title": null,
+        "uploadId": null,
+        "width": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "image"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "aspectRatio": null,
+        "autoplay": null,
+        "controls": null,
+        "dir": null,
+        "id": null,
+        "locked": null,
+        "loop": null,
+        "muted": null,
+        "poster": null,
+        "src": null,
+        "uploadId": null,
+        "width": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "video"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "aspectRatio": null,
+        "dir": null,
+        "id": null,
+        "locked": null,
+        "src": null,
+        "title": null,
+        "uploadId": null,
+        "width": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "audio"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "aspectRatio": null,
+        "id": null,
+        "locked": null,
+        "mime": null,
+        "name": "",
+        "size": null,
+        "src": null,
+        "uploadId": null,
+        "width": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "file"
+    },
+    {
+      "attrs": {
+        "align": null,
+        "aspectRatio": null,
+        "dir": null,
+        "id": null,
+        "locked": null,
+        "provider": null,
+        "url": null,
+        "width": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "embed"
+    },
+    {
+      "attrs": {
+        "description": null,
+        "favicon": null,
+        "fetchedAt": null,
+        "id": null,
+        "image": null,
+        "locked": null,
+        "siteName": null,
+        "title": null,
+        "url": null
+      },
+      "content": null,
+      "group": "block",
+      "name": "bookmark"
+    },
+    {
+      "attrs": {
+        "href": null,
+        "kind": null,
+        "label": null,
+        "targetId": null
+      },
+      "content": null,
+      "group": "inline",
+      "name": "mention"
+    },
+    {
+      "attrs": {
+        "end": null,
+        "hasTime": null,
+        "reminder": null,
+        "value": null
+      },
+      "content": null,
+      "group": "inline",
+      "name": "date"
+    },
+    {
+      "attrs": {
+        "char": null,
+        "name": null,
+        "src": null
+      },
+      "content": null,
+      "group": "inline",
+      "name": "emoji"
+    }
+  ],
+  "operations": [
+    "insert_blocks",
+    "update_block",
+    "delete_blocks",
+    "move_blocks",
+    "turn_into",
+    "sort_blocks",
+    "replace_text"
+  ],
+  "preset": "blocks",
+  "schemaVersion": 1
+}

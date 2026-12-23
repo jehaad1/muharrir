@@ -1,0 +1,288 @@
+{
+  "delete_blocks": {
+    "properties": {
+      "ids": {
+        "items": {
+          "pattern": "^[0-9A-Za-z]{12}$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "op": {
+        "const": "delete_blocks"
+      }
+    },
+    "required": [
+      "op",
+      "ids"
+    ],
+    "type": "object"
+  },
+  "insert_blocks": {
+    "properties": {
+      "blocks": {
+        "items": {
+          "properties": {
+            "attrs": {
+              "type": "object"
+            },
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "markdown": {
+        "type": "string"
+      },
+      "op": {
+        "const": "insert_blocks"
+      },
+      "position": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "before": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "before"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "after": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "after"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "startOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "startOf"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "endOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "endOf"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "position"
+    ],
+    "type": "object"
+  },
+  "move_blocks": {
+    "properties": {
+      "ids": {
+        "items": {
+          "pattern": "^[0-9A-Za-z]{12}$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "op": {
+        "const": "move_blocks"
+      },
+      "to": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "before": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "before"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "after": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "after"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "startOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "startOf"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "endOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "endOf"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "required": [
+      "op",
+      "ids",
+      "to"
+    ],
+    "type": "object"
+  },
+  "replace_text": {
+    "properties": {
+      "all": {
+        "type": "boolean"
+      },
+      "caseSensitive": {
+        "type": "boolean"
+      },
+      "find": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "op": {
+        "const": "replace_text"
+      },
+      "regex": {
+        "type": "boolean"
+      },
+      "replace": {
+        "type": "string"
+      },
+      "scope": {
+        "pattern": "^[0-9A-Za-z]{12}$",
+        "type": "string"
+      }
+    },
+    "required": [
+      "op",
+      "find",
+      "replace"
+    ],
+    "type": "object"
+  },
+  "sort_blocks": {
+    "properties": {
+      "op": {
+        "const": "sort_blocks"
+      },
+      "options": {
+        "type": "object"
+      },
+      "parent": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "op",
+      "parent"
+    ],
+    "type": "object"
+  },
+  "turn_into": {
+    "properties": {
+      "attrs": {
+        "type": "object"
+      },
+      "ids": {
+        "items": {
+          "pattern": "^[0-9A-Za-z]{12}$",
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "op": {
+        "const": "turn_into"
+      },
+      "type": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "op",
+      "ids",
+      "type"
+    ],
+    "type": "object"
+  },
+  "update_block": {
+    "properties": {
+      "attrs": {
+        "type": "object"
+      },
+      "baseHash": {
+        "type": "string"
+      },
+      "id": {
+        "pattern": "^[0-9A-Za-z]{12}$",
+        "type": "string"
+      },
+      "markdown": {
+        "type": "string"
+      },
+      "op": {
+        "const": "update_block"
+      },
+      "text": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "op",
+      "id"
+    ],
+    "type": "object"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "features": [
+    {
+      "attrs": {
+        "textAlign": "start|center|end|justify"
+      },
+      "description": "A paragraph of text.",
+      "group": "text",
+      "id": "paragraph",
+      "marks": [],
+      "nodes": [
+        "paragraph"
+      ],
+      "shortcuts": [
+        "Mod-Alt-0"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Bold text.",
+      "group": "mark",
+      "id": "bold",
+      "marks": [
+        "bold"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-b",
+        "Mod-B"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Italic text.",
+      "group": "mark",
+      "id": "italic",
+      "marks": [
+        "italic"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-i",
+        "Mod-I"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Underlined text.",
+      "group": "mark",
+      "id": "underline",
+      "marks": [
+        "underline"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-u",
+        "Mod-U"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Strikethrough text.",
+      "group": "mark",
+      "id": "strike",
+      "marks": [
+        "strike"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Shift-s",
+        "Mod-Shift-x"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": "Inline code.",
+      "group": "mark",
+      "id": "code",
+      "marks": [
+        "code"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-e"
+      ]
+    },
+    {
+      "attrs": {
+        "href": "URL (http/https/mailto/tel or relative)",
+        "title": "optional"
+      },
+      "description": "A hyperlink.",
+      "group": "mark",
+      "id": "link",
+      "marks": [
+        "link"
+      ],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-Shift-k"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "history",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": [
+        "Mod-z",
+        "Mod-y",
+        "Shift-Mod-z"
+      ]
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "placeholder",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": []
+    },
+    {
+      "attrs": {},
+      "description": null,
+      "group": "behavior",
+      "id": "behaviors",
+      "marks": [],
+      "nodes": [],
+      "shortcuts": [
+        "Enter",
+        "Enter",
+        "Mod-Enter",
+        "Backspace",
+        "Delete",
+        "Tab",
+        "Shift-Tab",
+        "Tab",
+        "Shift-Tab",
+        "Escape",
+        "Mod-a",
+        "Mod-Alt-Shift-ArrowRight",
+        "Mod-\\",
+        "Mod-Alt-Shift-ArrowLeft",
+        "ArrowUp",
+        "Shift-ArrowUp",
+        "ArrowDown",
+        "Shift-ArrowDown",
+        "Mod-Shift-ArrowUp",
+        "Mod-Shift-ArrowDown",
+        "Mod-d"
+      ]
+    }
+  ],
+  "limits": {
+    "maxBlocks": 200000,
+    "maxDepth": 32
+  },
+  "marks": [
+    {
+      "attrs": {
+        "href": null,
+        "title": null
+      },
+      "name": "link"
+    },
+    {
+      "attrs": {},
+      "name": "bold"
+    },
+    {
+      "attrs": {},
+      "name": "italic"
+    },
+    {
+      "attrs": {},
+      "name": "underline"
+    },
+    {
+      "attrs": {},
+      "name": "strike"
+    },
+    {
+      "attrs": {},
+      "name": "code"
+    }
+  ],
+  "name": "muharrir",
+  "nodes": [
+    {
+      "attrs": {
+        "backgroundColor": null,
+        "dir": null,
+        "id": null,
+        "indent": null,
+        "lang": null,
+        "lineHeight": null,
+        "locked": null,
+        "textAlign": null,
+        "textColor": null
+      },
+      "content": "inline*",
+      "group": "block",
+      "name": "paragraph"
+    },
+    {
+      "attrs": {
+        "dir": "auto",
+        "lang": null,
+        "schemaVersion": 1
+      },
+      "content": "paragraph",
+      "group": null,
+      "name": "doc"
+    },
+    {
+      "attrs": {},
+      "content": null,
+      "group": "inline",
+      "name": "text"
+    }
+  ],
+  "operations": [
+    "insert_blocks",
+    "update_block",
+    "delete_blocks",
+    "move_blocks",
+    "turn_into",
+    "sort_blocks",
+    "replace_text"
+  ],
+  "preset": "inline",
+  "schemaVersion": 1
+}
