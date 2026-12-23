@@ -1,0 +1,11 @@
+export type { SearchEngine } from "./engine.ts";
+export { createSearchEngine } from "./engine.ts";
+export type { FoldConfig, Folded } from "./fold.ts";
+export { fold } from "./fold.ts";
+export type { ReplaceOptions } from "./replace.ts";
+export { applyCase, buildReplacement, expandTemplate } from "./replace.ts";
+export type { SearchTextOptions } from "./search-text.ts";
+export { toSearchText } from "./search-text.ts";
+export type { SearchHost, SearchSession } from "./session.ts";
+export { createSearchSession } from "./session.ts";
+export type * from "./types.ts";

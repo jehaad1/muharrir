@@ -1,0 +1,163 @@
+import type { PresetDefinition } from "./types.ts";
+
+const MINI_MARKS = [
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "code",
+  "link",
+  "hardBreak",
+  "history",
+  "placeholder",
+  "behaviors",
+] as const;
+const LISTS = ["listItem", "bulletList", "orderedList"] as const;
+
+/** Built-in presets / profiles (`docs/internals/profiles.md §2`). */
+export const PRESETS: Readonly<Record<string, PresetDefinition>> = {
+  none: { id: "none", description: "Schema essentials only (doc, paragraph, ids).", features: [] },
+  inline: {
+    id: "inline",
+    description: "A single line of formatted text (labels, titles, table-cell-like fields).",
+    features: [
+      ["doc", { content: "paragraph" }],
+      "bold",
+      "italic",
+      "underline",
+      "strike",
+      "code",
+      "link",
+      "history",
+      "placeholder",
+      "behaviors",
+    ],
+  },
+  mini: { id: "mini", description: "Marks-only editor.", features: [...MINI_MARKS] },
+  chat: {
+    id: "chat",
+    description: "Message composer: marks, quotes, lists, code, mentions, emoji.",
+    features: [...MINI_MARKS, "blockquote", ...LISTS, "codeBlock", "mention", "emoji"],
+  },
+  comment: {
+    id: "comment",
+    description: "Comments: chat plus task lists.",
+    features: [
+      ...MINI_MARKS,
+      "blockquote",
+      ...LISTS,
+      "taskList",
+      "codeBlock",
+      "highlight",
+      "mention",
+      "emoji",
+    ],
+  },
+  article: {
+    id: "article",
+    description: "Long-form text without databases or embeds.",
+    features: [
+      ...MINI_MARKS,
+      "heading",
+      "blockquote",
+      "divider",
+      ...LISTS,
+      "taskList",
+      "codeBlock",
+      "highlight",
+      "textColor",
+      "subscript",
+      "superscript",
+      "callout",
+      "math",
+      "image",
+      "video",
+      "embed",
+      "bookmark",
+      "emoji",
+      "ghost",
+    ],
+  },
+  blocks: {
+    id: "blocks",
+    description: "Pages of blocks, like Notion: tables, media, embeds, columns and more.",
+    features: [
+      ...MINI_MARKS,
+      "heading",
+      "blockquote",
+      "divider",
+      ...LISTS,
+      "taskList",
+      "codeBlock",
+      "highlight",
+      "textColor",
+      "subscript",
+      "superscript",
+      "callout",
+      "toggle",
+      "columns",
+      "math",
+      "toc",
+      "pageBreak",
+      "island",
+      "table",
+      "image",
+      "video",
+      "audio",
+      "file",
+      "embed",
+      "bookmark",
+      "mention",
+      "date",
+      "emoji",
+      "comment",
+      "ghost",
+    ],
+  },
+  document: {
+    id: "document",
+    description: "Google-Docs-like document (tables and media).",
+    features: [
+      ...MINI_MARKS,
+      "heading",
+      "blockquote",
+      "divider",
+      ...LISTS,
+      "taskList",
+      "codeBlock",
+      "highlight",
+      "textColor",
+      "fontSize",
+      "fontFamily",
+      "subscript",
+      "superscript",
+      "callout",
+      "math",
+      "toc",
+      "pageBreak",
+      "table",
+      "image",
+      "video",
+      "audio",
+      "file",
+      "embed",
+      "bookmark",
+      "mention",
+      "date",
+      "emoji",
+      "comment",
+      "ghost",
+    ],
+  },
+};
+
+/** Names of built-in presets. */
+export type PresetName =
+  | "none"
+  | "inline"
+  | "mini"
+  | "chat"
+  | "comment"
+  | "article"
+  | "blocks"
+  | "document";

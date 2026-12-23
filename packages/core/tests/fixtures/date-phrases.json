@@ -1,0 +1,1757 @@
+[
+  {
+    "t": "",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "   ",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "just a title",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "Buy milk today",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "today", 9]]
+  },
+  {
+    "t": "Buy milk tonight",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "tonight", 9]]
+  },
+  {
+    "t": "review tmr",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "tmr", 7]]
+  },
+  {
+    "t": "review tmrw",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "tmrw", 7]]
+  },
+  {
+    "t": "review tom",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "tom", 7]]
+  },
+  {
+    "t": "review day after tomorrow",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "day after tomorrow", 7]]
+  },
+  {
+    "t": "review the day after tomorrow",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "the day after tomorrow", 7]]
+  },
+  {
+    "t": "overmorrow plan",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "overmorrow", 0]]
+  },
+  {
+    "t": "dinner this weekend",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "this weekend", 7]]
+  },
+  {
+    "t": "dinner weekend",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "weekend", 7]]
+  },
+  {
+    "t": "plan next week",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-01",
+    "tokens": [["due", "next week", 5]]
+  },
+  {
+    "t": "plan next month",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-28",
+    "tokens": [["due", "next month", 5]]
+  },
+  {
+    "t": "gym next mon",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-09",
+    "tokens": [["due", "next mon", 4]]
+  },
+  {
+    "t": "gym this fri",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "this fri", 4]]
+  },
+  {
+    "t": "gym fri",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "fri", 4]]
+  },
+  {
+    "t": "gym friday",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "friday", 4]]
+  },
+  {
+    "t": "gym thursday",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "thursday", 4]]
+  },
+  {
+    "t": "gym wednesday",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "wednesday", 4]]
+  },
+  {
+    "t": "gym wed",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "wed", 4]]
+  },
+  {
+    "t": "gym Sun",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-01",
+    "tokens": [["due", "Sun", 4]]
+  },
+  {
+    "t": "trip in 3 days",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-31",
+    "tokens": [["due", "in 3 days", 5]]
+  },
+  {
+    "t": "trip in two weeks",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-11",
+    "tokens": [["due", "in two weeks", 5]]
+  },
+  {
+    "t": "trip after 2 months",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-12-28",
+    "tokens": [["due", "after 2 months", 5]]
+  },
+  {
+    "t": "trip in a year",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-28",
+    "tokens": [["due", "in a year", 5]]
+  },
+  {
+    "t": "trip in 99999999999 days",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": [["due", "in 99999999999 days", 5]]
+  },
+  {
+    "t": "party oct 21",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-21",
+    "tokens": [["due", "oct 21", 6]]
+  },
+  {
+    "t": "party 21 oct",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-21",
+    "tokens": [["due", "21 oct", 6]]
+  },
+  {
+    "t": "party Oct 21 2027",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-21",
+    "tokens": [["due", "Oct 21 2027", 6]]
+  },
+  {
+    "t": "party 3 jan",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-01-03",
+    "tokens": [["due", "3 jan", 6]]
+  },
+  {
+    "t": "party 31 jun",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "party 29 feb",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "party 28 Oct",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "28 Oct", 6]]
+  },
+  {
+    "t": "party 21/10",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "party the 15th",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-15",
+    "tokens": [["due", "the 15th", 6]]
+  },
+  {
+    "t": "party the 28th",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "the 28th", 6]]
+  },
+  {
+    "t": "party 27th",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-27",
+    "tokens": [["due", "27th", 6]]
+  },
+  {
+    "t": "fix the 2nd floor light",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "pay rent on the 15th",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-15",
+    "tokens": [["due", "on the 15th", 9]]
+  },
+  {
+    "t": "party the 4th of july 8pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-07-04T20:00",
+    "tokens": [["due", "the 4th of july", 6], ["time", "8pm", 22]]
+  },
+  {
+    "t": "party the 31st",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-31",
+    "tokens": [["due", "the 31st", 6]]
+  },
+  {
+    "t": "report on friday",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "on friday", 7]]
+  },
+  {
+    "t": "meet 5pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "5pm", 5]]
+  },
+  {
+    "t": "meet 5 pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "5 pm", 5]]
+  },
+  {
+    "t": "meet 5:30pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:30",
+    "tokens": [["time", "5:30pm", 5]]
+  },
+  {
+    "t": "meet 17:30",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:30",
+    "tokens": [["time", "17:30", 5]]
+  },
+  {
+    "t": "meet at 5",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "at 5", 5]]
+  },
+  {
+    "t": "meet at 9",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T09:00",
+    "tokens": [["time", "at 9", 5]]
+  },
+  {
+    "t": "meet at 12",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "at 12", 5]]
+  },
+  {
+    "t": "meet at 0",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T00:00",
+    "tokens": [["time", "at 0", 5]]
+  },
+  {
+    "t": "meet @5",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "@5", 5]]
+  },
+  {
+    "t": "meet 08:00",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T08:00",
+    "tokens": [["time", "08:00", 5]]
+  },
+  {
+    "t": "meet 8:00",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T08:00",
+    "tokens": [["time", "8:00", 5]]
+  },
+  {
+    "t": "meet 7:45 a.m.",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T07:45",
+    "tokens": [["time", "7:45 a.m.", 5]]
+  },
+  {
+    "t": "meet 11 p.m.",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T23:00",
+    "tokens": [["time", "11 p.m.", 5]]
+  },
+  {
+    "t": "meet 13pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "meet 3 PRs",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "Q4 review",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "meet 5 amazing people",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "chat5pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "chat at5pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "at5pm", 5]]
+  },
+  {
+    "t": "wrapat 5pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "5pm", 7]]
+  },
+  {
+    "t": "meet noon",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "noon", 5]]
+  },
+  {
+    "t": "meet at noon",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "at noon", 5]]
+  },
+  {
+    "t": "lunch midday",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "midday", 6]]
+  },
+  {
+    "t": "deploy midnight",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T00:00",
+    "tokens": [["time", "midnight", 7]]
+  },
+  {
+    "t": "deploy Midnight",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "Midnight", 7]]
+  },
+  {
+    "t": "call in 2 hours",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T11:20",
+    "tokens": [["due", "in 2 hours", 5]]
+  },
+  {
+    "t": "call in an hour",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T10:20",
+    "tokens": [["due", "in an hour", 5]]
+  },
+  {
+    "t": "call in 30 min",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:50",
+    "tokens": [["due", "in 30 min", 5]]
+  },
+  {
+    "t": "call in half an hour",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:50",
+    "tokens": [["due", "in half an hour", 5]]
+  },
+  {
+    "t": "call in Half an hour",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "call in 2 Hours",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:20",
+    "tokens": [["due", "in 2 Hours", 5]]
+  },
+  {
+    "t": "call in hours",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T10:20",
+    "tokens": [["due", "in hours", 5]]
+  },
+  {
+    "t": "dinner fri sat",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-31",
+    "tokens": [["due", "sat", 11]]
+  },
+  {
+    "t": "task p1",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task p2",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task P3",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task p4",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task p5",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task p22",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "task p1 p3",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "help1 p1",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Deepbox stuff",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#deepbox stuff",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Deep stuff",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Deepboxx",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Work Stuff now",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Uni today",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "today", 5]]
+  },
+  {
+    "t": "#اعمال مهمة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#أعمالٌ مهمة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "#Nope here",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "/Design mock",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "/design mock",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "/Des mock",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "/Backlog later",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "a/b test",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "@calls @home @calls",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "@عمل مهمة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "email me@x.com",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "@a-b_c",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 30m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 1h",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 1h30m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 1h 30m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 2h",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write for 45 minutes",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 1.5h",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 25h",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 2H",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 0m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "write 90 mins",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !15m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !1h",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !2d",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !15m !1h !15m",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !15min",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "ping !5H",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "call Tom tomorrow tomorrow",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "tomorrow", 18]]
+  },
+  {
+    "t": "today tomorrow",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "tomorrow", 6]]
+  },
+  {
+    "t": "weekendx",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "xweekend",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "tomorrowland",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "مراجعة اليوم ٥ مساءً",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["due", "اليوم", 7], ["time", "٥ مساءً", 13]]
+  },
+  {
+    "t": "مراجعة بكرا",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "بكرا", 7]]
+  },
+  {
+    "t": "مراجعة بكره",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "بكره", 7]]
+  },
+  {
+    "t": "مراجعة غدًا",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "غدًا", 7]]
+  },
+  {
+    "t": "مراجعة باكر",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "باكر", 7]]
+  },
+  {
+    "t": "مراجعة بعد غد",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "بعد غد", 7]]
+  },
+  {
+    "t": "مراجعة بعد بكره",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "بعد بكره", 7]]
+  },
+  {
+    "t": "اجتماع الخميس",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "الخميس", 7]]
+  },
+  {
+    "t": "اجتماع الجمعة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "الجمعة", 7]]
+  },
+  {
+    "t": "اجتماع يوم الخميس",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29",
+    "tokens": [["due", "يوم الخميس", 7]]
+  },
+  {
+    "t": "اجتماع الخميس القادم",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-05",
+    "tokens": [["due", "الخميس القادم", 7]]
+  },
+  {
+    "t": "اجتماع الاسبوع القادم",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-01",
+    "tokens": [["due", "الاسبوع القادم", 7]]
+  },
+  {
+    "t": "اجتماع الشهر الجاي",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-28",
+    "tokens": [["due", "الشهر الجاي", 7]]
+  },
+  {
+    "t": "اجتماع نهاية الاسبوع",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "نهاية الاسبوع", 7]]
+  },
+  {
+    "t": "سفر بعد ٣ ايام",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-31",
+    "tokens": [["due", "بعد ٣ ايام", 4]]
+  },
+  {
+    "t": "سفر بعد يومين",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-30",
+    "tokens": [["due", "بعد يومين", 4]]
+  },
+  {
+    "t": "سفر بعد اسبوعين",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-11",
+    "tokens": [["due", "بعد اسبوعين", 4]]
+  },
+  {
+    "t": "سفر بعد اسبوع",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-04",
+    "tokens": [["due", "بعد اسبوع", 4]]
+  },
+  {
+    "t": "سفر بعد 2 شهر",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-12-28",
+    "tokens": [["due", "بعد 2 شهر", 4]]
+  },
+  {
+    "t": "اتصل الساعه ٣",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T15:00",
+    "tokens": [["time", "الساعه ٣", 5]]
+  },
+  {
+    "t": "اتصل الساعة ٣",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T15:00",
+    "tokens": [["time", "الساعة ٣", 5]]
+  },
+  {
+    "t": "اتصل ٥ م",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T17:00",
+    "tokens": [["time", "٥ م", 5]]
+  },
+  {
+    "t": "اتصل ٨ صباحا",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T08:00",
+    "tokens": [["time", "٨ صباحا", 5]]
+  },
+  {
+    "t": "اتصل ٣ مصابيح",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "اتصل الظهر",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:00",
+    "tokens": [["time", "الظهر", 5]]
+  },
+  {
+    "t": "اتصل منتصف الليل",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T00:00",
+    "tokens": [["time", "منتصف الليل", 5]]
+  },
+  {
+    "t": "اتصل بعد ساعتين",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T11:20",
+    "tokens": [["due", "بعد ساعتين", 5]]
+  },
+  {
+    "t": "اتصل بعد ٣ ساعات",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T12:20",
+    "tokens": [["due", "بعد ٣ ساعات", 5]]
+  },
+  {
+    "t": "اتصل بعد نص ساعه",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:50",
+    "tokens": [["due", "بعد نص ساعه", 5]]
+  },
+  {
+    "t": "اتصل بعد ربع ساعة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:35",
+    "tokens": [["due", "بعد ربع ساعة", 5]]
+  },
+  {
+    "t": "اتصل بعد دقيقتين",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:20",
+    "tokens": [["due", "بعد دقيقتين", 5]]
+  },
+  {
+    "t": "اتصل بعد ١٠ دقائق",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:30",
+    "tokens": [["due", "بعد ١٠ دقائق", 5]]
+  },
+  {
+    "t": "تقرير لمدة ساعة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "تقرير لمدة ساعتين",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "تقرير لمدة نص ساعة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "تقرير لمدة 20 دقيقة",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "مراجعة ١٥ اكتوبر",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-15",
+    "tokens": [["due", "١٥ اكتوبر", 7]]
+  },
+  {
+    "t": "مراجعة أكتوبر ٢١",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-10-21",
+    "tokens": [["due", "أكتوبر ٢١", 7]]
+  },
+  {
+    "t": "شراء حليب مهم p1",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "dentist 8am",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T08:00",
+    "tokens": [["time", "8am", 8]]
+  },
+  {
+    "t": "early 9:00",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T09:00",
+    "tokens": [["time", "9:00", 6]]
+  },
+  {
+    "t": "early 09:15",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T09:15",
+    "tokens": [["time", "09:15", 6]]
+  },
+  {
+    "t": "early 9:16",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T09:16",
+    "tokens": [["time", "9:16", 6]]
+  },
+  {
+    "t": "late 11:59pm",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28T23:59",
+    "tokens": [["time", "11:59pm", 5]]
+  },
+  {
+    "t": "trip on 3 jan",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-01-03",
+    "tokens": [["due", "on 3 jan", 5]]
+  },
+  {
+    "t": "launch 1 jan 2027 at 10",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2027-01-01T10:00",
+    "tokens": [["due", "1 jan 2027", 7], ["time", "at 10", 18]]
+  },
+  {
+    "t": "multiple   spaces   here today",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-28",
+    "tokens": [["due", "today", 25]]
+  },
+  {
+    "t": "trip in 2 weeks",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-11-11",
+    "tokens": [["due", "in 2 weeks", 5]]
+  },
+  {
+    "t": "TOMORROW 5PM",
+    "now": "A",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-10-29T17:00",
+    "tokens": [["due", "TOMORROW", 0], ["time", "5PM", 9]]
+  },
+  {
+    "t": "plan next month",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-28",
+    "tokens": [["due", "next month", 5]]
+  },
+  {
+    "t": "trip in a month",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-28",
+    "tokens": [["due", "in a month", 5]]
+  },
+  {
+    "t": "dinner this weekend",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-06",
+    "tokens": [["due", "this weekend", 7]]
+  },
+  {
+    "t": "meet 9pm",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-01T21:00",
+    "tokens": [["time", "9pm", 5]]
+  },
+  {
+    "t": "meet 11pm",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-31T23:00",
+    "tokens": [["time", "11pm", 5]]
+  },
+  {
+    "t": "pay the 31st",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-31",
+    "tokens": [["due", "the 31st", 4]]
+  },
+  {
+    "t": "pay the 30th",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-03-30",
+    "tokens": [["due", "the 30th", 4]]
+  },
+  {
+    "t": "party 29 feb",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": null,
+    "tokens": []
+  },
+  {
+    "t": "plan next week",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-01",
+    "tokens": [["due", "next week", 5]]
+  },
+  {
+    "t": "call in 2 hours",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-01T00:00",
+    "tokens": [["due", "in 2 hours", 5]]
+  },
+  {
+    "t": "party 31 jan",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-31",
+    "tokens": [["due", "31 jan", 6]]
+  },
+  {
+    "t": "party 1 feb",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-02-01",
+    "tokens": [["due", "1 feb", 6]]
+  },
+  {
+    "t": "gym sat",
+    "now": "B",
+    "gulf": true,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-31",
+    "tokens": [["due", "sat", 4]]
+  },
+  {
+    "t": "Review today 5pm",
+    "now": "C",
+    "gulf": false,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-01T17:00",
+    "tokens": [["due", "today", 7], ["time", "5pm", 13]]
+  },
+  {
+    "t": "مراجعة اليوم ٥ مساءً",
+    "now": "C",
+    "gulf": false,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-01T17:00",
+    "tokens": [["due", "اليوم", 7], ["time", "٥ مساءً", 13]]
+  },
+  {
+    "t": "Review tomorrow",
+    "now": "C",
+    "gulf": false,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-02",
+    "tokens": [["due", "tomorrow", 7]]
+  },
+  {
+    "t": "plan next week",
+    "now": "C",
+    "gulf": false,
+    "workweek": null,
+    "weekStart": null,
+    "value": "2026-01-04",
+    "tokens": [["due", "next week", 5]]
+  },
+  {
+    "t": "dinner this weekend",
+    "now": "A",
+    "gulf": false,
+    "workweek": [1, 2, 3, 4, 5],
+    "weekStart": 1,
+    "value": "2026-10-31",
+    "tokens": [["due", "this weekend", 7]]
+  },
+  {
+    "t": "plan next week",
+    "now": "A",
+    "gulf": false,
+    "workweek": [1, 2, 3, 4, 5],
+    "weekStart": 1,
+    "value": "2026-11-02",
+    "tokens": [["due", "next week", 5]]
+  },
+  {
+    "t": "dinner this weekend",
+    "now": "A",
+    "gulf": false,
+    "workweek": [],
+    "weekStart": 9,
+    "value": "2026-10-31",
+    "tokens": [["due", "this weekend", 7]]
+  },
+  {
+    "t": "call tomorrowx p1",
+    "now": "A",
+    "gulf": false,
+    "workweek": [0, 1, 2, 3, 4],
+    "weekStart": 0,
+    "value": null,
+    "tokens": []
+  }
+]
