@@ -1,0 +1,123 @@
+const CSV_LIMITS :: { readonly rows: 100000; readonly columns: 200; readonly cellLength: 100000; }
+const DATABASE_MESSAGES :: Readonly<Record<string, Readonly<Record<string, string>>>>
+const FUNCTIONS :: Readonly<Record<string, FunctionDef>>
+const HISTORY_LIMIT :: 50
+const VERSION :: string
+const formulaFunctionList :: () => readonly { readonly name: string; readonly sig: string; readonly doc: string; readonly group: string; }[]
+const guardFormula :: (s: string) => string
+const hasRelations :: (fields: readonly Field[]) => boolean
+const isFormulaError :: (v: unknown) => v is FormulaErrorValue
+const needsRenumber :: (a: number, b: number) => boolean
+function CellView :: ({ field, value, ctx, t, users, onToggle, }: CellViewProps) => Element | null
+function DatabaseBlocks :: ({ adapter, onOpenRow, users, now, capabilities, }: DatabaseBlocksProps) => Element | null
+function DatabaseView :: (props: DatabaseViewProps) => Element
+function aggregate :: (fn: AggregateFn, field: Field, rows: readonly Row[], ctx: ValueContext) => AggregateValue
+function aggregatesFor :: (field: Field) => readonly AggregateFn[]
+function applySchemaOps :: (schema: DatabaseSchema, rows: readonly Row[], ops: readonly SchemaOp[], ctx: ValueContext) => SchemaResult
+function backfillEdits :: (store: LinkStore, databaseId: string, field: { readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }) => CellEdit[]
+function cellOf :: (row: Row, field: Field, ctx: ValueContext) => CellValue | FormulaErrorValue
+function cellText :: (field: Field, value: CellValue | FormulaErrorValue, ctx: ValueContext) => string
+function cellsFromStrings :: (fields: readonly Field[], line: readonly string[], ctx: ValueContext) => Readonly<Record<string, CellValue>>
+function compareCells :: (field: Field, a: CellValue | FormulaErrorValue, b: CellValue | FormulaErrorValue, collator: Collator) => number | null
+function computeFormulas :: (rows: readonly Row[], fields: readonly Field[], ctx: FormulaContext) => Computed
+function computeRollups :: (rows: readonly Row[], fields: readonly Field[], ctx: ValueContext, resolver: RelationResolver) => Computed
+function convertCell :: (from: Field, to: Field, value: CellValue, ctx: ValueContext) => CellValue
+function createDatabaseHistory :: (adapter: DatabaseAdapter, databaseId: string, limit?: number) => DatabaseHistory
+function databaseAiSource :: (adapter: DatabaseAdapter, options: DatabaseAiSourceOptions) => DatabaseAiSource
+function dateSpan :: (value: CellValue | FormulaErrorValue) => [number, number] | null
+function dateStart :: (value: CellValue | FormulaErrorValue) => number
+function dateText :: (value: CellValue | FormulaErrorValue, locale: string, withTime: boolean) => string
+function detectDelimiter :: (text: string) => string
+function ensureDatabaseMessages :: (t: Translator) => void
+function evaluateQuery :: (rows: readonly Row[], fields: readonly Field[], query: RowQuery, ctx: ValueContext) => RowPage
+function exportCsv :: (fields: readonly Field[], rows: readonly Row[], ctx: ValueContext, options?: CsvExportOptions) => string
+function fieldRefs :: (expression: string) => readonly FieldRef[]
+function filterRows :: (rows: readonly Row[], fields: readonly Field[], query: Pick<RowQuery, "filter" | "search">, ctx: ValueContext) => readonly Row[]
+function foldText :: (text: string, locale: string) => string
+function groupKeysOf :: (field: Field, value: CellValue | FormulaErrorValue, ctx: ValueContext) => readonly (string | null)[]
+function groupRows :: (rows: readonly Row[], fields: readonly Field[], spec: GroupSpec, ctx: ValueContext) => readonly RowGroup[]
+function inferFields :: (table: readonly (readonly string[])[], newId: () => string) => readonly Field[]
+function inversePatch :: (row: Row, patch: Readonly<Record<string, CellValue>>) => Readonly<Record<string, CellValue>>
+function isEmpty :: (value: CellValue | FormulaErrorValue | undefined) => boolean
+function linkedIds :: (row: Row, field: Field) => readonly string[]
+function matchesCondition :: (field: Field, value: CellValue | FormulaErrorValue, cond: FilterCondition, ctx: ValueContext) => boolean
+function matchesFilter :: (row: Row, group: FilterGroup | undefined, fields: ReadonlyMap<string, Field>, ctx: ValueContext) => boolean
+function memoryDatabaseAdapter :: (options?: MemoryDatabaseOptions) => DatabaseAdapter & { readonly snapshot: (databaseId: string) => { readonly schema: DatabaseSchema; readonly rows: readonly Row[]; } | null; }
+function mergeComputed :: (...maps: readonly Computed[]) => Computed
+function newPartnerField :: (field: { readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }, databaseId: string, databaseName: string) => ({ readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }) | null
+function numberOptions :: (field: { readonly id: string; readonly name: string; } & { readonly type: "number"; readonly format?: "plain" | "currency" | "percent" | "scientific"; readonly currency?: string; readonly precision?: number; }) => NumberFormatOptions
+function operatorsFor :: (field: Field) => readonly FilterOp[]
+function optionLabel :: (field: Field, id: string) => string
+function orderBetween :: (before: number | undefined, after: number | undefined) => number
+function parseCsv :: (input: string, delimiter?: string | undefined) => CsvTable
+function parseFormula :: (source: string) => ParseResult
+function partnerOf :: (store: LinkStore, databaseId: string, field: { readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }) => ({ readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }) | undefined
+function previewConversion :: (rows: readonly Row[], from: Field, to: Field, ctx: ValueContext) => ConversionPreview
+function relativeWindow :: (range: RelativeRange, now: number) => [number, number]
+function renameFieldRef :: (expression: string, from: string, to: string) => string
+function reverseEdits :: (store: LinkStore, source: { readonly databaseId: string; readonly rowId: string; }, field: { readonly id: string; readonly name: string; } & { readonly type: "relation"; readonly target: string; readonly multiple?: boolean; readonly reverse?: string; readonly reverseName?: string; }, before: readonly string[], after: readonly string[]) => CellEdit[]
+function rowTitle :: (schema: DatabaseSchema, row: Row, ctx: ValueContext) => string
+function safeHref :: (value: string, kind: "url" | "email" | "phone") => string | null
+function sortRows :: (rows: readonly Row[], fields: readonly Field[], sort: readonly SortSpec[], ctx: ValueContext) => readonly Row[]
+function templateData :: (template: DatabaseTemplate, opts: { readonly now: number; readonly locale?: string; readonly ids: () => string; }) => TemplateData
+function toTime :: (iso: string) => number
+function validateFormula :: (expression: string, fields: readonly Field[], selfId?: string | undefined) => { readonly message: string; readonly pos: number; } | null
+function withCell :: (values: Readonly<Record<string, CellValue>>, edit: CellEdit) => Record<string, CellValue>
+interface AiCondition { field, op, value }
+interface CellEdit { databaseId, fieldId, rowId, value }
+interface CellViewProps { ctx, field, onToggle, t, users, value }
+interface ConversionPreview { converted, examples, lost, total }
+interface CsvExportOptions { bom, delimiter }
+interface CsvTable { delimiter, rows, truncated }
+interface DatabaseAdapter { can, createDatabase, createRow, databases, deleteRows, deleteView, duplicateDatabase, moveRow, restoreRows, rows, saveView, schema, titles, updateRow, updateSchema }
+interface DatabaseAiSource { list, query, schema }
+interface DatabaseAiSourceOptions { databases, locale, now, timeoutMs }
+interface DatabaseBlocksProps { adapter, capabilities, now, onOpenRow, users }
+interface DatabaseHistory { batch, canRedo, canUndo, clear, createRow, databaseId, deleteRows, moveRow, redo, undo, updateRow }
+interface DatabaseSchema { fields, name, views }
+interface DatabaseViewProps { adapter, capabilities, className, databaseId, height, now, onOpenRow, onRemove, onViewChange, showTitle, users, viewId }
+interface DateValue { end, start }
+interface FieldRef { end, name, pos }
+interface FileRef { mime, name, size, url }
+interface FilterCondition { field, kind, op, value }
+interface FilterGroup { items, kind, mode }
+interface FormulaContext { base, locale, now }
+interface FormulaErrorValue { error, message }
+interface FormulaSyntaxError { message, pos }
+interface FunctionDef { doc, group, max, min, run, sig }
+interface GroupInfo { count, key }
+interface GroupSpec { field, hideEmpty, order }
+interface LinkStore { rows, schema }
+interface MemoryDatabaseOptions { can, clock, databases, ids, locale, user }
+interface RelationResolver { computed, row, schema }
+interface RelativeRange { dir, n, unit }
+interface Row { createdAt, createdBy, id, order, pageId, updatedAt, updatedBy, values }
+interface RowGroup { key, rows }
+interface RowPage { computed, groups, nextCursor, rows, totalCount }
+interface RowPosition { after, before }
+interface RowQuery { cursor, filter, group, limit, search, sort }
+interface SchemaResult { rows, schema }
+interface SelectOption { color, id, label }
+interface SortSpec { dir, field }
+interface TemplateData { rows, schema }
+interface ValueContext { computed, locale, now, titleOf }
+interface View { config, fieldWidths, filter, frozenFields, group, id, name, sort, summary, type, visibleFields, wrapCells }
+type AggregateFn
+type AggregateValue
+type CellValue
+type ColorToken
+type Computed
+type DatabaseAction
+type DatabaseMessages
+type DatabaseTemplate
+type Field
+type FieldId
+type FieldType
+type FilterOp
+type MetaFieldType
+type RelationField
+type RowId
+type SchemaOp
+type SchemaState
+type UserLookup
+type ViewId

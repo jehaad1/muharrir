@@ -1,0 +1,29 @@
+const HOSTILE_DOCS :: readonly { readonly name: string; readonly doc: unknown; }[]
+const MIXED_SCRIPT_TEXT :: readonly string[]
+const VERSION :: string
+const docOf :: (...blocks: JSONObject[]) => JSONObject
+const para :: (...inline: JSONObject[]) => JSONObject
+const text :: (value: string, marks?: JSONObject[] | undefined) => JSONObject
+function arbitraryDoc :: (options?: ArbitraryDocOptions) => Arbitrary<JSONObject>
+function backspace :: (editor: MuharrirEditor) => void
+function blocksDoc :: (n: number, label?: string) => JSONObject
+function caretIn :: (editor: MuharrirEditor, needle: string, where?: "before" | "after") => void
+function documentStoreContract :: (name: string, make: () => DocumentStore | Promise<DocumentStore>) => void
+function fakeClock :: (start?: number) => FakeClock
+function generateDoc :: (options: GenerateDocOptions) => JSONObject
+function keyValueStoreContract :: (name: string, make: (clock: FakeClock) => KeyValueStore | Promise<KeyValueStore>) => void
+function median :: (values: readonly number[]) => number
+function memoryNestedStore :: (seed?: Readonly<Record<string, NestedDocument>>) => MemoryNestedStore
+function nestedStoreContract :: (name: string, make: () => NestedDocumentStore | Promise<NestedDocumentStore>) => void
+function outline :: (editor: JSONObject | MuharrirEditor) => string
+function percentile :: (values: readonly number[], p: number) => number
+function press :: (editor: MuharrirEditor, key: string, mods?: Modifiers) => boolean
+function seededRandom :: (seed: number) => () => number
+function selectText :: (editor: MuharrirEditor, needle: string) => void
+function type :: (editor: MuharrirEditor, text: string) => void
+function where :: (editor: MuharrirEditor) => string
+interface ArbitraryDocOptions { capabilities, ids, maxBlocks, maxDepth }
+interface FakeClock { advance, now }
+interface GenerateDocOptions { blocks, mix, seed }
+interface MemoryNestedStore { calls, docs, failSaves, latency, setExternally }
+interface Modifiers { alt, mod, shift }

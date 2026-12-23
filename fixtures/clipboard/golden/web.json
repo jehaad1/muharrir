@@ -1,0 +1,66 @@
+{
+  "notices": [],
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Release notes"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {},
+      "content": [
+        {
+          "type": "text",
+          "text": "Read the "
+        },
+        {
+          "type": "text",
+          "text": "changelog",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://example.com/changelog"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " — it matters."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "https://example.com/a-960.webp",
+        "alt": "Diagram"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Figure 1"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {},
+      "content": [
+        {
+          "type": "text",
+          "text": "Smile 🙂"
+        }
+      ]
+    }
+  ]
+}

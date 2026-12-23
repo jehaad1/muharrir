@@ -1,0 +1,6 @@
+declare const editor: import("@muharrir/core").MuharrirEditor;
+declare const doc: import("@muharrir/core").JSONObject;
+declare const save: (value: unknown) => void;
+declare const send: (text: string) => Promise<void>;
+declare const key: CryptoKey;
+declare const signUpload: Parameters<typeof import("@muharrir/expo").uploaderFromActions>[0];

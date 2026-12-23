@@ -1,0 +1,73 @@
+{
+  "notices": [],
+  "content": [
+    {
+      "type": "toggle",
+      "attrs": {},
+      "content": [
+        {
+          "type": "toggleSummary",
+          "content": [
+            {
+              "type": "text",
+              "text": "Toggle title"
+            }
+          ]
+        },
+        {
+          "type": "toggleContent",
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {},
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Hidden body"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "attrs": {
+        "iconKind": "emoji",
+        "icon": "💡"
+      },
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {},
+          "content": [
+            {
+              "type": "text",
+              "text": "Remember the "
+            },
+            {
+              "type": "text",
+              "text": "deadline",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {},
+      "content": [
+        {
+          "type": "text",
+          "text": "Plain Notion text"
+        }
+      ]
+    }
+  ]
+}

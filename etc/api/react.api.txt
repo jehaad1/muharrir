@@ -1,0 +1,210 @@
+class BlockErrorBoundary { componentDidCatch, render, state }
+class EditorErrorBoundary { componentDidCatch, render, state }
+const BLOCK_ITEMS :: readonly BlockItem[]
+const BlockMenu :: ComponentType
+const BubbleToolbar :: ComponentType<BubbleToolbarProps>
+const Button :: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLButtonElement>>
+const CatalogueContext :: Context<readonly AnyFeature[] | null>
+const ChatComposer :: (props: ChatComposerProps) => Element
+const Editor :: (props: EditorProps) => Element
+const EditorContext :: Context<EditorContextValue | null>
+const FindBar :: ComponentType
+const FontsContext :: Context<Readonly<Record<string, FontSource>> | null>
+const ICON_PATHS :: { readonly alt: "M3.5 17.5L8 6.5l4.5 11M5 14h6M15.5 8H21M15.5 12.5H21M15.5 17H21"; readonly globe: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"; readonly bold: "M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"; readonly italic: "M10 5h8M6 19h8M14 5l-4 14"; readonly underline: "M7 4v7a5 5 0 0 0 10 0V4M5 20h14"; readonly strike: "M5 12h14M16 6.5C15.3 5.5 13.9 5 12.2 5 9.9 5 8 6.1 8 8c0 1.3.9 2.2 2.4 2.7M8 17.5c.8 1 2.2 1.5 4 1.5 2.4 0 4-1.2 4-3.2 0-1-.4-1.8-1.2-2.3"; readonly code: "M9 8l-4 4 4 4M15 8l4 4-4 4"; readonly link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"; readonly unlink: "M9.5 7.5l1-1a4 4 0 0 1 5.7 5.7l-1 1M14.5 16.5l-1 1a4 4 0 0 1-5.7-5.7l1-1M4 4l16 16"; readonly highlight: "M9 11l5 5M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16zM13 20h7"; readonly "clear-format": "M5 5h11M10.5 5v14M8 19h5M15 12.5l5 5M20 12.5l-5 5"; readonly subscript: "M4 5l8 9M12 5l-8 9M17 17.5c0-1 .8-1.5 1.8-1.5s1.7.6 1.7 1.4c0 .7-.5 1.1-1.2 1.6L17 20.5h3.6"; readonly superscript: "M4 8l8 9M12 8l-8 9M17 5.5c0-1 .8-1.5 1.8-1.5s1.7.6 1.7 1.4c0 .7-.5 1.1-1.2 1.6L17 8.5h3.6"; readonly paragraph: "M13 4v16M17 4v16M13 4H9.5a4 4 0 0 0 0 8H13"; readonly heading: "M5 5v14M13 5v14M5 12h8M17 12l2-1.5V19"; readonly "heading-2": "M5 5v14M13 5v14M5 12h8M16.5 12.2c.2-1 .9-1.7 1.9-1.7 1.1 0 1.9.7 1.9 1.7 0 .8-.4 1.4-1.2 2.1L16.5 19h3.9"; readonly "heading-3": "M5 5v14M13 5v14M5 12h8M16.6 11.3c.4-.5 1-.8 1.8-.8 1 0 1.8.6 1.8 1.5s-.7 1.5-1.7 1.5c1.1 0 1.9.7 1.9 1.7 0 1-.8 1.8-2 1.8-.8 0-1.5-.3-1.9-.9"; readonly "list-bullet": "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"; readonly "list-ordered": "M10 6h10M10 12h10M10 18h10M4 5.2l1.2-.7V9M4 14.7c.2-.7.8-1 1.4-1 .8 0 1.4.5 1.4 1.2 0 .6-.4 1-1 1.4L4 17.5h3M4 20.5h2a1 1 0 0 1 0 2H4.8"; readonly "list-check": "M3.5 6.5l1.5 1.5 3-3M3.5 12.5l1.5 1.5 3-3M3.5 18.5l1.5 1.5 3-3M12 7h9M12 13h9M12 19h9"; readonly quote: "M7 7h4v5a4 4 0 0 1-4 4M15 7h4v5a4 4 0 0 1-4 4"; readonly "code-block": "M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"; readonly divider: "M4 12h16"; readonly undo: "M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"; readonly redo: "M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"; readonly "chevron-down": "M6 9l6 6 6-6"; readonly check: "M5 12.5l4.5 4.5L19 7.5"; readonly x: "M6 6l12 12M18 6L6 18"; readonly "external-link": "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"; readonly search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"; readonly "align-start": "M4 6h16M4 10h10M4 14h16M4 18h10"; readonly "align-center": "M4 6h16M7 10h10M4 14h16M7 18h10"; readonly plus: "M12 5v14M5 12h14"; readonly grip: "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"; readonly "text-color": "M6 16 12 4l6 12M8.2 11.5h7.6"; readonly "font-size": "M4 18 9 6l5 12M5.8 14h6.4M16 18l2.5-6 2.5 6M17 16h3"; readonly lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"; readonly unlock: "M7 11V8a5 5 0 0 1 9.5-2M6 11h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z"; readonly trash: "M5 7h14M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"; readonly copy: "M9 9h10v11H9zM5 15V4h10"; readonly "arrow-up": "M12 19V5M6 11l6-6 6 6"; readonly "arrow-down": "M12 5v14M6 13l6 6 6-6"; readonly callout: "M4 5h16v11H9l-5 4zM12 9v3M12 14h.01"; readonly toggle: "M5 6l6 6-6 6M13 7h7M13 12h7M13 17h7"; readonly columns: "M4 5h7v14H4zM13 5h7v14h-7z"; readonly math: "M18 5H7l6 7-6 7h11"; readonly toc: "M4 6h16M8 12h12M8 18h12M4 12h.01M4 18h.01"; readonly "page-break": "M4 12h3M10.5 12h3M17 12h3M7 5v4h10V5M7 19v-4h10v4"; readonly sort: "M7 5v14M4 16l3 3 3-3M17 19V5M14 8l3-3 3 3"; readonly "align-end": "M4 6h16M10 10h10M4 14h16M10 18h10"; readonly table: "M4 5h16v14H4zM4 10h16M4 15h16M10 5v14M15 5v14"; readonly "row-above": "M4 13h16v6H4zM12 4v6M9 7h6"; readonly "row-below": "M4 5h16v6H4zM12 14v6M9 17h6"; readonly "column-before": "M13 4h6v16h-6zM4 12h6M7 9v6"; readonly "column-after": "M5 4h6v16H5zM14 12h6M17 9v6"; readonly "row-delete": "M4 9h16v6H4zM9 4l6 3M15 4L9 7"; readonly "column-delete": "M9 4h6v16H9zM3 9l3 3-3 3M21 9l-3 3 3 3"; readonly "header-row": "M4 5h16v14H4zM4 10h16M4 5h16v5H4z"; readonly merge: "M4 5h16v14H4zM4 12h5M20 12h-5M9 9l3 3-3 3M15 9l-3 3 3 3"; readonly split: "M4 5h16v14H4zM12 5v14M8 10l-2 2 2 2M16 10l2 2-2 2"; readonly image: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01"; readonly video: "M4 6h12v12H4zM16 10l5-3v10l-5-3"; readonly audio: "M9 18V6l10-2v12M9 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM19 16a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"; readonly file: "M7 3h7l5 5v13H7zM14 3v5h5"; readonly download: "M12 4v11M7 11l5 5 5-5M5 20h14"; readonly refresh: "M20 11a8 8 0 1 0-2 6M20 5v6h-6"; readonly comment: "M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"; readonly sparkles: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"; readonly database: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"; readonly board: "M4 5h4.5v14H4zM9.75 5h4.5v9h-4.5zM15.5 5H20v12h-4.5z"; readonly calendar: "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8 4v4M16 4v4"; readonly gallery: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"; readonly timeline: "M4 6h8M8 12h10M6 18h7M4 3v18"; readonly chart: "M5 20V10M10 20V4M15 20v-7M20 20V8"; readonly filter: "M4 5h16l-6 8v6l-4-2v-4z"; readonly eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"; readonly star: "M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.2 7.2 18.9l1-5.4-4-3.8 5.4-.7z"; readonly rows: "M4 6h16M4 12h16M4 18h16"; readonly upload: "M12 16V5M7 9l5-5 5 5M5 20h14"; readonly more: "M5 12h.01M12 12h.01M19 12h.01"; readonly "chevron-left": "M15 6l-6 6 6 6"; readonly "chevron-right": "M9 6l6 6-6 6"; readonly palette: "M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.5-.3-1-.3-1.5 0-.8.6-1.5 1.5-1.5H17a4 4 0 0 0 4-4c0-5-4-9-9-9zM7.5 11h.01M10 7.5h.01M14.5 7.5h.01"; readonly "header-column": "M4 5h16v14H4zM9 5v14M4 5h5v14H4z"; readonly "arrow-left": "M19 12H5M11 6l-6 6 6 6"; readonly "arrow-right": "M5 12h14M13 6l6 6-6 6"; readonly "width-full": "M4 12h16M4 8v8M20 8v8M8 10l-3 2 3 2M16 10l3 2-3 2"; }
+const IconButton :: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>
+const ImportersContext :: Context<ContentImporters | null>
+const InlineMenu :: ComponentType<{ readonly directories?: MentionDirectories; }>
+const LazyEditor :: (props: LazyEditorProps) => Element
+const LocalesContext :: Context<Readonly<Record<string, LocaleDefinition>> | null>
+const MAX_ADD :: 50
+const MediaControls :: ComponentType
+const MobileToolbar :: ComponentType<MobileToolbarProps>
+const NO_VIEWPORT :: ViewportState
+const NestedEditorView :: (props: NestedEditorViewProps) => Element
+const ServicesContext :: Context<EngineServices | null>
+const SlashMenu :: ComponentType
+const TOOLBAR_ITEMS :: Readonly<Record<"code" | "bold" | "italic" | "underline" | "strike" | "highlight" | "subscript" | "superscript" | "link" | "clearFormatting" | "bulletList" | "orderedList" | "taskList" | "blockquote" | "codeBlock" | "divider" | "comment" | "undo" | "redo", ToolbarItemSpec>>
+const VERSION :: string
+const measureFile :: MeasureFile
+function BlockHandle :: () => Element
+function CommandPalette :: (props: CommandPaletteProps) => Element
+function CommentComposer :: ({ host, onSubmit, onCancel, placeholder, submitLabel, initial, autoFocus, }: CommentComposerProps) => Element
+function CommentComposerPopover :: () => Element | null
+function CommentsPanel :: ({ editor: given, users, className, label, }: CommentsPanelProps) => Element | null
+function Content :: (props: ContentProps) => Element
+function EditorContent :: ({ editor, className, staticHtml, ...rest }: EditorContentProps) => Element
+function EditorProvider :: ({ editor, theme, dir, findShortcut, numerals, ui, classNames, className, children, onKeyDownCapture, onMouseDown, onClickCapture, ...rest }: EditorProviderProps) => Element
+function HeadingMenu :: ({ levels, tabIndex, }: { readonly levels?: readonly (1 | 2 | 3 | 4 | 5 | 6)[]; readonly tabIndex?: number; }) => Element
+function Icon :: ({ name, mirror, className, ...rest }: IconProps) => Element
+function Islands :: (props: IslandsProps) => Element | null
+function LinkPopover :: ({ open, onClose }: LinkPopoverProps) => Element | null
+function Menu :: ({ items, onSelect, itemRole, className, ...overlay }: MenuProps) => Element | null
+function Modal :: ({ open, label, onClose, className, children, }: ModalProps) => Element | null
+function Notices :: () => Element | null
+function Overlay :: ({ anchor, open, className, role, label, children, onDismiss, dir, manageFocus, id, ...anchored }: OverlayProps) => Element | null
+function Popover :: (props: Omit<OverlayProps, "className" | "role" | "manageFocus">) => Element | null
+function RecoveryBanner :: () => Element | null
+function SafeModeBanner :: () => Element | null
+function Separator :: (props: HTMLAttributes<HTMLHRElement>) => Element
+function ShadowRoot :: ({ styles, children }: ShadowRootProps) => Element
+function Sheet :: ({ open, label, onClose, className, children, }: SheetProps) => Element | null
+function ShortcutsDialog :: (props: ShortcutsDialogProps) => Element
+function StatusBar :: () => Element
+function SyncStatusIndicator :: () => Element | null
+function ThreadCard :: ({ editor, thread, orphaned, active, users, onJump, }: ThreadCardProps) => Element
+function Toolbar :: ({ items, children, className }: ToolbarProps) => Element
+function Tooltip :: ({ label, shortcut, placement, delayMs, children, }: TooltipProps) => Element
+function UploadTray :: () => Element | null
+function VersionHistory :: ({ store, editor: given, authorId, users, className, label, onRestored, }: VersionHistoryProps) => Element
+function Watermark :: ({ text, when }: WatermarkProps) => Element | null
+function activeElementOf :: (node: Node) => Element | null
+function autoscrollStep :: (scroller: HTMLElement | null, win: Window, y: number, dtMs: number, floor?: number, from?: number | undefined) => boolean
+function availableItems :: (editor: MuharrirEditor, slash?: { readonly add?: readonly HostBlockItem[]; readonly remove?: readonly string[]; readonly order?: readonly BlockGroup[]; } | undefined) => readonly BlockItem[]
+function browserConnectivity :: (win: { readonly navigator: { readonly onLine: boolean; }; addEventListener(type: "online" | "offline", listener: () => void): void; removeEventListener(type: "online" | "offline", listener: () => void): void; }) => Connectivity
+function buildCommands :: (editor: MuharrirEditor, ctx: CommandContext) => readonly CommandItem[]
+function countText :: (text: string, locale?: string | undefined) => { words: number; characters: number; }
+function createPositionService :: (getView: () => ViewLike | null) => PositionService
+function createViewportStore :: (win: Window) => { get(): ViewportState; subscribe(cb: () => void): () => void; }
+function defaultToolbar :: (features: ReadonlySet<string>, options?: { readonly comments?: boolean; }) => readonly ToolbarToken[]
+function eventPassesThrough :: (event: Event, el: Node | null | undefined) => boolean
+function filterCommands :: (items: readonly CommandItem[], query: string) => readonly CommandItem[]
+function filterItems :: (editor: MuharrirEditor, items: readonly BlockItem[], query: string) => readonly BlockItem[]
+function findOffendingAncestor :: (el: Element) => { element: Element; reason: string; } | null
+function formatShortcut :: (key: string, apple?: boolean) => string
+function groupItems :: (items: readonly BlockItem[], order?: readonly BlockGroup[]) => readonly { readonly group: BlockGroup; readonly items: readonly BlockItem[]; }[]
+function isApplePlatform :: () => boolean
+function labelOf :: (editor: MuharrirEditor, item: BlockItem) => string
+function matchesShortcut :: (e: Pick<KeyboardEvent, "key" | "code" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"> & { getModifierState?: (key: string) => boolean; }, spec: string, apple?: boolean) => boolean
+function mirrorHostEnvironment :: (root: HTMLElement, host: HTMLElement) => void
+function mobileContext :: (editor: MuharrirEditor, range: { readonly empty: boolean; }) => MobileContext
+function offendingReason :: (style: CSSStyleDeclaration) => string | null
+function readViewport :: (win: Window) => ViewportState
+function rectOf :: (el: Element) => { left: number; top: number; right: number; bottom: number; width: number; height: number; }
+function resolvePortalHost :: (root: HTMLElement, options?: PortalOptions) => PortalHost
+function rootOf :: (node: Node) => Document | ShadowRoot
+function scrollParent :: (el: HTMLElement) => HTMLElement | null
+function shallowEqual :: (a: unknown, b: unknown) => boolean
+function startBlockDrag :: (event: PointerEvent, id: string, deps: DragDeps) => DragSession
+function titleOf :: (doc: unknown) => string | null
+function useActiveState :: () => ActiveState
+function useAnchored :: (anchor: Element | VirtualElement | null, floating: HTMLElement | null, options?: AnchoredOptions) => Anchored
+function useAnchoredThreads :: (editor: MuharrirEditor, delayMs?: number) => { readonly orphaned: ReadonlySet<string>; }
+function useBlockSize :: (el: Element | null) => number
+function useCatalogue :: () => readonly AnyFeature[] | null
+function useChatComposer :: (options: UseChatComposerOptions) => UseChatComposer
+function useCoarsePointer :: (win: Window | null | undefined) => boolean
+function useCounts :: (editor: MuharrirEditor, delayMs?: number) => { words: number; characters: number; }
+function useCreateEditor :: (options?: EditorOptions, deps?: DependencyList) => MuharrirEditor
+function useDraft :: ({ key, store, debounceMs }: UseDraftOptions) => DraftHandle
+function useEdgeDrag :: ({ unit, size, rtl, onCommit }: EdgeDragOptions) => { readonly drag: EdgeDrag | null; readonly start: (axis: Axis, e: PointerEvent<HTMLElement>) => void; }
+function useEditor :: () => MuharrirEditor
+function useEditorContext :: () => EditorContextValue
+function useEditorState :: <T>(editor: MuharrirEditor, selector: (editor: MuharrirEditor) => T, isEqual?: (a: T, b: T) => boolean) => T
+function useFocused :: () => boolean
+function useFonts :: () => Readonly<Record<string, FontSource>> | null
+function useImporters :: () => ContentImporters | null
+function useLocales :: () => Readonly<Record<string, LocaleDefinition>> | null
+function useNestedEditor :: (options: NestedEditorOptions) => NestedEditor
+function useOutbox :: (options: UseOutboxOptions) => OutboxHandle
+function useReferenceDocument :: (store: NestedDocumentStore | undefined, docId: string | null, enabled: boolean, onMissing: "placeholder" | "empty") => Reference
+function useScratchEditor :: (options?: UseScratchEditorOptions) => MuharrirEditor
+function useServices :: () => EngineServices | null
+function useSyncStatus :: (editor: MuharrirEditor) => { readonly status: SyncStatus; readonly pending: number; readonly locked: boolean; } | null
+function useT :: () => Translator
+function useThreads :: (editor: MuharrirEditor) => readonly Thread[]
+function useUnsyncedGuard :: (editor: MuharrirEditor) => void
+function useViewport :: (win: Window | null | undefined) => ViewportState
+interface Anchored { detached, placement, ready, x, y }
+interface AnchoredOptions { beside, hideAway, matchWidth, offset, padding, placement, withinScroller }
+interface BlockErrorBoundaryProps { children, data, editor }
+interface BlockItem { available, feature, glyph, group, hint, icon, id, keywords, label, labelParams, run, title }
+interface BubbleToolbarProps { items, touch }
+interface ButtonProps { children, variant }
+interface ChatComposerProps { autoFocus, className, limits, mentions, rows, sendLabel, submitOn, theme }
+interface ChildEditorProps { blocks, content, extend, features, frame, locale, mode, nestedFrames, nestedStore, onChange, onReady, preset, theme }
+interface CommandContext { extra, openFind, openLink, slash }
+interface CommandItem { group, icon, id, keywords, label, pressed, run, shortcut }
+interface CommandPaletteProps { commands, initialOpen, shortcut }
+interface CommentComposerProps { autoFocus, host, initial, onCancel, onSubmit, placeholder, submitLabel }
+interface CommentsPanelProps { className, editor, label, users }
+interface ContentProps { catalogue, className, content, databases, dir, engine, lang, numerals, preset, theme }
+interface DraftHandle { clear, flush, restored, save, status }
+interface DragSession { cancel, phase }
+interface EdgeDrag { axis, count }
+interface EdgeDragOptions { onCommit, rtl, size, unit }
+interface EditorClassNames { blockMenu, bubble, content, editor, handle, mobileToolbar, root, slash, statusBar, toolbar }
+interface EditorComponents { BlockHandle, BlockMenu, BubbleToolbar, CommandPalette, FindBar, MediaControls, MobileToolbar, ShortcutsDialog, SlashMenu, StatusBar, TableControls, Toolbar }
+interface EditorContentProps { editor, staticHtml }
+interface EditorContextValue { announce, blockMenu, classNames, closeBlockMenu, closeFind, dir, editor, findOpen, linkOpen, openBlockMenu, openFind, openLink, portalHost, rootRef, theme, ui }
+interface EditorErrorBoundaryProps { children, labels, onError }
+interface EditorProps { blocks, bubble, children, className, classNames, components, documentKey, editor, findShortcut, fonts, frame, mentions, mobileToolbar, motion, nestedFrames, nestedMaxLive, nestedStore, notices, numerals, onJSON, palette, preset, shadow, slots, ssr, statusBar, style, theme, toolbar, ui, watermark, watermarkWhen, width }
+interface EditorProviderProps { children, classNames, dir, editor, findShortcut, numerals, theme, ui }
+interface EditorSlots { afterContent, beforeContent, footer, header }
+interface EditorUI { blockMenu, bubble, palette, slash }
+interface FontSource { descriptors, fallback, label, name, src }
+interface HostBlockAction { glyph, hint, icon, id, label, run, when }
+interface HostBlockItem { feature, glyph, icon, keywords, title }
+interface IconButtonProps { glyph, icon, label, mirror, pressed, shortcut }
+interface IconProps { mirror, name }
+interface LazyEditorProps { activateOnFocus, content, label, onCommit, placeholderWhenEmpty }
+interface LinkPopoverProps { onClose, open }
+interface MentionDirectories { notes, pages, users }
+interface MentionDirectory { search }
+interface MentionRef { href, id, label }
+interface MenuHeading { id, kind, label }
+interface MenuItemSpec { checked, children, disabled, hint, icon, id, label }
+interface MenuProps { className, itemRole, items, onSelect }
+interface MenuSeparator { id, kind }
+interface MenuSwatches { id, kind, label, swatches }
+interface MobileToolbarProps { blocks, force }
+interface ModalProps { children, className, label, onClose, open }
+interface NestedEditor { editor, hostRef, mount, options, register, status, unmount }
+interface NestedEditorOptions { lazy, locale, mode, onChange, onExit, preset, value }
+interface NestedEditorViewProps { className, label, nested }
+interface NestedFrameProps { children, host, saveFailed, status, title }
+interface NoteLinkDirectory { create, search }
+interface NoteLinkRef { hint, id, title }
+interface OutboxHandle { discard, enqueue, items, retry }
+interface OverlayProps { anchor, children, className, dir, id, label, manageFocus, onDismiss, open, role }
+interface PortalHost { element, offending, strategy }
+interface PortalOptions { target, topLayer }
+interface PositionService { anchorFor, anchorRect, caretRect, directionAt, selectionRects, snap }
+interface Reference { flush, save, saveFailed, state }
+interface ReferenceState { doc, revision, status, title }
+interface ShadowRootProps { children, styles }
+interface SheetProps { children, className, label, onClose, open }
+interface ShortcutsDialogProps { initialOpen, shortcut }
+interface ThreadCardProps { active, editor, onJump, orphaned, thread, users }
+interface ToolbarCustomItem { feature, glyph, icon, id, label }
+interface ToolbarItemSpec { can, feature, icon, label, mirror, pressed, run, shortcut }
+interface ToolbarProps { children, className, items }
+interface TooltipProps { children, delayMs, label, placement, shortcut }
+interface UseChatComposer { composer, editor, state }
+interface UseChatComposerOptions { editor, initial, locale, placeholder, preset }
+interface UseDraftOptions { debounceMs, key, store }
+interface UseOutboxOptions { multiTab }
+interface UseScratchEditorOptions { draft }
+interface VersionHistoryProps { authorId, className, editor, label, onRestored, store, users }
+interface ViewLike { coordsAtPos, dom, domAtPos, state }
+interface ViewportRect { bottom, height, left, right, top, width }
+interface ViewportState { height, keyboardInset, scale }
+interface WatermarkProps { text, when }
+type BlockGroup
+type ChildEditor
+type CommandGroup
+type EditorSlot
+type FindShortcutPolicy
+type FontSources
+type IconName
+type MenuEntry
+type MobileContext
+type NestedExit
+type NestedFrame
+type NestedFrames
+type NestedLazy
+type NumeralSystem
+type PortalStrategy
+type ThemeName
+type ToolbarItemId
+type ToolbarToken
+type UserLookup

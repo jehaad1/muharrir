@@ -1,0 +1,130 @@
+{
+  "notices": [],
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "dir": "ltr"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Quarterly plan"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "attrs": {
+        "dir": "ltr"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Bold lead",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": ", then "
+        },
+        {
+          "type": "text",
+          "text": "italic",
+          "marks": [
+            {
+              "type": "italic"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "text",
+          "text": "underlined",
+          "marks": [
+            {
+              "type": "underline"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "attrs": {},
+      "content": [
+        {
+          "type": "listItem",
+          "attrs": {},
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "dir": "ltr"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "First"
+                }
+              ]
+            },
+            {
+              "type": "bulletList",
+              "attrs": {},
+              "content": [
+                {
+                  "type": "listItem",
+                  "attrs": {},
+                  "content": [
+                    {
+                      "type": "paragraph",
+                      "attrs": {
+                        "dir": "ltr"
+                      },
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "Nested"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "attrs": {},
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {
+                "dir": "ltr"
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Second"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

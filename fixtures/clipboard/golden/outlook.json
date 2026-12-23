@@ -1,0 +1,47 @@
+{
+  "notices": [],
+  "content": [
+    {
+      "type": "paragraph",
+      "attrs": {},
+      "content": [
+        {
+          "type": "text",
+          "text": "Thanks, see below."
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "attrs": {},
+      "content": [
+        {
+          "type": "paragraph",
+          "attrs": {},
+          "content": [
+            {
+              "type": "text",
+              "text": "On Mon, Ana wrote:"
+            }
+          ]
+        },
+        {
+          "type": "blockquote",
+          "attrs": {},
+          "content": [
+            {
+              "type": "paragraph",
+              "attrs": {},
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Original message"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

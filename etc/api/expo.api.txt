@@ -1,0 +1,21 @@
+const ACTION_PROPS :: readonly string[]
+const VERSION :: string
+function checkDomProps :: (props: Readonly<Record<string, unknown>>) => readonly PropProblem[]
+function createDomHandle :: (getEditor: () => MuharrirEditor | null, emit: (event: DomEvent) => void) => DomEditorHandle
+function createSnapshotClient :: (options: SnapshotClientOptions) => SnapshotClient
+function isRunnableCommand :: (name: string) => boolean
+function keyValueFromActions :: (actions: NativeKeyValueActions, now?: () => number) => KeyValueStore
+function mentionDirectoryFromAction :: (search: (query: string) => Promise<readonly DomMentionRef[]>) => { search(query: string, ctx: { readonly signal: AbortSignal; }): Promise<readonly DomMentionRef[]>; }
+function uploaderFromActions :: (signUpload: (meta: UploadMeta) => Promise<SignedUpload>) => Uploader
+interface DomBlockInput { attrs, content, text, type }
+interface DomChangeMeta { dirty, source, version }
+interface DomEditorHandle { blur, focus, insertBlock, requestSnapshot, runCommand, setContent }
+interface DomEditorProps { content, dir, documentKey, dom, features, getAuthToken, locale, mobileToolbar, mode, onChange, onEvent, placeholder, preset, reducedMotion, safeArea, searchPages, searchUsers, signUpload, theme, toolbar }
+interface DomEvent { name, payload }
+interface DomMentionRef { href, id, label }
+interface DomSafeArea { bottom, left, right, top }
+interface NativeKeyValueActions { delete, get, list, set }
+interface PropProblem { kind, path }
+interface SnapshotClient { dispose, handle, request }
+interface SnapshotClientOptions { send, timeoutMs, timers }
+type PropProblemKind

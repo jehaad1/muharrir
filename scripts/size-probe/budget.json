@@ -1,0 +1,23 @@
+{
+  "_": "First-load JavaScript in KB, gzip, React included, of a Vite app that renders one editor. A build above `ceiling` (plus 1 KB) fails. `target` is the next goal. A ceiling only goes down: npm run size -- --update. See docs/internals/profiles.md.",
+  "blocks": {
+    "target": 340,
+    "ceiling": 355.5
+  },
+  "mini": {
+    "target": 258,
+    "ceiling": 274
+  },
+  "comment": {
+    "target": 265,
+    "ceiling": 280
+  },
+  "chat": {
+    "target": 265,
+    "ceiling": 280
+  },
+  "core-chat": {
+    "target": 175,
+    "ceiling": 186
+  }
+}

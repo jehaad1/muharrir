@@ -1,0 +1,501 @@
+class FidelityError { report }
+class MuharrirError { code, details }
+const CURRENT_SCHEMA_VERSION :: 1
+const DEFAULT_LIMITS :: Limits
+const EMBED_PROVIDER_HOSTS :: readonly string[]
+const EMOJI :: readonly EmojiEntry[]
+const FLAG_NAMES :: readonly ["ai-pending", "ai-active", "highlight"]
+const GHOST_META :: "muharrir:ghost"
+const LOCALES :: Readonly<Record<string, LocaleDefinition>>
+const PII_RULES :: readonly RedactionRule[]
+const PRESENCE_META :: "muharrir:presence"
+const PRESETS :: Readonly<Record<string, PresetDefinition>>
+const REMOTE_META :: "muharrir:remote"
+const VERSION :: string
+const agentService :: (deps: AgentDeps) => { manifest(): EditorManifest; prompt(): string; documentSchema(): Readonly<Record<string, unknown>>; operationSchemas(): Readonly<Record<string, Readonly<Record<string, unknown>>>>; blockHash(id: BlockId): string | null; parseMarkdown(markdown: string): readonly JSONObject[]; replaceRange(range: { readonly from: number; readonly to: number; }, markdown: string, options?: { readonly history?: "new" | "join"; } | undefined): ApplyReport; serializeBlocks(): readonly SerializedBlock[]; applyOperations(operations: readonly Operation[], options?: ApplyOptions | undefined): ApplyReport; }
+const builtinFeatureList :: readonly AnyFeature[]
+const builtinImporters :: ContentImporters
+const builtinServices :: EngineServices
+const defaultTransport :: Transport
+const emojiByName :: (name: string) => EmojiEntry | undefined
+const emojiLabel :: (entry: EmojiEntry, lang: string) => string
+const extensionOf :: (mime: string) => string | null
+const ghostKey :: PluginKey<GhostState | null>
+const journalService :: (w: JournalWiring) => { readonly recovery: RecoveryApi; readonly touch: () => void; readonly saved: () => void; readonly dispose: () => void; readonly start: () => void; }
+const loadDue :: () => Promise<unknown>
+const searchService :: { readonly session: (d: SearchHostDeps) => SearchSession; readonly highlight: (get: () => Highlights | null) => AnyExtension; }
+const sortService :: (tr: Transaction, parent: BlockId | "doc", options?: SortOptions) => SortReport
+const systemClock :: Clock
+function applyCase :: (replacement: string, matched: string) => string
+function applyOperations :: (doc: JSONObject, operations: readonly Operation[], schemaOptions?: SchemaOptions, options?: ApplyOptions) => HeadlessApplyResult
+function asBlockId :: (value: string) => BlockId | null
+function assertNever :: (value: never, what?: string) => never
+function attachPresence :: (w: PresenceWiring) => () => void
+function blockIdAt :: (state: EditorState) => string | null
+function blockText :: (node: JSONValue | undefined) => string
+function buildManifest :: (compiled: Compiled, preset?: string | null) => EditorManifest
+function canonicalize :: (node: JSONObject, defaults: AttrDefaults) => JSONObject
+function chunkedDocumentStore :: (inner: DocumentStore, options?: ChunkedStoreOptions) => DocumentStore
+function classifyOtFailure :: (error: unknown) => OtFailureKind
+function cleanPastedHtml :: (html: string, document: Document, options: PasteOptions) => CleanedHtml
+function compactJSON :: (node: JSONObject, defaults: AttrDefaults) => JSONObject
+function compile :: (options?: SchemaOptions) => Compiled
+function composeDocumentStores :: (config: { read: readonly DocumentStore[]; write: DocumentStore; cache?: DocumentStore; }) => DocumentStore
+function composePolicies :: (...policies: readonly Policy[]) => Policy
+function countGraphemes :: (text: string) => number
+function countWords :: (text: string, locale?: string | undefined) => number
+function crc32 :: (data: Uint8Array<ArrayBufferLike>) => number
+function createAttachmentTray :: (options: { readonly uploader: Uploader | undefined; readonly transport: Transport | undefined; readonly max: number; }) => AttachmentTray
+function createChatComposer :: (editor: MuharrirEditor, options: ChatComposerOptions) => ChatComposer
+function createCircuitBreaker :: (options?: CircuitBreakerOptions) => CircuitBreaker
+function createContentEngine :: (options?: SchemaOptions) => ContentEngine
+function createDraftSync :: (store: KeyValueStore, initialKey: string, source: DraftSource, debounceMs?: number) => DraftSync
+function createEditor :: (input?: EditorOptions) => MuharrirEditor
+function createEmitter :: <M extends { [K in keyof M]: unknown; }>(logger?: Logger | undefined, onHandlerError?: ((error: unknown, event: keyof M) => void) | undefined, tap?: (<K extends keyof M>(name: K, payload: M[K]) => void) | undefined) => Emitter<M>
+function createEndpointUploader :: (options: EndpointUploaderOptions) => Uploader
+function createFlightRecorder :: (options?: FlightRecorderOptions) => FlightRecorder
+function createIdGenerator :: (rng?: Rng) => () => BlockId
+function createJournal :: (options: JournalOptions) => Journal
+function createKernelExtension :: (spec: { readonly name: string; readonly priority?: number; readonly plugins: () => readonly KernelPlugin[]; readonly commands?: Readonly<Record<string, () => (props: CommandProps) => boolean>>; readonly keys?: Readonly<Record<string, string>>; }) => AnyExtension
+function createKeymapRegistry :: (isMac: boolean) => KeymapRegistry
+function createMemoryAuthority :: (schema: Schema<any, any>, doc: JSONObject) => MemoryAuthority
+function createMemoryCommentStore :: (options: MemoryCommentStoreOptions) => CommentStore
+function createMemoryVersionStore :: (options?: { clock?: () => number; max?: number; }) => VersionStore
+function createOutbox :: (options: OutboxOptions) => Outbox
+function createOutboxHub :: () => { create(): OutboxCoordinator; }
+function createPolicyGuard :: (policy: Policy | undefined, options?: { now?: () => number; onDenied?: (ctx: PolicyContext, reason: string) => void; }) => PolicyGuard
+function createRedactor :: (rules?: readonly RedactionRule[], purposes?: readonly ("ai" | "export" | "log")[]) => Policy
+function createSaveQueue :: <T>(options: SaveQueueOptions<T>) => SaveQueue<T>
+function createScratchStore :: () => ScratchStore
+function createSearchEngine :: () => SearchEngine
+function createSearchSession :: (host: SearchHost, engine?: SearchEngine) => SearchSession
+function createSliceStore :: () => SliceStore
+function createStore :: <T>(initial: T) => WritableStore<T>
+function createStoreRegistry :: (config?: Partial<Record<StorePurpose, false | KeyValueStore>>, ephemeral?: boolean) => StoreRegistry
+function createTranslator :: (locale: LocaleDefinition, fallback?: LocaleDefinition | undefined, extra?: Readonly<Record<string, string>> | undefined) => Translator
+function createTypingReporter :: (onChange: (typing: boolean) => void, throttleMs?: number, clock?: TypingClock) => TypingReporter
+function createUploadManager :: (options: UploadManagerOptions) => UploadManager
+function createWriterElection :: (options: WriterElectionOptions) => WriterElection
+function decodeText :: (bytes: Uint8Array<ArrayBufferLike>) => DecodedText
+function defineFeature :: <const Id extends string, O extends object = Record<string, never>>(definition: FeatureDefinition<Id, O>) => FeatureDefinition<Id, O>
+function defineNestedEditorBlock :: (spec: NestedEditorBlockSpec) => AnyFeature
+function describeLinkHost :: (href: string) => Promise<LinkHost | null>
+function detectDir :: (text: string) => Dir | null
+function detectKeyType :: (values: readonly string[]) => KeyKind
+function detectSource :: (html: string) => PasteSource
+function diagnose :: (input: DiagnoseInput) => DiagnoseReport
+function diffDocs :: (before: JSONObject, after: JSONObject) => readonly BlockDiff[]
+function diffText :: (before: string, after: string) => readonly TextOp[]
+function displayName :: (rawName: string, mime: string, kind: UploadKind, now: Date) => string
+function docHash :: (json: JSONObject) => string
+function documentJsonSchema :: (compiled: Compiled) => Readonly<Record<string, unknown>>
+function dueMenuRows :: (state: EditorState, query: string) => readonly DueRow[] | null
+function dueQuickPicks :: (state: EditorState) => readonly DueRow[] | null
+function embedFrameSources :: (ctx?: Pick<EmbedContext, "noCookie" | "allowHosts">) => readonly string[]
+function encrypted :: (inner: KeyValueStore, keyProvider: KeyProvider, subtle?: SubtleCrypto | undefined) => KeyValueStore
+function enhanceAudio :: (root: Element, labels: AudioPlayerLabels) => () => void
+function err :: <E>(error: E) => Err<E>
+function eventKey :: (event: KeyDescriptor, isMac: boolean) => string
+function expandTemplate :: (template: string, match: Match) => string
+function explainKey :: (registry: KeymapRegistry, event: KeyDescriptor, ctx: KeyContext) => KeyTrace
+function exportHtmlLossless :: (json: JSONObject, bodyHtml: string) => string
+function exportPackage :: (contents: PackageContents) => Uint8Array<ArrayBufferLike>
+function fidelityReport :: (doc: JSONObject, format: FormatName, features: ReadonlyMap<string, AnyFeature>, defaults: AttrDefaults, unwritten?: (kind: "node" | "mark", type: string) => boolean) => FidelityReport
+function findTags :: (text: string) => { from: number; to: number; name: string; }[]
+function flushOnPageHide :: (queue: SaveQueue<never> | { flush(): Promise<void>; pageHide(): void; }, target: Pick<EventTarget, "addEventListener" | "removeEventListener">, visibility?: { readonly visibilityState: string; } | null) => () => void
+function fold :: (text: string, config: FoldConfig) => Folded
+function formatBytes :: (bytes: number, locale: string) => string
+function formatDateValue :: (value: string, hasTime: boolean, options: { readonly locale: string; readonly calendar?: string | null; readonly timeZone?: string; }) => string | null
+function formatTime :: (seconds: number) => string
+function hashJSON :: (value: unknown) => string
+function importBlockNote :: (input: unknown) => BlockNoteImport
+function importHtmlLossless :: (html: string) => LosslessHtmlImport
+function importPackage :: (bytes: Uint8Array<ArrayBufferLike>) => ImportedPackage
+function indexedDbBlobStore :: (options: IndexedDbBlobOptions) => BlobStore
+function indexedDbKeyValue :: (options: IndexedDbOptions) => KeyValueStore
+function isAllowedUrl :: (url: string, policy?: UrlPolicy) => boolean
+function isBlockId :: (value: unknown) => value is BlockId
+function isDangerous :: (bytes: Uint8Array<ArrayBufferLike>) => boolean
+function isPublicFetchUrl :: (raw: string) => boolean
+function isRecord :: (value: unknown) => value is Record<string, unknown>
+function isValidDateValue :: (value: string) => boolean
+function jsonEqual :: (a: unknown, b: unknown) => boolean
+function leaderDocumentStore :: (inner: DocumentStore, election: WriterElection, options: LeaderStoreOptions) => LeaderDocumentStore
+function lintAccessibility :: (doc: Node) => readonly A11yIssue[]
+function localeDir :: (tag: string) => Dir
+function locateBlocks :: (doc: Node, ids: ReadonlySet<string>) => ReadonlyMap<string, { readonly pos: number; readonly size: number; }>
+function looksLikeMarkdown :: (text: string) => boolean
+function looksLikeTsv :: (text: string) => boolean
+function manifestToPrompt :: (manifest: EditorManifest) => string
+function markdownSignals :: (text: string) => ReadonlySet<string>
+function memoryBlobStore :: () => BlobStore
+function memoryDocumentStore :: (options?: { clock?: Clock; maxVersions?: number; }) => DocumentStore
+function memoryKeyValue :: (clock?: Clock) => KeyValueStore
+function mergeDocuments :: (base: JSONObject, mine: JSONObject, theirs: JSONObject, options?: MergeOptions) => MergeResult
+function migrateDoc :: (input: JSONObject, options?: { readonly allowNewer?: AllowNewer; readonly migrations?: Readonly<Record<number, Migration>>; }) => MigrationResult
+function mirrorStores :: (primary: DocumentStore, secondary: DocumentStore, onDivergence?: ((id: string, a: string, b: string) => void) | undefined) => DocumentStore
+function namespaced :: (inner: KeyValueStore, prefix: string) => KeyValueStore
+function nextWord :: (text: string) => string
+function normalizeKey :: (spec: string, isMac: boolean) => string
+function ok :: <T>(value: T) => Ok<T>
+function openOtSync :: (options: OtSyncOptions) => Promise<OtSync>
+function operationSchemas :: () => Readonly<Record<"insert_blocks" | "update_block" | "delete_blocks" | "move_blocks" | "turn_into" | "sort_blocks" | "replace_text", Readonly<Record<string, unknown>>>>
+function parseDateText :: (raw: string, now: Date, _lang?: string) => DateCandidate | null
+function parseKey :: (spec: string) => KeyChord
+function parseTsv :: (text: string) => string[][]
+function planPaste :: (payload: ClipboardPayload, target: PasteTarget, options?: PasteOptions, literal?: boolean, origin?: "paste" | "drop") => PastePlan
+function presenceExtension :: (users: () => readonly PresenceUser[], dom: Document | null) => AnyExtension
+function pseudoLocale :: (base: LocaleDefinition, id?: string) => LocaleDefinition
+function readZip :: (bytes: Uint8Array<ArrayBufferLike>) => ZipEntry[]
+function reconcileRemote :: (editor: ReconcilableEditor, base: JSONObject, remote: JSONObject, options?: ReconcileRemoteOptions) => ReconcileRemoteResult
+function redactDoc :: (doc: JSONObject, redact: (text: string) => string) => { readonly json: JSONObject; readonly count: number; }
+function replay :: (log: FlightLog, schema: Schema<any, any>) => ReplayResult
+function resolveEmbed :: (raw: string, ctx?: EmbedContext) => EmbedSpec | null
+function resolveStablePoint :: (doc: Node, point: { readonly blockId: string; readonly offset: number; }, located?: ReadonlyMap<string, { readonly pos: number; readonly size: number; }> | undefined) => number | null
+function restoreVersion :: (editor: VersionTarget, store: VersionStore, id: string, options?: { authorId?: string; label?: string; }) => Promise<Result<DocVersion>>
+function sanitizeUrl :: (url: unknown, policy?: UrlPolicy) => string | null
+function saveVersion :: (editor: VersionTarget, store: VersionStore, options?: { label?: string; authorId?: string; }) => Promise<DocVersion>
+function scanThreads :: (doc: Node) => ReadonlyMap<string, readonly ThreadRange[]>
+function searchEmoji :: (query: string, limit?: number, catalog?: readonly EmojiEntry[]) => readonly EmojiEntry[]
+function seededRng :: (seed: number) => Rng
+function selectionFor :: (doc: Node, range: StableRange) => Selection | null
+function sha256Hex :: (blob: Blob) => Promise<string>
+function sniff :: (bytes: Uint8Array<ArrayBufferLike>) => Sniffed | null
+function sortChildren :: (tr: Transaction, parent: BlockId | "doc", options?: SortOptions) => boolean
+function sortReport :: (tr: Transaction, parent: BlockId | "doc", options?: SortOptions) => SortReport
+function stableSelection :: (state: EditorState) => StableRange | null
+function stableStringify :: (value: unknown) => string
+function storageKey :: (name: string, mime: string, suffix: string) => string
+function tagAt :: (state: EditorState, pos: number) => string | null
+function textStats :: (doc: Node, options?: CountOptions) => TextStats
+function textToHtml :: (text: string, lineBreaks: "break" | "paragraph") => string
+function threadsAt :: (doc: Node, pos: number) => readonly string[]
+function toDate :: (raw: string) => number | null
+function toMuharrirError :: (error: unknown, fallback?: MuharrirErrorCode) => MuharrirError
+function toNumber :: (raw: string) => number | null
+function toSearchText :: (text: string, options?: SearchTextOptions) => string
+function toStablePoint :: (doc: Node, pos: number) => { readonly blockId: string; readonly offset: number; } | null
+function unwrap :: <T>(result: Result<T, MuharrirError>) => T
+function urlsOnly :: (text: string) => string[] | null
+function verifiedDocumentStore :: (inner: DocumentStore, options?: VerifiedStoreOptions) => DocumentStore
+function webOutboxCoordinator :: (key: string, env?: WebCoordinatorEnv) => OutboxCoordinator | null
+function webStorageKeyValue :: (storage: StorageLike, options?: { prefix?: string; clock?: Clock; onUnsafe?: (error: unknown) => void; }) => KeyValueStore & { readonly unsafe: boolean; }
+function writeZip :: (entries: readonly ZipEntry[]) => Uint8Array<ArrayBufferLike>
+interface A11yIssue { blockId, code, pos, required, type }
+interface ActiveState { blockDir, blockType, canRedo, canUndo, empty, headingLevel, linkHref, lists, marks, textStyle }
+interface AgentDescriptor { attrs, description }
+interface ApplyOptions { atomic, history }
+interface ApplyReport { applied, committed, created, errors, replaced }
+interface AttachmentTray { addFiles, clear, dispose, done, failed, items, pending, remove, retry, settled, subscribe }
+interface AudioPlayerLabels { pause, play, seek }
+interface BlobStore { delete, get, list, put }
+interface BlockInput { attrs, content, text, type }
+interface BlockNoteImport { issues, json }
+interface BlockOpts { addToHistory, source }
+interface BlockRef { attrs, depth, id, index, parentId, pos, text, toJSON, type }
+interface BlocksApi { duplicate, get, insert, list, move, moveWrapped, observe, remove, select, sort, sortReport, turnInto, update }
+interface BookmarkAttrs { description, favicon, fetchedAt, id, image, siteName, title, url }
+interface BookmarkMeta { description, favicon, image, siteName, title }
+interface ChangeEvent { changes, dirty, getHTML, getJSON, getMarkdown, getText, source, version }
+interface ChannelLike { close, onmessage, postMessage }
+interface ChatAttachment { id, kind, mime, name, size, url }
+interface ChatComposer { addFiles, blur, destroy, handleKeyDown, quote, removeAttachment, retryAttachment, setDraftKey, state, submit, subscribe }
+interface ChatComposerOptions { attach, awaitUploads, disabled, draft, limits, mode, onCancel, onSubmit, onTypingChange, submitOn, transport, typingThrottleMs, uploader }
+interface ChatComposerState { attachments, canSend, characters, draftError, empty, error, mentions, nearLimit, over, status, words }
+interface ChatLimits { attachments, characters, mentions, words }
+interface ChatMessage { attachments, idempotencyKey, json, markdown, mentions, text }
+interface ChatOver { attachments, characters, mentions, words }
+interface ChunkedStoreOptions { chunkId, maxChunkChars }
+interface CircuitBreaker { guard, isOpen, open, record, reset }
+interface ClipboardApi { copyAs, paste, serialize }
+interface ClipboardPayload { files, html, muharrir, text, uriList, vscode }
+interface Clock { now }
+interface Comment { authorId, body, createdAt, editedAt, id, reactions }
+interface CommentMarkAttrs { threadId }
+interface CommentStore { can, create, delete, edit, react, reply, resolve, threads }
+interface CommentsApi { anchored, attach, canComment, create, detach, enabled, orphans, rangeOf, remove, request, store, threads, threadsAt }
+interface Compiled { catalogue, databases, defaults, embedOptions, env, extensions, features, islands, keymap, limits, messages, newId, resolved, sanitizers, schema, selectionContexts, services, translator, uploads }
+interface Connectivity { get, subscribe }
+interface ContentEngine { canonical, compact, compiled, fromHTMLLossless, hash, load, node, normalize, report, sanitizeAttrs, toHTML, toHTMLLossless, toMarkdown, toText }
+interface ContentImporters { blocknote, reconcile }
+interface CountOptions { exclude, include, locale }
+interface DatabaseAttrs { databaseId, height, showTitle, viewId }
+interface DatabaseCreateInit { template, view }
+interface DatabaseCreated { databaseId, viewId }
+interface DatabaseHost { attrs, editable, element, focusParent, id, onEnter, remove, select, selected, setAttrs }
+interface DatabaseProvider { create }
+interface DatabaseRefAttrs { databaseId, height, id, showTitle, viewId }
+interface DatabaseRegistry { get, list, provider, register, subscribe, touch }
+interface DateAttrs { end, hasTime, reminder, value }
+interface DateCandidate { hasTime, value }
+interface DateOptions { calendar }
+interface DecodedText { encoding, text, transcoded }
+interface DeltaOptions { compactRatio, maxDeltas, minBlocks }
+interface DiagnoseIssue { code, invariant, message, severity, where }
+interface DiagnoseReport { issues, ok, stats }
+interface DocMeta { id, savedAt, version }
+interface DocVersion { authorId, createdAt, hash, id, json, label }
+interface DocumentStore { delete, list, load, save, subscribe, versions }
+interface DraftSync { clear, dispose, failed, flush, restore, setKey, touch }
+interface DueAttrs { date, raw }
+interface DueOptions { autoDetect, dateLocale, dateOrder, label, now, weekStart, workweek }
+interface DueRow { detail, id, label, lang, raw, value, weekStart }
+interface EditorManifest { features, limits, marks, name, nodes, operations, preset, schemaVersion }
+interface EditorOptions { allowNewer, ariaLabel, attributes, bookmarkResolver, change, comments, content, contentType, dir, element, flightRecorder, id, journal, locale, logger, mode, onChange, onError, onEvent, onLoadIssues, onReady, paste, placeholder, policy, services, sync, syncAttach, uploader, uploads, user }
+interface EmbedAttrs { align, aspectRatio, id, provider, url, width }
+interface EmbedContext { allowHosts, noCookie, parents, theme }
+interface EmbedOptions { allowHosts, clickToLoad, noCookie, parents }
+interface EmbedSpec { allow, aspectRatio, provider, src, title }
+interface EmbedsApi { canBookmark, canEmbed, convertLink, insert, prompt, refreshBookmark }
+interface Emitter { M, clear, emit, listenerCount, on, once }
+interface EmojiAttrs { char, name, src }
+interface EmojiEntry { ar, char, name, words }
+interface EmojiOptions { catalog }
+interface EndpointUploaderOptions { allowInsecure, concurrency, endpoint, fetch, headers, limits }
+interface EngineServices { agent, journal, search, sort }
+interface EnqueueOptions { allowed, dimensions }
+interface Env { document, isMac, platform }
+interface EventMap { announce, blur, change, comment, commentClick, commentRequest, destroy, error, focus, issues, modeChange, notice, paste, ready, recovery, selectionChange, upload, urlPaste, urlPrompt }
+interface ExportOptions { sidecar, strict }
+interface Exported { output, report }
+interface FeatureContext { O, blockTypes, databases, enabled, env, islands, lang, logger, newId, options, services, t, uploads }
+interface FeatureDefinition { Id, O, agent, blockAttrs, conflicts, extensions, fidelity, group, id, keymap, marks, messages, nodes, options, requires, sanitize, selectionContexts }
+interface FeatureOptionsMap {  }
+interface FidelityReport { format, level, losses }
+interface FileLike { name, size, slice, type }
+interface FlagsApi { clear, get, set }
+interface FlightLog { base, entries, format, includesContent, version }
+interface GhostApi { accept, canShow, clear, current, enabled, show }
+interface HeadlessApplyResult { changes, json, report }
+interface Highlights { current, matches }
+interface ImportedPackage { assets, comments, document, issues, manifest, meta }
+interface IndexedDbBlobOptions { factory, name }
+interface InsertFilesResult { inserted, rejected }
+interface IslandAttrs { doc, docId, id, label, preset, preview, title }
+interface IslandHost { attrs, config, editable, element, focusParent, id, onEnter, reveal, select, selected, setDoc, setReference }
+interface IslandOptions { maxDepth }
+interface IslandRegistry { blocks, declare, get, list, provideSearch, register, searchSupport, subscribe, touch }
+interface Issue { code, message, path, severity }
+interface Journal { clear, degraded, latest, list, report, write }
+interface JournalOptions { clock, delta, docId, maxAgeDays, maxBytes, onDegraded, slots, store }
+interface JournalRecord { at, baseVersion, hash, json, seq }
+interface JournalSettings { baseVersion, delta, docId, intervalMs, maxAgeDays, maxBytes, minSnapshotMs, store }
+interface KeyBinding { command, contexts, description, id, keys, source, stage }
+interface KeyChord { alt, ctrl, key, meta, mod, shift }
+interface KeyConflict { a, b, key }
+interface KeyContext { composing, contextStack, mode, overlay, selection }
+interface KeyDescriptor { altKey, ctrlKey, isComposing, key, metaKey, shiftKey }
+interface KeyEventLike { altKey, ctrlKey, isComposing, key, keyCode, metaKey, shiftKey }
+interface KeyTrace { key, stages, winner }
+interface KeyValueStore { clear, delete, get, list, set, subscribe }
+interface KeymapRegistry { add, conflicts, get, isMac, list, lookup, override, remove, reserved }
+interface KindLimit { accept, maxBytes }
+interface LeaderDocumentStore { destroy }
+interface LeaderStoreOptions { channel, name, newId, now, requestTimeoutMs, timers }
+interface Limits { maxBlocks, maxCharacters, maxDepth, maxJsonBytes }
+interface LinkClick { editable, event, href, modifier, title }
+interface LinkHost { host, unicode, warning }
+interface LoadResult { issues, json, sidecar, status }
+interface LoadedDoc { json, meta, savedAt, version }
+interface LocaleDefinition { dir, id, intl, messages, status }
+interface LockApi { request }
+interface LockManagerLike { request }
+interface Logger { debug, error, info, warn }
+interface Loss { attrs, count, kind, type }
+interface LosslessHtmlImport { body, exact, json }
+interface MarkAttrsMap {  }
+interface Match { blockId, blockPos, from, groups, id, length, namedGroups, offset, text, to }
+interface MediaContext { align, alt, kind, name, nodeSelected, pos, requireAlt, src, uploadId, width }
+interface MemoryAuthority { clientIds, json, version }
+interface MemoryCommentStoreOptions { can, clock, newId, threads, user }
+interface MentionAttrs { href, kind, label, targetId }
+interface MergeConflict { id, kept, kind, mine, theirs }
+interface MergeOptions { newId, onConflict }
+interface MergeResult { conflicts, json, stats }
+interface MessageCatalog {  }
+interface Metrics { blocks, changeEvents, docChanges, docSize, errors, lastSearchMs, lastTransactionMs, memoryEstimateBytes, mountMs, readyMs, searches, transactions, uploads }
+interface MuharrirCommandArgs { addColumnAfter, addColumnBefore, addRowAfter, addRowBefore, clearContent, clearFormatting, copyBlockLink, decreaseFontSize, deleteColumn, deleteRow, deleteSelection, deleteTable, distributeColumns, duplicateBlock, ghostAccept, ghostAcceptWord, ghostDismiss, goToNextCell, goToPreviousCell, increaseFontSize, indentBlock, insertBlock, insertDate, insertDue, insertEmoji, insertLink, insertMention, insertNoteLink, insertTable, insertTableLines, insertText, insertToggle, liftListItem, mergeCells, mergeOrSplit, moveBlockDown, moveBlockUp, moveColumnAfter, moveColumnBefore, moveRowDown, moveRowUp, moveTableLine, openTag, outdentBlock, redo, refreshDue, refreshNoteTitles, removeLayoutColumn, requestComment, selectAll, selectBlock, selectTableLine, setBlockquote, setBold, setCallout, setCellAttribute, setCellSelection, setCode, setCodeBlock, setColumnWidth, setDivider, setFontFamily, setFontSize, setHardBreak, setHeading, setHighlight, setItalic, setLink, setParagraph, setStrike, setTextColor, setUnderline, sinkListItem, sortTable, splitCell, startNoteLink, tableShiftTab, tableTab, toggleBlockquote, toggleBold, toggleBulletList, toggleCode, toggleCodeBlock, toggleHeaderCell, toggleHeaderColumn, toggleHeaderRow, toggleHeading, toggleHighlight, toggleItalic, toggleOpen, toggleOrderedList, toggleStrike, toggleSubscript, toggleSuperscript, toggleTaskList, toggleUnderline, trimTableLines, undo, unsetBlockquote, unsetBold, unsetCallout, unsetCode, unsetFontFamily, unsetFontSize, unsetHighlight, unsetItalic, unsetLink, unsetStrike, unsetTextColor, unsetUnderline, updateAudio, updateDue, updateFile, updateImage, updateVideo }
+interface MuharrirEditor { activeState, agent, blocks, blur, can, catalogue, chain, clipboard, commands, comments, databases, destroy, diagnostics, dir, dirty, embeds, env, features, flags, flush, focus, getAttributes, getHTML, getJSON, getMarkdown, getText, ghost, id, isActive, isDestroyed, isEditable, isEmpty, isFocused, isMounted, isReady, islands, keymap, locale, markSaved, mode, mount, on, once, policy, recovery, revision, safeMode, search, selection, setContent, setMode, setScrollMargin, stats, subscribe, sync, t, tiptap, trigger, unmount, uploads, version }
+interface NestedBlockConfig { block, feature, features, history, lazy, maxDepth, onMissing, preset, storage }
+interface NestedDocument { doc, title }
+interface NestedDocumentStore { list, load, save, subscribe }
+interface NestedDocumentSummary { id, title }
+interface NestedEditorBlockSpec { editor, history, id, label, lazy, maxDepth, onMissing, storage }
+interface NestedStoreOptions { signal }
+interface NodeAttrsMap {  }
+interface NoteLinkAttrs { blockId, noteId, title }
+interface NoteLinkOptions { blockHref, copy, href, open }
+interface NoteTarget { blockId, noteId }
+interface NoticeEvent { code, level, message }
+interface OperationError { code, index, message, op }
+interface OtSync { clientId, initial, kind, retryNow, version }
+interface OtSyncOptions { classify, clientId, deniedMessage, errorAfter, offlineAfterMs, onError, random, retryMs, transport, user, wake }
+interface OtTransport { load, pull, submit, subscribe }
+interface Outbox { destroy, discard, enqueue, flush, items, ready, retry }
+interface OutboxCoordinator { ack, join, onAck, onCommand, onItems, publish, send }
+interface OutboxItem { attempts, error, id, message, queuedAt, status }
+interface OutboxOptions { baseDelayMs, clock, connectivity, coordinator, key, maxAttempts, maxDelayMs, schedule, send, store }
+interface PackageContents { assets, comments, document, meta }
+interface PackageManifest { documentHash, files, format, schemaVersion, version }
+interface PasteEvent { files, handledBy, kinds, origin, pos }
+interface PasteHookContext { origin, target }
+interface PasteHooks { transformPastedHTML, transformPastedSlice, transformPastedText }
+interface PasteOptions { colors, fonts, imageUrls, lineBreaks, markdown, maxBytes, maxElements, maxTableCells, rehostImages, remoteImages }
+interface PasteOutcome { handled, handledBy, notes }
+interface PasteSettings { emptySelectionCopy, hooks }
+interface PasteSlice { content, openEnd, openStart }
+interface PasteTarget { features, hasSelection, inlineOnly, plainOnly, singleBlock }
+interface PersistedBlob { blob, meta, savedAt }
+interface Policy { audit, decide, redact }
+interface PolicyAuditEvent { action, allowed, at, detail, reason, redacted }
+interface PolicyContext { action, detail, redacted, size }
+interface PresenceAdapter { destroy, setLocal, users }
+interface PresenceUser { avatarUrl, color, focusedBlock, id, name, selection, typing }
+interface PresenceWiring { clock, isFocused, kernel, presence, subscribe, throttleMs, timers, typingMs }
+interface PresetDefinition { description, features, id }
+interface ReconcilableEditor { getJSON, setContent }
+interface ReconcileRemoteOptions { apply }
+interface ReconcileRemoteResult { applied }
+interface RecoveryApi { check, degraded, discard, flush, pending, restore }
+interface RecoveryInfo { at, blocks, seq }
+interface ReplaceReport { durationMs, islands, replaced, skipped }
+interface Replacement { inheritMarks, mode, preserveCase, text }
+interface ReplayResult { deterministic, doc, failedAt }
+interface ResumeResult { discarded, missing, resumed }
+interface SaveMismatch { attempt, id, received, sent }
+interface SaveQueue { T, destroy, flush, pageHide, pending, push, resolveConflict, retryNow, savedVersion, status }
+interface SaveQueueOptions { T, beacon, debounceMs, onConflict, onError, onStatus, online, random, retry, save, timers }
+interface SchemaOptions { catalogue, document, extend, extensions, features, importers, limits, locale, logger, migrations, preset, rng, strict }
+interface ScratchStore { clear, peek, put, size, take }
+interface SearchEngine { preloadRegex, search, searchAsync }
+interface SearchQuery { arabicFolding, caseSensitive, ignoreDiacritics, include, locale, maxMatches, mode, scope, term, unsafeNativeRegex }
+interface SearchResult { durationMs, error, matches, total, truncated }
+interface SearchSession { available, clear, current, engine, goTo, goToIslandHit, highlights, islandResults, next, openLink, prev, query, replaceAll, replaceCurrent, replacement, results, setQuery, setReplacement }
+interface SelectionInfo { empty, from, text, to }
+interface SelectionRange { blank, empty, from, to }
+interface SerializedBlock { from, hash, id, markdown, to, type }
+interface SignedUpload { expiresAt, fields, headers, method, publicUrl, url }
+interface Slice { T, get, hydrate, set, subscribe }
+interface SliceDefinition { T, initial, key, persist }
+interface SliceStore { slice, snapshot }
+interface Sniffed { kind, mime }
+interface SortOptions { blanksLast, by, caseSensitive, column, direction, header, ids, locale, numeric, thenBy }
+interface SortReport { changed, headerRows, kind, levels, mixed, refused, skipped, sorted }
+interface StableRange { end, start }
+interface StorageLike { getItem, key, length, removeItem, setItem }
+interface Store { T, getSnapshot, subscribe }
+interface StoreRegistry { clear, ephemeral, get, set }
+interface SyncAdapter { attach, capabilities, destroy, extensions, flush, initial, kind, pending, presence, status, undoState }
+interface SyncCapabilities { offline, remoteCarets, serverTransforms, undo }
+interface SyncHost { isDestroyed, kernel, load, lock, setContent, subscribe, t }
+interface TableCellAttrs { align, background, colspan, colwidth, rowspan }
+interface TableContext { align, background, canMerge, canSplit, cellPos, cellSelection, cols, headerColumn, headerRow, rows, tablePos, ui }
+interface TableOptions { addHandles, colors, defaultCols, defaultRows, grips, maxCells, minColumnWidth, reorder }
+interface TagAttrs { name }
+interface TagOptions { open }
+interface TextOp { op, text }
+interface TextStats { blocks, characters, words }
+interface Thread { anchor, comments, createdAt, id, resolved, resolvedAt, resolvedBy }
+interface ThreadRange { from, to }
+interface Translator { dir, extend, has, locale, number, setDigits, t, tx }
+interface TransportRequest { body, fields, headers, method, signal, url }
+interface TrayItem { error, id, kind, name, progress, size, status }
+interface TriggerInfo { from, query, to, trigger }
+interface TypingClock { clearTimeout, now, setTimeout }
+interface TypingReporter { dispose, keystroke, stop }
+interface UploadManager { abort, abortAll, attach, dispose, enqueue, finalUrl, forget, get, isLive, list, pending, restore, retry, subscribe }
+interface UploadManagerOptions { newId, now, persist, transport, uploader }
+interface UploadMeta { durationMs, height, key, kind, mime, name, size, width }
+interface UploadRecord { attempts, deduped, error, id, loaded, meta, persisted, status, total, url }
+interface UploadSettings { measure, persist, transport }
+interface Uploader { beforeUpload, concurrency, limits, loadRetryDelays, resolveUrl, sign, upload }
+interface UploadsApi { attachFile, cancel, enabled, get, insertFiles, list, pending, resume, retry, stateOf, subscribe }
+interface UrlPasteEvent { canBookmark, canEmbed, from, to, url }
+interface UserRef { avatarUrl, color, id, name }
+interface VerifiedStoreOptions { onMismatch, paranoid }
+interface VersionMeta { savedAt, version }
+interface VersionStore { delete, get, list, save }
+interface VersionTarget { getJSON, setContent }
+interface WebCoordinatorEnv { channel, locks }
+interface WritableStore { T, set }
+interface WriterElection { destroy, isLeader, subscribe }
+interface WriterElectionOptions { beatMs, channel, locks, name, now, random, timeoutMs, timers }
+interface ZipEntry { data, path }
+namespace build
+type AnyFeature
+type BlockAttrKey
+type BlockChange
+type BlockDiff
+type BlockId
+type BookmarkResolver
+type CanCommands
+type ChainCommands
+type ChangeSource
+type CommandName
+type CommentAction
+type CommentTarget
+type ContentType
+type CopyFormat
+type DatabaseOptions
+type DatabaseViewKind
+type Dir
+type DocVersionMeta
+type EditorMode
+type EnqueueResult
+type FeatureGroup
+type FeatureId
+type FeaturesConfig
+type FlagName
+type FormatName
+type JSONObject
+type JSONValue
+type JournalWrite
+type KernelExtension
+type KernelPlugin
+type KeyKind
+type LinkTarget
+type MeasureFile
+type MergeConflictKind
+type MessageKey
+type Migration
+type MuharrirCommands
+type MuharrirErrorCode
+type NestedLazy
+type NestedStorage
+type Operation
+type OtFailureKind
+type OutboxCommand
+type OutboxStatus
+type PastePlan
+type PasteSource
+type PolicyAction
+type PolicyDecision
+type Position
+type PresetName
+type RedactPurpose
+type RejectReason
+type Result
+type Rng
+type SaveOutcome
+type SaveResult
+type SaveStatus
+type SearchMode
+type SearchScope
+type SearchTextOptions
+type SortRefusal
+type StablePoint
+type StorePurpose
+type SubmitBlock
+type SubmitOutcome
+type SyncStatus
+type ThreadAnchor
+type ThreadId
+type Transport
+type TrayReject
+type TrayStatus
+type Unsubscribe
+type UploadEvent
+type UploadId
+type UploadKind
+type UploadState
+type UploadStatus

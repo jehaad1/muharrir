@@ -1,0 +1,29 @@
+const DEFAULT_ZIP_LIMITS :: ZipLimits
+const VERSION :: string
+function columnLetters :: (index: number) => string
+function columnOf :: (ref: string) => number
+function csvToTable :: (text: string, options?: { readonly maxRows?: number; readonly maxCols?: number; }) => JSONObject
+function fromDocx :: (bytes: Uint8Array<ArrayBufferLike>, options?: DocxImportOptions) => Promise<DocxImport>
+function fromXlsx :: (bytes: Uint8Array<ArrayBufferLike>, options?: XlsxImportOptions) => Promise<XlsxImport>
+function isDateFormat :: (code: string) => boolean
+function parseCsv :: (text: string) => string[][]
+function readZipAsync :: (bytes: Uint8Array<ArrayBufferLike>, limits?: ZipLimits) => Promise<ZipEntry[]>
+function serialToIso :: (serial: number, system1904?: boolean) => string | null
+function tableRows :: (table: JSONObject) => string[][]
+function tableToCsv :: (table: JSONObject, options?: CsvOptions) => string
+function tableToXlsx :: (table: JSONObject, sheetName?: string) => Uint8Array<ArrayBufferLike>
+function toDocx :: (doc: JSONObject, options?: DocxOptions) => DocxExport
+interface CsvOptions { eol, formulaGuard }
+interface DocxAsset { bytes, height, mime, width }
+interface DocxExport { bytes, report }
+interface DocxImport { assets, json, report }
+interface DocxImportOptions { images, limits }
+interface DocxImportReport { format, level, losses }
+interface DocxOptions { assets, createdAt, locale, title }
+interface DocxReport { format, level, losses }
+interface ImportedAsset { bytes, mime, src }
+interface XlsxImport { json, report, sheets }
+interface XlsxImportOptions { header, limits, maxCols, maxRows, maxSheets }
+interface XlsxImportReport { format, level, losses }
+interface XlsxSheet { name, rows, truncated }
+interface ZipLimits { maxEntries, maxEntryBytes, maxTotalBytes }

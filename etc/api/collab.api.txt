@@ -1,0 +1,19 @@
+const EMPTY_MUHARRIR_DOC :: JSONObject
+const VERSION :: string
+function colorFor :: (id: string) => string
+function convexSync :: (options: ConvexSyncOptions) => Promise<OtSync>
+function createConvexTransport :: (api: ConvexSyncApi, initialContent?: JSONObject) => OtTransport
+function transportPresence :: (options: TransportPresenceOptions) => PresenceAdapter
+function yjsPresence :: (awareness: Awareness, user: UserRef | undefined) => PresenceAdapter
+function yjsStorePersistence :: (store: KeyValueStore, key: string, options?: YjsStorePersistenceOptions) => (doc: Doc) => YjsPersistence
+function yjsSync :: (options: YjsSyncOptions) => YjsSync
+interface ConvexSyncApi { create, getSnapshot, getSteps, submitSnapshot, submitSteps, watch }
+interface ConvexSyncOptions { api, clientId, initialContent, onSyncError, presence, resilience, retryMs, schema, snapshotEvery, user, wake }
+interface PresenceRecord { avatarUrl, color, focusedBlock, name, selection, typing, updatedAt, userId }
+interface PresenceTransport { leave, publish, watch }
+interface TransportPresenceOptions { clock, heartbeatMs, throttleMs, timers, transport, ttlMs, user }
+interface YProviderLike { awareness, off, on, synced }
+interface YjsPersistence { destroy, flush, whenLoaded }
+interface YjsStorePersistenceOptions { compactAfter, onError }
+interface YjsSync { awareness, kind, presence }
+interface YjsSyncOptions { awareness, deniedMessage, doc, fragment, persistence, provider, seed, user, version }

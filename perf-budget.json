@@ -1,0 +1,52 @@
+{
+  "$comment": "Limits for packages/core/tests/perf.test.ts (headless) and tests/perf (Chromium). They only get stricter. Headless numbers exclude layout and paint. See docs/internals/performance.md.",
+  "headless": {
+    "ready_ms": {
+      "5000": 1500,
+      "20000": 4500,
+      "50000": 11000
+    },
+    "keystroke_median_ms": {
+      "5000": 3,
+      "20000": 5,
+      "50000": 10
+    },
+    "id_pass_ms": {
+      "5000": 300,
+      "20000": 1200,
+      "50000": 3000
+    },
+    "serialize_html_ms": {
+      "5000": 450,
+      "20000": 1500,
+      "50000": 3500
+    },
+    "find_first_ms": {
+      "5000": 300,
+      "20000": 1000,
+      "50000": 2500
+    },
+    "replace_all_10k_ms": 1500,
+    "create_ms": {
+      "inline": 12,
+      "chat": 15,
+      "blocks": 20
+    },
+    "paste_1mb_html_ms": 9000
+  },
+  "browser": {
+    "ready_ms": {
+      "5000": 4000,
+      "20000": 14000
+    },
+    "keystroke_p95_ms": {
+      "5000": 120,
+      "20000": 700
+    },
+    "heap_mb": {
+      "5000": 250,
+      "20000": 700
+    },
+    "leak_delta_mb_100_cycles": 15
+  }
+}
