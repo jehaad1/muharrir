@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "isolatedDeclarations": false,
+    "declaration": false,
+    "paths": {
+      "@muharrir/core/lean": ["../core/src/lean.ts"],
+      "@muharrir/core/profiles": ["../core/src/profiles.ts"],
+      "@muharrir/core": ["../core/src/index.ts"],
+      "@muharrir/testing": ["../testing/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests"]
+}
