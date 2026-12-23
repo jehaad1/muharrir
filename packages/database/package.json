@@ -1,0 +1,79 @@
+{
+  "name": "@muharrir/database",
+  "version": "1.1.0",
+  "description": "Muharrir database block: typed fields and table, board, list, gallery, calendar, timeline and chart views.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://github.com/jehaad1/muharrir#readme",
+  "bugs": {
+    "url": "https://github.com/jehaad1/muharrir/issues"
+  },
+  "keywords": [
+    "muharrir",
+    "editor",
+    "rich-text",
+    "wysiwyg",
+    "block-editor",
+    "prosemirror",
+    "tiptap",
+    "react",
+    "nextjs",
+    "expo",
+    "rtl",
+    "arabic",
+    "i18n",
+    "collaboration"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./static": {
+      "types": "./dist/static.d.ts",
+      "import": "./dist/static.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/muharrir.git",
+    "directory": "packages/database"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@muharrir/core": "1.1.0",
+    "@muharrir/react": "1.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}
