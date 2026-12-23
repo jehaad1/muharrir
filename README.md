@@ -13,6 +13,8 @@ Muharrir is a rich text editor for React, in English and Arabic. One engine and 
   </picture>
 </a>
 
+<br>
+
 ```tsx
 "use client";
 import "@muharrir/styles/muharrir.css";
@@ -72,10 +74,10 @@ JavaScript at first load, gzip, React included:
 
 | Editor | Size |
 | --- | --- |
-| `blocks`, everything on | 355 KB |
-| `comment`, `chat` from `@muharrir/react/profiles` | 277 KB |
-| `mini` from `@muharrir/react/profiles` | 274 KB |
-| Engine only, no React | 181 KB |
+| `blocks`, everything on | 356 KB |
+| `comment`, `chat` from `@muharrir/react/profiles` | 278 KB |
+| `mini` from `@muharrir/react/profiles` | 275 KB |
+| Engine only, no React | 182 KB |
 
 `npm run size` measures it.
 

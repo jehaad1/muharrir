@@ -46,10 +46,10 @@ The exact features of each preset are in [features](../generated/reference/featu
 
 | First download, gzip | |
 | --- | --- |
-| `blocks`, React included | 355 KB |
-| `comment` and `chat`, React included | 277 KB |
-| `mini`, React included | 274 KB |
-| The engine alone, with the chat features | 181 KB |
+| `blocks`, React included | 356 KB |
+| `comment` and `chat`, React included | 278 KB |
+| `mini`, React included | 275 KB |
+| The engine alone, with the chat features | 182 KB |
 
 React DOM, ProseMirror and TipTap are about 180 KB of this.
 
